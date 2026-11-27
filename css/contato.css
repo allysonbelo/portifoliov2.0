@@ -20,7 +20,8 @@
 
 @media (min-width: 1024px) {
     .contact-grid {
-        grid-template-columns: minmax(0, 1.7fr) minmax(0, 0.9fr); /* O lado esquerdo ganha um pouco mais de espaço */
+        grid-template-columns: minmax(0, 1.7fr) minmax(0, 0.9fr);
+        /* O lado esquerdo ganha um pouco mais de espaço */
         align-items: start;
     }
 }
@@ -70,13 +71,14 @@
 .cf7-terminal-wrapper .terminal-form p {
     display: flex;
     flex-direction: column;
-    gap: 8px; /* Espaço exato e milimétrico entre a Label e o Input */
+    gap: 8px;
+    /* Espaço exato e milimétrico entre a Label e o Input */
     margin: 0 !important;
     padding: 0 !important;
 }
 
 /* Remove a margem do parágrafo que envolve o botão Submit */
-.cf7-terminal-wrapper .terminal-form > p:last-child {
+.cf7-terminal-wrapper .terminal-form>p:last-child {
     margin: 16px 0 0 0 !important;
     padding: 0 !important;
 }
@@ -89,7 +91,8 @@
 .cf7-terminal-wrapper .terminal-form {
     display: flex;
     flex-direction: column;
-    gap: clamp(1.75rem, 4vw, 2.5rem); /* Distância exata entre um campo (Nome) e outro (Email) */
+    gap: clamp(1.75rem, 4vw, 2.5rem);
+    /* Distância exata entre um campo (Nome) e outro (Email) */
     width: 100%;
     max-width: 540px;
 }
@@ -101,6 +104,7 @@
 }
 
 @media (min-width: 640px) {
+
     .cf7-terminal-wrapper .terminal-form input[type="submit"],
     .cf7-terminal-wrapper .terminal-form button[type="submit"] {
         width: auto;
@@ -137,7 +141,8 @@
     padding: 8px 0;
     transition: border-color 0.3s ease;
     resize: vertical;
-    box-shadow: none !important; /* Remove sombras nativas do browser */
+    box-shadow: none !important;
+    /* Remove sombras nativas do browser */
 }
 
 .cf7-terminal-wrapper input:focus,
@@ -153,7 +158,8 @@
 /* Estilização subtil dos textos de exemplo */
 .cf7-terminal-wrapper input::placeholder,
 .cf7-terminal-wrapper textarea::placeholder {
-    color: rgba(138, 148, 168, 0.4); /* var(--text-muted) com opacidade reduzida */
+    color: rgba(138, 148, 168, 0.4);
+    /* var(--text-muted) com opacidade reduzida */
     font-style: italic;
     font-size: 0.95rem;
     font-family: var(--font-body);
@@ -163,7 +169,8 @@
 .cf7-terminal-wrapper input[type="text"],
 .cf7-terminal-wrapper input[type="email"],
 .cf7-terminal-wrapper textarea {
-    padding: 12px 0; /* Aumentado de 8px para 12px */
+    padding: 12px 0;
+    /* Aumentado de 8px para 12px */
 }
 
 /* Altera subtilmente a cor de fundo ao focar no campo, guiando o olhar do usuário */
@@ -180,7 +187,7 @@
 .cf7-terminal-wrapper .wpcf7-not-valid-tip {
     font-family: var(--font-mono);
     font-size: 12px;
-    color: #FF5F56; 
+    color: #FF5F56;
     margin-top: 4px;
 }
 
@@ -232,8 +239,9 @@
     .contact-info-col {
         position: sticky;
         /* Distância do topo para não bater no Header fixo do site */
-        top: clamp(100px, 10vw, 140px); 
-        align-self: start; /* Requisito obrigatório para o sticky funcionar dentro do Grid */
+        top: clamp(100px, 10vw, 140px);
+        align-self: start;
+        /* Requisito obrigatório para o sticky funcionar dentro do Grid */
         z-index: 10;
     }
 }
@@ -247,10 +255,23 @@
     gap: 6px;
 }
 
-.card-dots .dot { width: 10px; height: 10px; border-radius: 50%; }
-.dot-red { background-color: #FF5F56; }
-.dot-yellow { background-color: #FFBD2E; }
-.dot-green { background-color: #27C93F; }
+.card-dots .dot {
+    width: 10px;
+    height: 10px;
+    border-radius: 50%;
+}
+
+.dot-red {
+    background-color: #FF5F56;
+}
+
+.dot-yellow {
+    background-color: #FFBD2E;
+}
+
+.dot-green {
+    background-color: #27C93F;
+}
 
 .card-title {
     font-family: var(--font-heading);
@@ -427,8 +448,17 @@ body.cf7-modal-open {
 }
 
 @keyframes cf7Pulse {
-    0%, 100% { opacity: 1; transform: scale(1); }
-    50% { opacity: 0.4; transform: scale(0.85); }
+
+    0%,
+    100% {
+        opacity: 1;
+        transform: scale(1);
+    }
+
+    50% {
+        opacity: 0.4;
+        transform: scale(0.85);
+    }
 }
 
 .cf7-modal-close {
@@ -474,8 +504,15 @@ body.cf7-modal-open {
 }
 
 @keyframes cf7Glow {
-    0% { transform: scale(0.9); opacity: 0.5; }
-    100% { transform: scale(1.15); opacity: 1; }
+    0% {
+        transform: scale(0.9);
+        opacity: 0.5;
+    }
+
+    100% {
+        transform: scale(1.15);
+        opacity: 1;
+    }
 }
 
 .cf7-modal-icon {
@@ -578,6 +615,7 @@ body.cf7-modal-open {
 }
 
 @media (prefers-reduced-motion: reduce) {
+
     .cf7-modal-overlay,
     .cf7-modal-container,
     .cf7-modal-badge .pulse-indicator,
@@ -586,4 +624,3 @@ body.cf7-modal-open {
         transition: none !important;
     }
 }
-
