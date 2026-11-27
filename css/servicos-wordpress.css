@@ -190,13 +190,22 @@
     flex-direction: column;
     align-items: flex-start;
     justify-content: space-between;
-    gap: 1.25rem;
+    gap: 1.15rem;
+}
+
+.wp-services-footer-bar .btn {
+    width: 100%;
 }
 
 @media (min-width: 768px) {
     .wp-services-footer-bar {
         flex-direction: row;
         align-items: center;
+    }
+
+    .wp-services-footer-bar .btn {
+        width: auto;
+        flex-shrink: 0;
     }
 }
 
