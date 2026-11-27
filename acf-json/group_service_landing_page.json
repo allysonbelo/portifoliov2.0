@@ -1,0 +1,281 @@
+{
+    "key": "group_service_landing_page",
+    "title": "Landing Page Serviços WordPress (Hero, Comparativo & Processo)",
+    "fields": [
+        {
+            "key": "field_sl_badge",
+            "label": "Hero — Badge Superior",
+            "name": "sl_badge",
+            "type": "text"
+        },
+        {
+            "key": "field_sl_h1_1",
+            "label": "Hero — Título Linha 1 (Branco)",
+            "name": "sl_h1_1",
+            "type": "text"
+        },
+        {
+            "key": "field_sl_h1_2",
+            "label": "Hero — Título Linha 2 (Laranja)",
+            "name": "sl_h1_2",
+            "type": "text"
+        },
+        {
+            "key": "field_sl_lead",
+            "label": "Hero — Texto Introdutório",
+            "name": "sl_lead",
+            "type": "textarea",
+            "rows": 3
+        },
+        {
+            "key": "field_sl_cta_primary",
+            "label": "Hero — Botão Primário (Texto)",
+            "name": "sl_cta_primary",
+            "type": "text"
+        },
+        {
+            "key": "field_sl_cta_url",
+            "label": "Hero — Botão Primário (URL)",
+            "name": "sl_cta_url",
+            "type": "url"
+        },
+        {
+            "key": "field_sl_cta_sec",
+            "label": "Hero — Botão Secundário (Texto)",
+            "name": "sl_cta_sec",
+            "type": "text"
+        },
+        {
+            "key": "field_sl_cta_sec_url",
+            "label": "Hero — Botão Secundário (URL)",
+            "name": "sl_cta_sec_url",
+            "type": "url"
+        },
+        {
+            "key": "field_sl_m_1_num",
+            "label": "Métrica 1 — Valor",
+            "name": "sl_m_1_num",
+            "type": "text"
+        },
+        {
+            "key": "field_sl_m_1_label",
+            "label": "Métrica 1 — Rótulo",
+            "name": "sl_m_1_label",
+            "type": "text"
+        },
+        {
+            "key": "field_sl_m_2_num",
+            "label": "Métrica 2 — Valor",
+            "name": "sl_m_2_num",
+            "type": "text"
+        },
+        {
+            "key": "field_sl_m_2_label",
+            "label": "Métrica 2 — Rótulo",
+            "name": "sl_m_2_label",
+            "type": "text"
+        },
+        {
+            "key": "field_sl_m_3_num",
+            "label": "Métrica 3 — Valor",
+            "name": "sl_m_3_num",
+            "type": "text"
+        },
+        {
+            "key": "field_sl_m_3_label",
+            "label": "Métrica 3 — Rótulo",
+            "name": "sl_m_3_label",
+            "type": "text"
+        },
+        {
+            "key": "field_sl_m_4_num",
+            "label": "Métrica 4 — Valor",
+            "name": "sl_m_4_num",
+            "type": "text"
+        },
+        {
+            "key": "field_sl_m_4_label",
+            "label": "Métrica 4 — Rótulo",
+            "name": "sl_m_4_label",
+            "type": "text"
+        },
+        {
+            "key": "field_sl_comp_eyebrow",
+            "label": "Comparativo — Eyebrow",
+            "name": "sl_comp_eyebrow",
+            "type": "text"
+        },
+        {
+            "key": "field_sl_comp_title",
+            "label": "Comparativo — Título",
+            "name": "sl_comp_title",
+            "type": "text"
+        },
+        {
+            "key": "field_sl_comp_sub",
+            "label": "Comparativo — Subtítulo",
+            "name": "sl_comp_sub",
+            "type": "textarea",
+            "rows": 2
+        },
+        {
+            "key": "field_sl_comp_custom_title",
+            "label": "Coluna Tema Sob Medida — Título",
+            "name": "sl_comp_custom_title",
+            "type": "text"
+        },
+        {
+            "key": "field_sl_comp_custom_items",
+            "label": "Coluna Tema Sob Medida — Itens (1 por linha)",
+            "name": "sl_comp_custom_items",
+            "type": "textarea",
+            "rows": 5
+        },
+        {
+            "key": "field_sl_comp_builder_title",
+            "label": "Coluna Page Builders — Título",
+            "name": "sl_comp_builder_title",
+            "type": "text"
+        },
+        {
+            "key": "field_sl_comp_builder_items",
+            "label": "Coluna Page Builders — Itens (1 por linha)",
+            "name": "sl_comp_builder_items",
+            "type": "textarea",
+            "rows": 5
+        },
+        {
+            "key": "field_sl_proc_eyebrow",
+            "label": "Processo — Eyebrow",
+            "name": "sl_proc_eyebrow",
+            "type": "text"
+        },
+        {
+            "key": "field_sl_proc_title",
+            "label": "Processo — Título",
+            "name": "sl_proc_title",
+            "type": "text"
+        },
+        {
+            "key": "field_sl_proc_sub",
+            "label": "Processo — Subtítulo",
+            "name": "sl_proc_sub",
+            "type": "textarea",
+            "rows": 2
+        },
+        {
+            "key": "field_sl_step_1_tag",
+            "label": "Etapa 1 — Tag",
+            "name": "sl_step_1_tag",
+            "type": "text"
+        },
+        {
+            "key": "field_sl_step_1_title",
+            "label": "Etapa 1 — Título",
+            "name": "sl_step_1_title",
+            "type": "text"
+        },
+        {
+            "key": "field_sl_step_1_desc",
+            "label": "Etapa 1 — Descrição",
+            "name": "sl_step_1_desc",
+            "type": "textarea",
+            "rows": 3
+        },
+        {
+            "key": "field_sl_step_1_deliverable",
+            "label": "Etapa 1 — Entregável",
+            "name": "sl_step_1_deliverable",
+            "type": "text"
+        },
+        {
+            "key": "field_sl_step_2_tag",
+            "label": "Etapa 2 — Tag",
+            "name": "sl_step_2_tag",
+            "type": "text"
+        },
+        {
+            "key": "field_sl_step_2_title",
+            "label": "Etapa 2 — Título",
+            "name": "sl_step_2_title",
+            "type": "text"
+        },
+        {
+            "key": "field_sl_step_2_desc",
+            "label": "Etapa 2 — Descrição",
+            "name": "sl_step_2_desc",
+            "type": "textarea",
+            "rows": 3
+        },
+        {
+            "key": "field_sl_step_2_deliverable",
+            "label": "Etapa 2 — Entregável",
+            "name": "sl_step_2_deliverable",
+            "type": "text"
+        },
+        {
+            "key": "field_sl_step_3_tag",
+            "label": "Etapa 3 — Tag",
+            "name": "sl_step_3_tag",
+            "type": "text"
+        },
+        {
+            "key": "field_sl_step_3_title",
+            "label": "Etapa 3 — Título",
+            "name": "sl_step_3_title",
+            "type": "text"
+        },
+        {
+            "key": "field_sl_step_3_desc",
+            "label": "Etapa 3 — Descrição",
+            "name": "sl_step_3_desc",
+            "type": "textarea",
+            "rows": 3
+        },
+        {
+            "key": "field_sl_step_3_deliverable",
+            "label": "Etapa 3 — Entregável",
+            "name": "sl_step_3_deliverable",
+            "type": "text"
+        },
+        {
+            "key": "field_sl_step_4_tag",
+            "label": "Etapa 4 — Tag",
+            "name": "sl_step_4_tag",
+            "type": "text"
+        },
+        {
+            "key": "field_sl_step_4_title",
+            "label": "Etapa 4 — Título",
+            "name": "sl_step_4_title",
+            "type": "text"
+        },
+        {
+            "key": "field_sl_step_4_desc",
+            "label": "Etapa 4 — Descrição",
+            "name": "sl_step_4_desc",
+            "type": "textarea",
+            "rows": 3
+        },
+        {
+            "key": "field_sl_step_4_deliverable",
+            "label": "Etapa 4 — Entregável",
+            "name": "sl_step_4_deliverable",
+            "type": "text"
+        }
+    ],
+    "location": [
+        [
+            {
+                "param": "page_template",
+                "operator": "==",
+                "value": "template-servicos-wordpress.php"
+            }
+        ]
+    ],
+    "menu_order": 1,
+    "position": "normal",
+    "style": "default",
+    "label_placement": "top",
+    "active": true
+}

@@ -1,5 +1,10 @@
-<?php get_header() ?>
+<?php
+/**
+ * Fallback principal do tema: carrega o layout do Blog para listagens de posts e arquivos.
+ */
 
-Index.php
+if (!defined('ABSPATH')) {
+    exit;
+}
 
-<?php get_footer() ?>
+include get_template_directory() . '/template-blog.php';

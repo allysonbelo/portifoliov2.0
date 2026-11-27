@@ -211,34 +211,168 @@ add_action('wp_head', 'abc_tech_render_favicon', 5);
 function abc_tech_render_schema_org()
 {
     $schema = array();
+    $lang   = function_exists('pll_current_language') ? pll_current_language('slug') : 'pt';
 
-    if (is_front_page() || is_home() || is_page_template('template-sobre.php')) {
-        $schema = array(
-            '@context'  => 'https://schema.org',
-            '@type'     => 'Person',
-            'name'      => 'Allyson Belo Cavalcante',
-            'jobTitle'  => 'WordPress Architect & Front-End Developer',
-            'url'       => home_url('/'),
-            'sameAs'    => array(
+    if (is_front_page() || is_home() || is_page_template('template-servicos-wordpress.php') || is_page_template('template-sobre.php')) {
+        $person_node = array(
+            '@type'       => 'Person',
+            '@id'         => home_url('/#allyson-belo'),
+            'name'        => 'Allyson Belo Cavalcante',
+            'alternateName' => 'Allyson Belo',
+            'jobTitle'    => ($lang === 'en') ? 'WordPress Developer & Technical SEO Specialist' : (($lang === 'es') ? 'Desarrollador WordPress & Especialista en SEO Técnico' : 'Desenvolvedor WordPress & Especialista em SEO Técnico'),
+            'url'         => home_url('/'),
+            'sameAs'      => array(
                 'https://github.com/allysonbelo',
                 'https://www.linkedin.com/in/allysoncavalcante/',
             ),
-            'knowsAbout' => array(
+            'knowsAbout'  => array(
                 'WordPress Development',
-                'SEO Técnico',
-                'Core Web Vitals',
-                'PHP',
-                'JavaScript',
-                'Front-End Architecture'
+                'Custom WordPress Themes',
+                'Figma to WordPress',
+                'Technical SEO',
+                'Core Web Vitals Optimization',
+                'PHP 8',
+                'Vanilla JavaScript',
+                'Advanced Custom Fields (ACF)'
             )
         );
+
+        if (is_front_page() || is_home() || is_page_template('template-servicos-wordpress.php')) {
+            $service_name = ($lang === 'en') ? 'Custom WordPress Development & Technical SEO' : (($lang === 'es') ? 'Desarrollo WordPress a Medida y SEO Técnico' : 'Desenvolvimento WordPress Sob Medida e SEO Técnico');
+            $service_desc = ($lang === 'en')
+                ? 'Custom WordPress theme development from scratch, Figma to WordPress conversion, Core Web Vitals optimization, and Technical SEO without bloated page builders.'
+                : (($lang === 'es')
+                    ? 'Desarrollo de temas WordPress a medida desde cero, conversión de Figma a WordPress, optimización de Core Web Vitals y SEO Técnico sin maquetadores pesados.'
+                    : 'Desenvolvimento de temas WordPress sob medida do zero, conversão Figma para WordPress, otimização de Core Web Vitals e SEO Técnico sem page builders pesados.');
+
+            $faq_items = array(
+                'pt' => array(
+                    array(
+                        'q' => 'Por que contratar um desenvolvedor WordPress para criar um tema do zero em vez de usar Elementor ou temas prontos?',
+                        'a' => 'Temas prontos e construtores visuais carregam dezenas de arquivos CSS e JavaScript que o seu site não usa, prejudicando o Core Web Vitals e o posicionamento no Google. Um tema WordPress desenvolvido sob medida com PHP, HTML, CSS e JS nativos carrega instantaneamente, é muito mais seguro, não quebra em atualizações e entrega um painel personalizado (via ACF) onde sua equipe edita todo o conteúdo com facilidade.',
+                    ),
+                    array(
+                        'q' => 'Como funciona a conversão de um layout do Figma para WordPress?',
+                        'a' => 'Recebo o protótipo no Figma e codifico o tema WordPress linha por linha, aplicando desenvolvimento Mobile-First, responsividade fluida com CSS clamp() e semântica acessível. Todos os textos, imagens, botões e seções ficam integrados a campos editáveis no painel do WordPress, garantindo autonomia total sem risco de desconfigurar o design.',
+                    ),
+                    array(
+                        'q' => 'Você também otimiza e refatora sites WordPress que já estão no ar?',
+                        'a' => 'Sim. Realizo auditorias completas de performance e SEO Técnico para identificar gargalos de banco de dados, excesso de plugins, scripts bloqueantes e falhas de semântica, refatorando o tema atual ou migrando para uma arquitetura limpa sem perder o ranqueamento existente.',
+                    ),
+                    array(
+                        'q' => 'O site WordPress entregue já vem otimizado para o Google (SEO Técnico)?',
+                        'a' => 'Sim. O SEO Técnico faz parte da fundação do código: hierarquia correta de títulos (H1–H3), HTML5 semântico, dados estruturados Schema.org (JSON-LD), carregamento de fontes locais, imagens otimizadas, compatibilidade total com Rank Math SEO e métricas verdes no Core Web Vitals.',
+                    ),
+                ),
+                'en' => array(
+                    array(
+                        'q' => 'Why hire a custom WordPress developer instead of using Elementor or pre-made themes?',
+                        'a' => 'Pre-made themes and visual page builders load dozens of unused CSS and JavaScript files on every request, hurting Core Web Vitals and organic rankings. A custom WordPress theme built with native PHP, HTML, CSS, and Vanilla JS loads instantaneously, is far more secure, never breaks during updates, and provides a clean ACF-powered admin where your team can easily edit content.',
+                    ),
+                    array(
+                        'q' => 'How does the Figma to WordPress development process work?',
+                        'a' => 'I take your Figma design and hand-code a custom WordPress theme line by line using Mobile-First principles, fluid CSS clamp() responsiveness, and accessible semantic markup. Every section, heading, image, and CTA is wired to structured custom fields so your team has full autonomy without breaking the layout.',
+                    ),
+                    array(
+                        'q' => 'Do you optimize or refactor existing WordPress websites?',
+                        'a' => 'Yes. I perform comprehensive performance and Technical SEO audits to eliminate database bottlenecks, plugin bloat, render-blocking scripts, and semantic issues — either refactoring your current theme or migrating to a clean custom architecture while preserving your organic rankings.',
+                    ),
+                    array(
+                        'q' => 'Is Technical SEO included in custom WordPress development?',
+                        'a' => 'Yes. Technical SEO is built into the code foundation: strict heading hierarchy (H1–H3), semantic HTML5 landmarks, dynamic Schema.org JSON-LD markup, local fonts, optimized images, full Rank Math compatibility, and green Core Web Vitals scores.',
+                    ),
+                ),
+                'es' => array(
+                    array(
+                        'q' => '¿Por qué contratar a un desarrollador WordPress a medida en lugar de usar Elementor o plantillas prefabricadas?',
+                        'a' => 'Las plantillas comerciales y maquetadores visuales cargan decenas de archivos CSS y JavaScript innecesarios, perjudicando los Core Web Vitals y el posicionamiento en Google. Un tema WordPress desarrollado desde cero con PHP, HTML, CSS y JS nativos carga al instante, es mucho más seguro, no se rompe al actualizar y ofrece un panel limpio (con ACF) para editar todo el contenido fácilmente.',
+                    ),
+                    array(
+                        'q' => '¿Cómo funciona la conversión de un diseño de Figma a WordPress?',
+                        'a' => 'Recibo el prototipo en Figma y codifico el tema WordPress línea por línea, aplicando desarrollo Mobile-First, responsividad fluida con CSS clamp() y semántica accesible. Todos los textos, imágenes y secciones quedan integrados en campos editables dentro del panel de WordPress.',
+                    ),
+                    array(
+                        'q' => '¿También optimizas y refactorizas sitios WordPress que ya están publicados?',
+                        'a' => 'Sí. Realizo auditorías completas de rendimiento y SEO Técnico para eliminar cuellos de botella en base de datos, exceso de plugins y scripts bloqueantes, refactorizando el tema actual o migrando a una arquitectura limpia sin perder el posicionamiento orgánico.',
+                    ),
+                    array(
+                        'q' => '¿El sitio WordPress entregado ya viene optimizado para Google (SEO Técnico)?',
+                        'a' => 'Sí. El SEO Técnico es parte de la base del código: jerarquía correcta de encabezados (H1–H3), HTML5 semántico, datos estructurados Schema.org (JSON-LD), fuentes locales, imágenes optimizadas, compatibilidad con Rank Math y métricas verdes en Core Web Vitals.',
+                    ),
+                ),
+            );
+
+            $active_faqs = isset($faq_items[$lang]) ? $faq_items[$lang] : $faq_items['pt'];
+            $faq_entities = array();
+            foreach ($active_faqs as $f) {
+                $faq_entities[] = array(
+                    '@type'          => 'Question',
+                    'name'           => $f['q'],
+                    'acceptedAnswer' => array(
+                        '@type' => 'Answer',
+                        'text'  => $f['a'],
+                    ),
+                );
+            }
+
+            $schema = array(
+                '@context' => 'https://schema.org',
+                '@graph'   => array(
+                    $person_node,
+                    array(
+                        '@type'       => 'ProfessionalService',
+                        '@id'         => home_url('/#wordpress-development-service'),
+                        'name'        => 'Allyson Belo — ' . $service_name,
+                        'description' => $service_desc,
+                        'url'         => get_permalink() ?: home_url('/'),
+                        'provider'    => array('@id' => home_url('/#allyson-belo')),
+                        'areaServed'  => array('BR', 'US', 'PT', 'ES'),
+                        'serviceType' => array(
+                            'Custom WordPress Theme Development',
+                            'Figma to WordPress Conversion',
+                            'WordPress Core Web Vitals Optimization',
+                            'Technical SEO for WordPress'
+                        ),
+                    ),
+                    array(
+                        '@type'      => 'FAQPage',
+                        '@id'        => (get_permalink() ?: home_url('/')) . '#faq',
+                        'mainEntity' => $faq_entities,
+                    ),
+                ),
+            );
+        } else {
+            $schema = array_merge(array('@context' => 'https://schema.org'), $person_node);
+        }
     } elseif (is_page_template('template-projetos.php')) {
+        $projs = get_posts(array(
+            'post_type'      => 'project',
+            'post_status'    => 'publish',
+            'posts_per_page' => 15,
+            'orderby'        => 'menu_order date',
+            'order'          => 'DESC',
+        ));
+        $item_list = array();
+        $pos = 1;
+        foreach ($projs as $p) {
+            $item_list[] = array(
+                '@type'    => 'ListItem',
+                'position' => $pos++,
+                'name'     => get_the_title($p),
+                'url'      => get_permalink($p),
+            );
+        }
         $schema = array(
             '@context'    => 'https://schema.org',
             '@type'       => 'CollectionPage',
-            'name'        => get_the_title() ?: 'Portfólio de Projetos',
-            'description' => get_field('portfolio_description') ?: 'Uma seleção de projetos de alta performance, focados em arquitetura WordPress, otimização técnica de SEO e interfaces conversivas.',
+            'name'        => get_the_title() ?: 'Portfólio de Projetos WordPress & E-commerce',
+            'description' => get_field('portfolio_description') ?: 'Portfólio de projetos de alta performance em WordPress, temas sob medida, plugins, lojas Shopify 2.0 e WooCommerce e SEO Técnico.',
             'url'         => get_permalink(),
+            'mainEntity'  => array(
+                '@type'           => 'ItemList',
+                'numberOfItems'   => count($item_list),
+                'itemListElement' => $item_list,
+            ),
         );
     } elseif (is_page_template('template-contato.php')) {
         $schema = array(
@@ -279,7 +413,9 @@ function abc_tech_scripts()
     // Enfileiramento das folhas de estilo
     wp_enqueue_style('abc-tech-reset', get_template_directory_uri() . '/css/reset.css', array(), $version);
     wp_enqueue_style('abc-tech-fonts', get_template_directory_uri() . '/css/fonts.css', array(), $version);
-    wp_enqueue_style('abc-tech-base', get_template_directory_uri() . '/css/base.css', array('abc-tech-reset', 'abc-tech-fonts'), $version);
+    $base_css_path   = get_template_directory() . '/css/base.css';
+    $base_css_ver    = file_exists($base_css_path) ? filemtime($base_css_path) : $version;
+    wp_enqueue_style('abc-tech-base', get_template_directory_uri() . '/css/base.css', array('abc-tech-reset', 'abc-tech-fonts'), $base_css_ver);
 
     // Arquivos modulares criados anteriormente (com cache busting dinâmico para header)
     $header_css_path = get_template_directory() . '/css/header.css';
@@ -292,7 +428,21 @@ function abc_tech_scripts()
     wp_enqueue_style('abc-tech-stack', get_template_directory_uri() . '/css/stack.css', array('abc-tech-base'), $version);
     wp_enqueue_style('abc-tech-experience', get_template_directory_uri() . '/css/experience.css', array('abc-tech-base'), $version);
     wp_enqueue_style('abc-tech-cta', get_template_directory_uri() . '/css/cta.css', array('abc-tech-base'), $version);
-    wp_enqueue_style('abc-tech-projetos', get_template_directory_uri() . '/css/projetos.css', array('abc-tech-base'), $version);
+    $proj_css_path = get_template_directory() . '/css/projetos.css';
+    $proj_css_ver  = file_exists($proj_css_path) ? filemtime($proj_css_path) : $version;
+    wp_enqueue_style('abc-tech-projetos', get_template_directory_uri() . '/css/projetos.css', array('abc-tech-base'), $proj_css_ver);
+
+    if (is_front_page() || is_home() || is_page_template('template-servicos-wordpress.php')) {
+        $srv_css_path = get_template_directory() . '/css/servicos-wordpress.css';
+        $srv_css_ver  = file_exists($srv_css_path) ? filemtime($srv_css_path) : $version;
+        wp_enqueue_style('abc-tech-servicos-wp', get_template_directory_uri() . '/css/servicos-wordpress.css', array('abc-tech-base'), $srv_css_ver);
+    }
+
+    if (is_page_template('template-blog.php') || is_singular('post') || is_home() || is_category() || is_tag()) {
+        $blog_css_path = get_template_directory() . '/css/blog.css';
+        $blog_css_ver  = file_exists($blog_css_path) ? filemtime($blog_css_path) : $version;
+        wp_enqueue_style('abc-tech-blog', get_template_directory_uri() . '/css/blog.css', array('abc-tech-base'), $blog_css_ver);
+    }
 
     if (is_singular('project')) {
         // CORRIGIDO: Nome do arquivo agora bate com o que está na pasta css/ (single-projeto.css)
@@ -320,6 +470,10 @@ function abc_tech_scripts()
         }
 
         wp_enqueue_style('abc-tech-contato', get_template_directory_uri() . '/css/contato.css', array('abc-tech-base'), $versao_css, 'all');
+
+        $modal_js_path = get_template_directory() . '/js/contact-modal.js';
+        $modal_js_ver  = file_exists($modal_js_path) ? filemtime($modal_js_path) : $version;
+        wp_enqueue_script('abc-tech-contact-modal', get_template_directory_uri() . '/js/contact-modal.js', array(), $modal_js_ver, true);
     }
 
     // Carrega o CSS específico para a página 404
@@ -348,8 +502,10 @@ function abc_tech_scripts()
         wp_enqueue_style('abc-tech-sobre', get_template_directory_uri() . '/css/sobre.css', array('abc-tech-base'), $versao_css, 'all');
     }
 
-    // Arquivo style.css principal
-    wp_enqueue_style('abc-tech-style', get_stylesheet_uri(), array('abc-tech-base'), $version);
+    // Arquivo style.css principal (com cache busting dinâmico)
+    $style_css_path = get_stylesheet_directory() . '/style.css';
+    $style_css_ver  = file_exists($style_css_path) ? filemtime($style_css_path) : $version;
+    wp_enqueue_style('abc-tech-style', get_stylesheet_uri(), array('abc-tech-base'), $style_css_ver);
 
     // Enfileiramento do JavaScript Modular (carregado no footer, com cache busting para navigation)
     $nav_js_path = get_template_directory() . '/js/navigation.js';
@@ -357,7 +513,9 @@ function abc_tech_scripts()
     wp_enqueue_script('abc-tech-navigation', get_template_directory_uri() . '/js/navigation.js', array(), $nav_js_ver, true);
     wp_enqueue_script('abc-tech-animations', get_template_directory_uri() . '/js/animations.js', array(), $version, true);
     wp_enqueue_script('abc-tech-typing', get_template_directory_uri() . '/js/typing-hero.js', array(), $version, true);
-    wp_enqueue_script('abc-tech-projetos-view', get_template_directory_uri() . '/js/projetos-view.js', array(), $version, true);
+    $proj_js_path = get_template_directory() . '/js/projetos-view.js';
+    $proj_js_ver  = file_exists($proj_js_path) ? filemtime($proj_js_path) : $version;
+    wp_enqueue_script('abc-tech-projetos-view', get_template_directory_uri() . '/js/projetos-view.js', array(), $proj_js_ver, true);
     wp_enqueue_script('abc-tech-typewriter-cards', get_template_directory_uri() . '/js/typewriter-cards.js', array(), $version, true);
 }
 add_action('wp_enqueue_scripts', 'abc_tech_scripts');
@@ -379,32 +537,89 @@ if (function_exists('acf_add_options_page')) {
 }
 
 // 2. Função para exibir o ícone no front-end
-function abc_tech_edit_section_icon($acf_target, $page_id = null)
-{
-    // Só exibe se o utilizador tiver permissão para editar
-    if (!current_user_can('edit_posts')) return;
+if (!function_exists('abc_tech_edit_section_icon')) {
+    function abc_tech_edit_section_icon($acf_target, $page_id = null, $custom_label = null)
+    {
+        // Só exibe se o utilizador tiver permissão para editar
+        if (!current_user_can('edit_posts')) return;
 
-    $edit_url = '';
+        $edit_url = '';
 
-    // Verifica se estamos a apontar para a Página de Opções
-    if ($page_id === 'option' || $page_id === 'options') {
-        $edit_url = admin_url('admin.php?page=opcoes-tema') . '&acf_focus=' . $acf_target;
-    } else {
-        // Se não for passado um ID, tenta usar o post atual
-        if (!$page_id) {
-            global $post;
-            $page_id = isset($post->ID) ? $post->ID : false;
+        // Verifica se estamos a apontar para a Página de Opções
+        if ($page_id === 'option' || $page_id === 'options') {
+            $edit_url = admin_url('admin.php?page=opcoes-tema') . '&acf_focus=' . $acf_target;
+        } else {
+            // Se não for passado um ID, tenta usar o post atual
+            if (!$page_id) {
+                global $post;
+                $page_id = isset($post->ID) ? $post->ID : false;
+            }
+
+            if (!$page_id) return;
+
+            // Cria o link de edição do post com o parâmetro de foco
+            $edit_url = html_entity_decode(get_edit_post_link($page_id)) . '&acf_focus=' . $acf_target;
         }
 
-        if (!$page_id) return;
+        // Mapeamento amigável e i18n para os grupos de campos ACF
+        $target_labels = array(
+            'group_hero_section'        => __('Editar Hero', 'abc-theme'),
+            'group_tech_stack_section'  => __('Editar Stack', 'abc-theme'),
+            'group_experience_section'  => __('Editar Experiência', 'abc-theme'),
+            'group_cta_section'         => __('Editar CTA', 'abc-theme'),
+            'group_about_hero'          => __('Editar Apresentação', 'abc-theme'),
+            'group_about_edu'           => __('Editar Formação', 'abc-theme'),
+            'group_about_metrics'       => __('Editar Métricas', 'abc-theme'),
+            'group_portfolio_page'          => __('Editar Projetos', 'abc-theme'),
+            'group_contact_page'            => __('Editar Contato', 'abc-theme'),
+            'group_services_faq_section'    => __('Editar Serviços & FAQ', 'abc-theme'),
+            'group_service_landing_page'    => __('Editar Página Serviços WP', 'abc-theme'),
+            'group_blog_page'               => __('Editar Blog', 'abc-theme'),
+        );
 
-        // Cria o link de edição do post com o parâmetro de foco
-        $edit_url = html_entity_decode(get_edit_post_link($page_id)) . '&acf_focus=' . $acf_target;
+        if (!empty($custom_label)) {
+            $label_text = $custom_label;
+        } elseif (isset($target_labels[$acf_target])) {
+            $label_text = $target_labels[$acf_target];
+        } else {
+            $clean_slug = str_replace(array('group_', '_section', '_page', '_'), array('', '', '', ' '), $acf_target);
+            $label_text = sprintf(__('Editar %s', 'abc-theme'), ucwords($clean_slug));
+        }
+
+        echo '<a href="' . esc_url($edit_url) . '" class="abc_tech-acf-edit-icon" target="_blank" title="' . esc_attr($label_text) . '" aria-label="' . esc_attr($label_text) . '">
+                <span class="edit-icon-svg" aria-hidden="true">
+                    <svg width="14" height="14" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round">
+                        <path d="M11 4H4a2 2 0 0 0-2 2v14a2 2 0 0 0 2 2h14a2 2 0 0 0 2-2v-7"></path>
+                        <path d="M18.5 2.5a2.121 2.121 0 0 1 3 3L12 15l-4 1 1-4 9.5-9.5z"></path>
+                    </svg>
+                </span>
+                <span class="edit-icon-label">' . esc_html($label_text) . '</span>
+              </a>';
     }
+}
 
-    echo '<a href="' . esc_url($edit_url) . '" class="abc_tech-acf-edit-icon" target="_blank" title="Editar esta secção">
-            <svg width="14" height="14" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M11 4H4a2 2 0 0 0-2 2v14a2 2 0 0 0 2 2h14a2 2 0 0 0 2-2v-7"></path><path d="M18.5 2.5a2.121 2.121 0 0 1 3 3L12 15l-4 1 1-4 9.5-9.5z"></path></svg>
-          </a>';
+// Suporte para delimitação visual da seção ao passar o mouse sobre o botão (fallback JS além de CSS :has)
+add_action('wp_footer', 'abc_tech_acf_edit_hover_script');
+function abc_tech_acf_edit_hover_script()
+{
+    if (!current_user_can('edit_posts')) return;
+    ?>
+    <script>
+    document.addEventListener('DOMContentLoaded', function() {
+        var editIcons = document.querySelectorAll('.abc_tech-acf-edit-icon');
+        editIcons.forEach(function(icon) {
+            var section = icon.closest('.editable-section');
+            if (!section) return;
+            icon.addEventListener('mouseenter', function() {
+                section.classList.add('is-editing-hover');
+            });
+            icon.addEventListener('mouseleave', function() {
+                section.classList.remove('is-editing-hover');
+            });
+        });
+    });
+    </script>
+    <?php
 }
 
 // 3. Script para fechar blocos e fazer scroll/destaque no painel do WordPress
@@ -450,15 +665,17 @@ function abc_tech_acf_highlight_script()
             // =========================================================================
             const focusName = "<?php echo esc_js($focus); ?>";
             
-            if (focusName) {
+            function applyAcfFocus() {
+                if (!focusName) return false;
                 const acfMetaboxes = document.querySelectorAll('.postbox.acf-postbox');
                 acfMetaboxes.forEach(box => box.classList.add('closed'));
 
                 const targetElement = document.querySelector('[data-name="' + focusName + '"]') || document.getElementById('acf-' + focusName);
-
                 if (targetElement) {
                     const metabox = targetElement.closest('.postbox');
                     if (metabox) {
+                        metabox.classList.add('abc-focused-metabox');
+                        document.body.classList.add('has-acf-drawer-focus');
                         metabox.classList.remove('closed');
                         const toggleBtn = metabox.querySelector('.handlediv');
                         if (toggleBtn) toggleBtn.setAttribute('aria-expanded', 'true');
@@ -485,6 +702,20 @@ function abc_tech_acf_highlight_script()
                             }
                         }, 300);
                     }, 150);
+                    return true;
+                }
+                return false;
+            }
+
+            if (focusName) {
+                if (!applyAcfFocus()) {
+                    let attempts = 0;
+                    const focusInterval = setInterval(function() {
+                        attempts++;
+                        if (applyAcfFocus() || attempts > 25) {
+                            clearInterval(focusInterval);
+                        }
+                    }, 120);
                 }
             }
 
@@ -555,10 +786,16 @@ function abc_tech_register_polylang_strings()
     pll_register_string('General UI', 'Entre em Contato', 'abc-tech');
     pll_register_string('General UI', 'Todos os direitos reservados.', 'abc-tech');
 
-    // Grupo: Página 404
-    pll_register_string('404 Page', 'Oops! Rota não encontrada.', 'abc-tech');
-    pll_register_string('404 Page', 'Parece que você tentou acessar um endpoint que não existe. A página pode ter sido movida, excluída ou talvez você tenha digitado a URL incorretamente.', 'abc-tech');
-    pll_register_string('404 Page', 'Voltar para a Home', 'abc-tech');
+    // Grupo: Contact Success Modal
+    pll_register_string('Contact Modal', 'TRANSMISSÃO CONCLUÍDA COM SUCESSO', 'abc-tech');
+    pll_register_string('Contact Modal', 'Solicitação Enviada com Sucesso!', 'abc-tech');
+    pll_register_string('Contact Modal', 'Seus dados foram criptografados e entregues diretamente ao meu terminal de trabalho. Analisarei suas especificações e retornarei com uma proposta técnica em até 24 horas úteis.', 'abc-tech');
+    pll_register_string('Contact Modal', 'STATUS DA CONEXÃO', 'abc-tech');
+    pll_register_string('Contact Modal', 'RECEBIDO NO TERMINAL', 'abc-tech');
+    pll_register_string('Contact Modal', 'SLA DE RESPOSTA', 'abc-tech');
+    pll_register_string('Contact Modal', '≤ 24 HORAS ÚTEIS', 'abc-tech');
+    pll_register_string('Contact Modal', 'PROTOCOLO DE SEGURANÇA', 'abc-tech');
+    pll_register_string('Contact Modal', 'Concluir Protocolo →', 'abc-tech');
 }
 add_action('init', 'abc_tech_register_polylang_strings');
 
@@ -607,3 +844,19 @@ require_once get_template_directory() . '/inc/agent-discovery.php';
  * =========================================================================
  */
 require_once get_template_directory() . '/inc/license-manager.php';
+
+/**
+ * =========================================================================
+ * PROTEÇÃO ANTI-SPAM (CONTACT FORM 7)
+ * =========================================================================
+ */
+require_once get_template_directory() . '/inc/spam-protection.php';
+
+/**
+ * =========================================================================
+ * TELA DE LOGIN PERSONALIZADA (TERMINAL)
+ * =========================================================================
+ */
+require_once get_template_directory() . '/inc/custom-login.php';
+
+

@@ -38,24 +38,24 @@ $typing_texts = get_field('hero_code_snippet') ?: "function buildFast() {\n  ret
             
             <div class="hero-status">
                 <span class="status-dot"></span>
-                <span class="status-text"><?php echo esc_html( $status_text ); ?></span>
+                <span class="status-text" data-acf-field="hero_status_text"><?php echo esc_html( $status_text ); ?></span>
             </div>
             
             <h1 class="hero-title">
-                <span class="title-line text-white"><?php echo esc_html( $title_line_1 ); ?></span><br>
-                <span class="title-line text-blue"><?php echo esc_html( $title_line_2 ); ?></span> <span class="text-white">&amp;</span><br>
-                <span class="title-line text-orange"><?php echo esc_html( $title_line_3 ); ?></span>
+                <span class="title-line text-white" data-acf-field="hero_title_line_1"><?php echo esc_html( $title_line_1 ); ?></span><br>
+                <span class="title-line text-blue" data-acf-field="hero_title_line_2"><?php echo esc_html( $title_line_2 ); ?></span> <span class="text-white">&amp;</span><br>
+                <span class="title-line text-orange" data-acf-field="hero_title_line_3"><?php echo esc_html( $title_line_3 ); ?></span>
             </h1>
             
-            <p class="hero-description">
+            <p class="hero-description" data-acf-field="hero_description">
                 <?php echo esc_html( $description ); ?>
             </p>
             
             <div class="hero-actions">
-                <a href="<?php echo esc_url( $btn1_url ); ?>" target="<?php echo esc_attr( $btn1_target ); ?>" class="btn btn-primary">
+                <a href="<?php echo esc_url( $btn1_url ); ?>" target="<?php echo esc_attr( $btn1_target ); ?>" class="btn btn-primary" data-acf-field="hero_btn_primary_text">
                     <?php echo esc_html( $btn1_text ); ?>
                 </a>
-                <a href="<?php echo esc_url( $btn2_url ); ?>" target="<?php echo esc_attr( $btn2_target ); ?>" class="btn btn-secondary">
+                <a href="<?php echo esc_url( $btn2_url ); ?>" target="<?php echo esc_attr( $btn2_target ); ?>" class="btn btn-secondary" data-acf-field="hero_btn_secondary_text">
                     <?php echo esc_html( $btn2_text ); ?>
                 </a>
             </div>
@@ -71,7 +71,7 @@ $typing_texts = get_field('hero_code_snippet') ?: "function buildFast() {\n  ret
                     </div>
                 </div>
                 <div class="window-body">
-                    <pre><code id="typing-text" data-typing="<?php echo esc_attr( $typing_texts ); ?>"></code></pre>
+                    <pre><code id="typing-text" data-acf-field="hero_code_snippet" data-typing="<?php echo esc_attr( $typing_texts ); ?>"></code></pre>
                 </div>
             </div>
             <div class="hero-glow"></div>

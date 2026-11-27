@@ -1,0 +1,379 @@
+{
+    "key": "group_services_faq_section",
+    "title": "Serviços WordPress & FAQ (Home / Serviços)",
+    "fields": [
+        {
+            "key": "field_srv_eyebrow",
+            "label": "Eyebrow (Badge Superior)",
+            "name": "srv_eyebrow",
+            "type": "text",
+            "required": false
+        },
+        {
+            "key": "field_srv_title",
+            "label": "Título da Seção de Serviços",
+            "name": "srv_title",
+            "type": "text",
+            "required": false
+        },
+        {
+            "key": "field_srv_subtitle",
+            "label": "Subtítulo da Seção de Serviços",
+            "name": "srv_subtitle",
+            "type": "textarea",
+            "rows": 2,
+            "required": false
+        },
+        {
+            "key": "field_srv_c1_tag",
+            "label": "Serviço 1 — Tag",
+            "name": "srv_c1_tag",
+            "type": "text"
+        },
+        {
+            "key": "field_srv_c1_title",
+            "label": "Serviço 1 — Título",
+            "name": "srv_c1_title",
+            "type": "text"
+        },
+        {
+            "key": "field_srv_c1_desc",
+            "label": "Serviço 1 — Descrição",
+            "name": "srv_c1_desc",
+            "type": "textarea",
+            "rows": 3
+        },
+        {
+            "key": "field_srv_c1_bullets",
+            "label": "Serviço 1 — Tópicos (1 por linha)",
+            "name": "srv_c1_bullets",
+            "type": "textarea",
+            "rows": 3
+        },
+        {
+            "key": "field_srv_c1_case_label",
+            "label": "Serviço 1 — Texto do Link de Case",
+            "name": "srv_c1_case_label",
+            "type": "text"
+        },
+        {
+            "key": "field_srv_c1_case_url",
+            "label": "Serviço 1 — URL do Case",
+            "name": "srv_c1_case_url",
+            "type": "url"
+        },
+        {
+            "key": "field_srv_c2_tag",
+            "label": "Serviço 2 — Tag",
+            "name": "srv_c2_tag",
+            "type": "text"
+        },
+        {
+            "key": "field_srv_c2_title",
+            "label": "Serviço 2 — Título",
+            "name": "srv_c2_title",
+            "type": "text"
+        },
+        {
+            "key": "field_srv_c2_desc",
+            "label": "Serviço 2 — Descrição",
+            "name": "srv_c2_desc",
+            "type": "textarea",
+            "rows": 3
+        },
+        {
+            "key": "field_srv_c2_bullets",
+            "label": "Serviço 2 — Tópicos (1 por linha)",
+            "name": "srv_c2_bullets",
+            "type": "textarea",
+            "rows": 3
+        },
+        {
+            "key": "field_srv_c2_case_label",
+            "label": "Serviço 2 — Texto do Link de Case",
+            "name": "srv_c2_case_label",
+            "type": "text"
+        },
+        {
+            "key": "field_srv_c2_case_url",
+            "label": "Serviço 2 — URL do Case",
+            "name": "srv_c2_case_url",
+            "type": "url"
+        },
+        {
+            "key": "field_srv_c3_tag",
+            "label": "Serviço 3 — Tag",
+            "name": "srv_c3_tag",
+            "type": "text"
+        },
+        {
+            "key": "field_srv_c3_title",
+            "label": "Serviço 3 — Título",
+            "name": "srv_c3_title",
+            "type": "text"
+        },
+        {
+            "key": "field_srv_c3_desc",
+            "label": "Serviço 3 — Descrição",
+            "name": "srv_c3_desc",
+            "type": "textarea",
+            "rows": 3
+        },
+        {
+            "key": "field_srv_c3_bullets",
+            "label": "Serviço 3 — Tópicos (1 por linha)",
+            "name": "srv_c3_bullets",
+            "type": "textarea",
+            "rows": 3
+        },
+        {
+            "key": "field_srv_c3_case_label",
+            "label": "Serviço 3 — Texto do Link de Case",
+            "name": "srv_c3_case_label",
+            "type": "text"
+        },
+        {
+            "key": "field_srv_c3_case_url",
+            "label": "Serviço 3 — URL do Case",
+            "name": "srv_c3_case_url",
+            "type": "url"
+        },
+        {
+            "key": "field_srv_c4_tag",
+            "label": "Serviço 4 — Tag",
+            "name": "srv_c4_tag",
+            "type": "text"
+        },
+        {
+            "key": "field_srv_c4_title",
+            "label": "Serviço 4 — Título",
+            "name": "srv_c4_title",
+            "type": "text"
+        },
+        {
+            "key": "field_srv_c4_desc",
+            "label": "Serviço 4 — Descrição",
+            "name": "srv_c4_desc",
+            "type": "textarea",
+            "rows": 3
+        },
+        {
+            "key": "field_srv_c4_bullets",
+            "label": "Serviço 4 — Tópicos (1 por linha)",
+            "name": "srv_c4_bullets",
+            "type": "textarea",
+            "rows": 3
+        },
+        {
+            "key": "field_srv_c4_case_label",
+            "label": "Serviço 4 — Texto do Link de Case",
+            "name": "srv_c4_case_label",
+            "type": "text"
+        },
+        {
+            "key": "field_srv_c4_case_url",
+            "label": "Serviço 4 — URL do Case",
+            "name": "srv_c4_case_url",
+            "type": "url"
+        },
+        {
+            "key": "field_srv_c5_tag",
+            "label": "Serviço 5 — Tag",
+            "name": "srv_c5_tag",
+            "type": "text"
+        },
+        {
+            "key": "field_srv_c5_title",
+            "label": "Serviço 5 — Título",
+            "name": "srv_c5_title",
+            "type": "text"
+        },
+        {
+            "key": "field_srv_c5_desc",
+            "label": "Serviço 5 — Descrição",
+            "name": "srv_c5_desc",
+            "type": "textarea",
+            "rows": 3
+        },
+        {
+            "key": "field_srv_c5_bullets",
+            "label": "Serviço 5 — Tópicos (1 por linha)",
+            "name": "srv_c5_bullets",
+            "type": "textarea",
+            "rows": 3
+        },
+        {
+            "key": "field_srv_c5_case_label",
+            "label": "Serviço 5 — Texto do Link de Case",
+            "name": "srv_c5_case_label",
+            "type": "text"
+        },
+        {
+            "key": "field_srv_c5_case_url",
+            "label": "Serviço 5 — URL do Case",
+            "name": "srv_c5_case_url",
+            "type": "url"
+        },
+        {
+            "key": "field_srv_c6_tag",
+            "label": "Serviço 6 — Tag",
+            "name": "srv_c6_tag",
+            "type": "text"
+        },
+        {
+            "key": "field_srv_c6_title",
+            "label": "Serviço 6 — Título",
+            "name": "srv_c6_title",
+            "type": "text"
+        },
+        {
+            "key": "field_srv_c6_desc",
+            "label": "Serviço 6 — Descrição",
+            "name": "srv_c6_desc",
+            "type": "textarea",
+            "rows": 3
+        },
+        {
+            "key": "field_srv_c6_bullets",
+            "label": "Serviço 6 — Tópicos (1 por linha)",
+            "name": "srv_c6_bullets",
+            "type": "textarea",
+            "rows": 3
+        },
+        {
+            "key": "field_srv_c6_case_label",
+            "label": "Serviço 6 — Texto do Link de Case",
+            "name": "srv_c6_case_label",
+            "type": "text"
+        },
+        {
+            "key": "field_srv_c6_case_url",
+            "label": "Serviço 6 — URL do Case",
+            "name": "srv_c6_case_url",
+            "type": "url"
+        },
+        {
+            "key": "field_srv_footer_cta",
+            "label": "Barra CTA — Texto",
+            "name": "srv_footer_cta",
+            "type": "text"
+        },
+        {
+            "key": "field_srv_footer_btn_text",
+            "label": "Barra CTA — Texto do Botão",
+            "name": "srv_footer_btn_text",
+            "type": "text"
+        },
+        {
+            "key": "field_srv_footer_btn_url",
+            "label": "Barra CTA — URL do Botão",
+            "name": "srv_footer_btn_url",
+            "type": "url"
+        },
+        {
+            "key": "field_faq_eyebrow",
+            "label": "FAQ — Eyebrow",
+            "name": "faq_eyebrow",
+            "type": "text"
+        },
+        {
+            "key": "field_faq_title",
+            "label": "FAQ — Título",
+            "name": "faq_title",
+            "type": "text"
+        },
+        {
+            "key": "field_faq_subtitle",
+            "label": "FAQ — Subtítulo",
+            "name": "faq_subtitle",
+            "type": "textarea",
+            "rows": 2
+        },
+        {
+            "key": "field_faq_1_q",
+            "label": "FAQ 1 — Pergunta",
+            "name": "faq_1_q",
+            "type": "text"
+        },
+        {
+            "key": "field_faq_1_a",
+            "label": "FAQ 1 — Resposta",
+            "name": "faq_1_a",
+            "type": "textarea",
+            "rows": 3
+        },
+        {
+            "key": "field_faq_2_q",
+            "label": "FAQ 2 — Pergunta",
+            "name": "faq_2_q",
+            "type": "text"
+        },
+        {
+            "key": "field_faq_2_a",
+            "label": "FAQ 2 — Resposta",
+            "name": "faq_2_a",
+            "type": "textarea",
+            "rows": 3
+        },
+        {
+            "key": "field_faq_3_q",
+            "label": "FAQ 3 — Pergunta",
+            "name": "faq_3_q",
+            "type": "text"
+        },
+        {
+            "key": "field_faq_3_a",
+            "label": "FAQ 3 — Resposta",
+            "name": "faq_3_a",
+            "type": "textarea",
+            "rows": 3
+        },
+        {
+            "key": "field_faq_4_q",
+            "label": "FAQ 4 — Pergunta",
+            "name": "faq_4_q",
+            "type": "text"
+        },
+        {
+            "key": "field_faq_4_a",
+            "label": "FAQ 4 — Resposta",
+            "name": "faq_4_a",
+            "type": "textarea",
+            "rows": 3
+        },
+        {
+            "key": "field_faq_5_q",
+            "label": "FAQ 5 — Pergunta",
+            "name": "faq_5_q",
+            "type": "text"
+        },
+        {
+            "key": "field_faq_5_a",
+            "label": "FAQ 5 — Resposta",
+            "name": "faq_5_a",
+            "type": "textarea",
+            "rows": 3
+        }
+    ],
+    "location": [
+        [
+            {
+                "param": "page_type",
+                "operator": "==",
+                "value": "front_page"
+            }
+        ],
+        [
+            {
+                "param": "page_template",
+                "operator": "==",
+                "value": "template-servicos-wordpress.php"
+            }
+        ]
+    ],
+    "menu_order": 4,
+    "position": "normal",
+    "style": "default",
+    "label_placement": "top",
+    "active": true
+}

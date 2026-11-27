@@ -15,7 +15,7 @@ get_header();
 $hero_prompt  = get_field('about_prompt') ?: __('// SYSTEM.OUT.PRINTLN("HELLO, WORLD");', 'abc-tech');
 $hero_title_1 = get_field('about_title_1') ?: __('Arquitetando a Web', 'abc-tech');
 $hero_title_2 = get_field('about_title_2') ?: __('Linha por Linha.', 'abc-tech');
-$hero_bio     = get_field('about_bio') ?: __('<p>Sou Allyson Belo, um desenvolvedor movido pela busca incessante pela performance e precisão. Minha trajetória na tecnologia começou não apenas com o desejo de criar interfaces bonitas, mas com a obsessão de entender como a web funciona em sua essência.</p><p>Acredito que o verdadeiro design reside na fundação de um código limpo, semântico e altamente otimizado. Como arquiteto focado em WordPress e SEO Técnico, transformo problemas complexos em soluções elegantes, garantindo que cada projeto não apenas brilhe visualmente, mas domine os motores de busca.</p><p>Quando não estou auditando Core Web Vitals ou estruturando ecossistemas complexos de dados, estou explorando novas fronteiras no desenvolvimento Front-End, sempre buscando a interseção perfeita entre forma e função.</p>', 'abc-tech');
+$hero_bio     = get_field('about_bio') ?: __('<p>Como <strong>arquiteto WordPress</strong> e desenvolvedor front-end especialista em SEO técnico, minha trajetória é movida pela busca incessante pela performance e precisão. Minha jornada na tecnologia começou não apenas com o desejo de criar interfaces bonitas, mas com a obsessão de entender como a web funciona em sua essência.</p><p>Acredito que o verdadeiro trabalho de um <strong>arquiteto WordPress</strong> reside na fundação de um código limpo, semântico e altamente otimizado. Transformo problemas complexos em soluções elegantes, garantindo que cada projeto não apenas brilhe visualmente, mas domine os motores de busca e entregue notas máximas no Core Web Vitals.</p>', 'abc-tech');
 
 // Tratamento flexível para o campo de Download do CV (File Array, ID ou URL String)
 $cv_field    = get_field('about_cv_file');
@@ -57,25 +57,25 @@ $metrics_title = get_field('about_metrics_title') ?: __('Métricas Operacionais'
         <div class="container about-hero-grid">
 
             <div class="about-content reveal-element">
-                <div class="system-prompt">
+                <div class="system-prompt" data-acf-field="about_prompt">
                     <span class="prompt-icon">_</span>
                     <span class="prompt-text"><?php echo esc_html($hero_prompt); ?></span>
                 </div>
 
-                <h1 class="about-title">
+                <h1 class="about-title" data-acf-field="about_title_1">
                     <?php echo esc_html($hero_title_1); ?> <br>
-                    <span class="highlight-primary"><?php echo esc_html($hero_title_2); ?></span>
+                    <span class="highlight-primary" data-acf-field="about_title_2"><?php echo esc_html($hero_title_2); ?></span>
                 </h1>
 
-                <div class="about-bio">
-                    <?php if (get_the_content()) : ?>
-                        <?php the_content(); ?>
-                    <?php else : ?>
+                <div class="about-bio" data-acf-field="about_bio">
+                    <?php if ($hero_bio) : ?>
                         <?php echo wp_kses_post(wpautop($hero_bio)); ?>
+                    <?php else : ?>
+                        <?php the_content(); ?>
                     <?php endif; ?>
                 </div>
 
-                <a href="<?php echo esc_url($hero_cv_url); ?>" class="btn-download-cv" target="_blank" rel="noopener noreferrer">
+                <a href="<?php echo esc_url($hero_cv_url); ?>" class="btn-download-cv" target="_blank" rel="noopener noreferrer" data-acf-field="about_cv_file">
                     <svg width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="3" stroke-linecap="round" stroke-linejoin="round">
                         <path d="M21 15v4a2 2 0 0 1-2 2H5a2 2 0 0 1-2-2v-4"></path>
                         <polyline points="7 10 12 15 17 10"></polyline>
@@ -92,17 +92,17 @@ $metrics_title = get_field('about_metrics_title') ?: __('Métricas Operacionais'
                 $img_url = $hero_image ? $hero_image['url'] : get_template_directory_uri() . '/images/front-end-wordpress-developer-and-technical-seo.webp';
                 $img_alt = $hero_image ? $hero_image['alt'] : __('Allyson Belo - Desenvolvedor', 'abc-tech');
                 ?>
-                <img src="<?php echo esc_url($img_url); ?>" alt="<?php echo esc_attr($img_alt); ?>" class="profile-image">
+                <img src="<?php echo esc_url($img_url); ?>" alt="<?php echo esc_attr($img_alt); ?>" class="profile-image" data-acf-field="about_image">
 
-                <div class="status-badge">
+                <div class="status-badge" data-acf-field="about_status_value">
                     <div class="status-icon">
                         <svg width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2">
                             <polyline points="22 12 18 12 15 21 9 3 6 12 2 12"></polyline>
                         </svg>
                     </div>
                     <div class="status-info">
-                        <span class="status-label"><?php echo esc_html($status_label); ?></span>
-                        <span class="status-value"><?php echo esc_html($status_value); ?></span>
+                        <span class="status-label" data-acf-field="about_status_label"><?php echo esc_html($status_label); ?></span>
+                        <span class="status-value" data-acf-field="about_status_value"><?php echo esc_html($status_value); ?></span>
                     </div>
                 </div>
             </div>
@@ -123,7 +123,7 @@ $metrics_title = get_field('about_metrics_title') ?: __('Métricas Operacionais'
         ?>
 
         <div class="container">
-            <h2 class="section-title">
+            <h2 class="section-title" data-acf-field="about_edu_title">
                 <svg width="28" height="28" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" style="margin-right: 12px; color: var(--color-secondary);">
                     <path d="M22 10v6M2 10l10-5 10 5-10 5z"></path>
                     <path d="M6 12v5c3 3 9 3 12 0v-5"></path>
@@ -152,16 +152,16 @@ $metrics_title = get_field('about_metrics_title') ?: __('Métricas Operacionais'
                         $e_desc = get_field("about_edu_{$i}_desc");
                         $delay_attr = ($delay_edu > 0) ? 'style="transition-delay: ' . $delay_edu . 's;"' : '';
                 ?>
-                        <div class="edu-card reveal-element" <?php echo $delay_attr; ?>>
+                        <div class="edu-card reveal-element" data-acf-field="about_edu_<?php echo $i; ?>_title" <?php echo $delay_attr; ?>>
                             <div class="edu-header">
                                 <div class="edu-icon">
                                     <?php echo $edu_icons[$i]; ?>
                                 </div>
-                                <span class="edu-year"><?php echo esc_html($e_year); ?></span>
+                                <span class="edu-year" data-acf-field="about_edu_<?php echo $i; ?>_year"><?php echo esc_html($e_year); ?></span>
                             </div>
-                            <h3 class="edu-title"><?php echo esc_html($e_title); ?></h3>
-                            <div class="edu-institution"><?php echo esc_html($e_inst); ?></div>
-                            <p class="edu-desc"><?php echo esc_html($e_desc); ?></p>
+                            <h3 class="edu-title" data-acf-field="about_edu_<?php echo $i; ?>_title"><?php echo esc_html($e_title); ?></h3>
+                            <div class="edu-institution" data-acf-field="about_edu_<?php echo $i; ?>_inst"><?php echo esc_html($e_inst); ?></div>
+                            <p class="edu-desc" data-acf-field="about_edu_<?php echo $i; ?>_desc"><?php echo esc_html($e_desc); ?></p>
                         </div>
                     <?php
                         $delay_edu += 0.2;
@@ -207,7 +207,7 @@ $metrics_title = get_field('about_metrics_title') ?: __('Métricas Operacionais'
         ?>
 
         <div class="container">
-            <h2 class="section-title centered"><?php echo esc_html($metrics_title); ?></h2>
+            <h2 class="section-title centered" data-acf-field="about_metrics_title"><?php echo esc_html($metrics_title); ?></h2>
 
             <div class="metrics-grid">
 
@@ -231,10 +231,10 @@ $metrics_title = get_field('about_metrics_title') ?: __('Métricas Operacionais'
                         $m_color = get_field("about_m_{$i}_color") ?: 'color-green';
                         $delay_attr = ($delay_metric > 0) ? 'style="transition-delay: ' . $delay_metric . 's;"' : '';
                 ?>
-                        <div class="metric-card reveal-element" <?php echo $delay_attr; ?>>
+                        <div class="metric-card reveal-element" data-acf-field="about_m_<?php echo $i; ?>_val" <?php echo $delay_attr; ?>>
                             <?php echo $metric_icons[$i]; ?>
-                            <div class="metric-value <?php echo esc_attr($m_color); ?>"><?php echo esc_html($m_val); ?></div>
-                            <div class="metric-label"><?php echo esc_html($m_label); ?></div>
+                            <div class="metric-value <?php echo esc_attr($m_color); ?>" data-acf-field="about_m_<?php echo $i; ?>_val"><?php echo esc_html($m_val); ?></div>
+                            <div class="metric-label" data-acf-field="about_m_<?php echo $i; ?>_label"><?php echo esc_html($m_label); ?></div>
                         </div>
                     <?php
                         $delay_metric += 0.1;

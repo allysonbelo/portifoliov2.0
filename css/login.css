@@ -1,0 +1,349 @@
+/* =========================================================================
+   LOGIN SCREEN - TERMINAL / CYBERPUNK THEME
+   Allyson Belo - High-End Technical Precision
+   ========================================================================= */
+
+:root {
+    --bg-base: #060B14;
+    --bg-surface: #041230;
+    --bg-glass: rgba(4, 18, 48, 0.85);
+    --border-cyan: rgba(0, 209, 255, 0.35);
+    --color-primary: #E3872D;
+    --color-secondary: #00D1FF;
+    --color-green: #00FFB2;
+    --text-main: #dee2f2;
+    --text-muted: #8A94A8;
+    --font-heading: 'Montserrat', sans-serif;
+    --font-body: 'Hanken Grotesk', -apple-system, sans-serif;
+    --font-mono: 'JetBrains Mono', monospace;
+}
+
+/* --- 1. Background & Global Reset --- */
+body.login {
+    background-color: var(--bg-base) !important;
+    background-image: 
+        radial-gradient(rgba(0, 209, 255, 0.08) 1px, transparent 1px),
+        radial-gradient(circle at 50% 15%, rgba(0, 209, 255, 0.14) 0%, rgba(227, 135, 45, 0.04) 50%, transparent 75%) !important;
+    background-size: 32px 32px, 100% 100% !important;
+    background-position: 0 0, center top !important;
+    color: var(--text-main) !important;
+    font-family: var(--font-body) !important;
+    display: flex !important;
+    flex-direction: column !important;
+    align-items: center !important;
+    justify-content: center !important;
+    min-height: 100vh !important;
+    margin: 0 !important;
+    padding: clamp(16px, 4vw, 32px) !important;
+    box-sizing: border-box !important;
+    position: relative !important;
+    overflow-x: hidden !important;
+}
+
+/* Subtle Vignette */
+body.login::after {
+    content: '';
+    position: fixed;
+    inset: 0;
+    background: radial-gradient(circle at center, transparent 40%, rgba(2, 6, 15, 0.8) 100%);
+    pointer-events: none;
+    z-index: 1;
+}
+
+/* --- 2. Container Central --- */
+#login {
+    position: relative !important;
+    z-index: 2 !important;
+    width: 100% !important;
+    max-width: clamp(340px, 92vw, 440px) !important;
+    padding: 0 !important;
+    margin: 0 auto !important;
+}
+
+/* --- 3. Logo Substituída --- */
+.login h1.wp-login-logo {
+    margin-bottom: 24px !important;
+    text-align: center !important;
+}
+
+.login h1.wp-login-logo a {
+    background-image: url('../images/logo.svg') !important;
+    background-size: contain !important;
+    background-position: center !important;
+    background-repeat: no-repeat !important;
+    width: 180px !important;
+    height: 48px !important;
+    margin: 0 auto !important;
+    display: block !important;
+    text-indent: -9999px !important;
+    outline: none !important;
+    transition: transform 0.3s ease, filter 0.3s ease !important;
+}
+
+.login h1.wp-login-logo a:hover {
+    transform: scale(1.03) !important;
+    filter: drop-shadow(0 0 16px rgba(0, 209, 255, 0.5)) !important;
+}
+
+/* --- 4. Topbar do Terminal (Injetada via hook) --- */
+.login-terminal-header {
+    display: flex;
+    align-items: center;
+    justify-content: space-between;
+    padding: 12px 18px;
+    background: rgba(0, 209, 255, 0.06);
+    border: 1px solid var(--border-cyan);
+    border-bottom: none;
+    border-radius: 12px 12px 0 0;
+    backdrop-filter: blur(12px);
+    -webkit-backdrop-filter: blur(12px);
+}
+
+.login-terminal-header .terminal-dots {
+    display: flex;
+    align-items: center;
+    gap: 7px;
+}
+
+.login-terminal-header .dot {
+    width: 9px;
+    height: 9px;
+    border-radius: 50%;
+    display: inline-block;
+}
+
+.login-terminal-header .dot-red { background: #FF5F56; }
+.login-terminal-header .dot-yellow { background: #FFBD2E; }
+.login-terminal-header .dot-green { background: #00FFB2; }
+
+.login-terminal-header .terminal-badge {
+    display: flex;
+    align-items: center;
+    gap: 8px;
+    font-family: var(--font-mono);
+    font-size: 11px;
+    color: var(--color-green);
+    letter-spacing: 0.05em;
+}
+
+.login-terminal-header .pulse-indicator {
+    width: 6px;
+    height: 6px;
+    background: var(--color-green);
+    border-radius: 50%;
+    box-shadow: 0 0 8px var(--color-green);
+    animation: loginPulse 2s infinite ease-in-out;
+}
+
+@keyframes loginPulse {
+    0%, 100% { opacity: 1; transform: scale(1); }
+    50% { opacity: 0.35; transform: scale(0.85); }
+}
+
+/* --- 5. Formulário Glassmorphism --- */
+.login form {
+    background: var(--bg-glass) !important;
+    border: 1px solid var(--border-cyan) !important;
+    border-radius: 0 0 12px 12px !important;
+    padding: clamp(24px, 5vw, 36px) clamp(20px, 4vw, 32px) !important;
+    box-shadow: 
+        0 24px 64px rgba(0, 0, 0, 0.85),
+        0 0 45px rgba(0, 209, 255, 0.12) !important;
+    backdrop-filter: blur(16px) !important;
+    -webkit-backdrop-filter: blur(16px) !important;
+    margin-top: 0 !important;
+}
+
+/* Labels */
+.login label {
+    font-family: var(--font-mono) !important;
+    font-size: 11px !important;
+    font-weight: 600 !important;
+    color: var(--text-muted) !important;
+    letter-spacing: 0.06em !important;
+    text-transform: uppercase !important;
+    margin-bottom: 8px !important;
+    display: block !important;
+}
+
+/* Inputs de Texto/Senha */
+.login input[type="text"],
+.login input[type="password"],
+.login input[type="email"] {
+    width: 100% !important;
+    background: rgba(10, 15, 26, 0.75) !important;
+    border: 1px solid rgba(255, 255, 255, 0.1) !important;
+    border-radius: 6px !important;
+    color: #FFFFFF !important;
+    font-family: var(--font-body) !important;
+    font-size: 15px !important;
+    padding: 12px 14px !important;
+    box-sizing: border-box !important;
+    box-shadow: none !important;
+    transition: all 0.25s ease !important;
+}
+
+.login input[type="text"]:focus,
+.login input[type="password"]:focus,
+.login input[type="email"]:focus {
+    border-color: var(--color-secondary) !important;
+    background: rgba(10, 15, 26, 0.95) !important;
+    box-shadow: 
+        0 0 0 3px rgba(0, 209, 255, 0.2),
+        0 0 16px rgba(0, 209, 255, 0.25) !important;
+    outline: none !important;
+}
+
+/* Checkbox "Lembrar-me" */
+.login .forgetmenot {
+    float: none !important;
+    margin: 16px 0 !important;
+}
+
+.login .forgetmenot label {
+    display: inline-flex !important;
+    align-items: center !important;
+    gap: 8px !important;
+    font-size: 12px !important;
+    text-transform: none !important;
+    cursor: pointer !important;
+}
+
+.login input[type="checkbox"] {
+    background: rgba(10, 15, 26, 0.8) !important;
+    border: 1px solid rgba(255, 255, 255, 0.2) !important;
+    border-radius: 4px !important;
+    accent-color: var(--color-secondary) !important;
+    width: 16px !important;
+    height: 16px !important;
+    margin: 0 !important;
+    cursor: pointer !important;
+}
+
+/* Botão Submit (Acessar) */
+.login .button-primary,
+.login input[type="submit"] {
+    width: 100% !important;
+    float: none !important;
+    background: linear-gradient(135deg, #E3872D 0%, #D4751D 100%) !important;
+    border: none !important;
+    border-radius: 6px !important;
+    color: #FFFFFF !important;
+    font-family: var(--font-heading) !important;
+    font-size: 13.5px !important;
+    font-weight: 700 !important;
+    letter-spacing: 0.08em !important;
+    text-transform: uppercase !important;
+    padding: 13px 20px !important;
+    margin-top: 12px !important;
+    cursor: pointer !important;
+    box-shadow: 0 4px 20px rgba(227, 135, 45, 0.35) !important;
+    transition: transform 0.2s ease, box-shadow 0.2s ease, background 0.2s ease !important;
+    height: auto !important;
+    line-height: normal !important;
+}
+
+.login .button-primary:hover,
+.login input[type="submit"]:hover {
+    background: linear-gradient(135deg, #F0943A 0%, #E3872D 100%) !important;
+    transform: translateY(-2px) !important;
+    box-shadow: 0 6px 28px rgba(227, 135, 45, 0.5) !important;
+}
+
+.login .button-primary:active,
+.login input[type="submit"]:active {
+    transform: translateY(0) !important;
+}
+
+/* Ícone de revelar senha */
+.login .wp-hide-pw {
+    color: var(--text-muted) !important;
+}
+
+.login .wp-hide-pw:hover {
+    color: var(--color-secondary) !important;
+}
+
+/* --- 6. Mensagens de Alerta & Erros --- */
+.login .notice,
+.login #login_error,
+.login .message,
+.login .success {
+    background: rgba(255, 95, 86, 0.08) !important;
+    border: 1px solid #FF5F56 !important;
+    border-left: 4px solid #FF5F56 !important;
+    border-radius: 6px !important;
+    color: #dee2f2 !important;
+    font-family: var(--font-mono) !important;
+    font-size: 12.5px !important;
+    padding: 14px 18px !important;
+    margin-bottom: 20px !important;
+    box-shadow: 0 4px 20px rgba(255, 95, 86, 0.15) !important;
+}
+
+.login .message,
+.login .success {
+    background: rgba(0, 255, 178, 0.06) !important;
+    border-color: var(--color-green) !important;
+    border-left-color: var(--color-green) !important;
+    box-shadow: 0 4px 20px rgba(0, 255, 178, 0.15) !important;
+}
+
+.login #login_error a {
+    color: var(--color-secondary) !important;
+    text-decoration: underline !important;
+}
+
+/* --- 7. Links Inferiores ("Esqueceu a senha?", "Voltar") --- */
+.login #nav,
+.login #backtoblog {
+    margin: 16px 0 0 0 !important;
+    padding: 0 !important;
+    text-align: center !important;
+}
+
+.login #nav a,
+.login #backtoblog a {
+    color: var(--text-muted) !important;
+    font-family: var(--font-mono) !important;
+    font-size: 11.5px !important;
+    letter-spacing: 0.03em !important;
+    text-decoration: none !important;
+    transition: color 0.2s ease, text-shadow 0.2s ease !important;
+}
+
+.login #nav a:hover,
+.login #backtoblog a:hover {
+    color: var(--color-secondary) !important;
+    text-shadow: 0 0 8px rgba(0, 209, 255, 0.4) !important;
+}
+
+/* --- 8. Seletor de Idioma (Desativado) --- */
+.login .language-switcher {
+    display: none !important;
+}
+
+
+/* --- 9. Rodapé Técnico do Sistema --- */
+.login-terminal-footer {
+    margin-top: 24px;
+    text-align: center;
+    font-family: var(--font-mono);
+    font-size: 11px;
+    color: rgba(138, 148, 168, 0.5);
+    letter-spacing: 0.05em;
+}
+
+/* --- 10. Integração Wordfence (2FA) --- */
+#wfls-prompt-overlay {
+    background: rgba(4, 10, 24, 0.9) !important;
+    backdrop-filter: blur(12px) !important;
+}
+
+#wfls-prompt-wrapper {
+    background: var(--bg-surface) !important;
+    border: 1px solid var(--border-cyan) !important;
+    border-radius: 12px !important;
+    box-shadow: 0 24px 64px rgba(0, 0, 0, 0.9) !important;
+    color: var(--text-main) !important;
+}

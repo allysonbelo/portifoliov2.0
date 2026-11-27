@@ -21,8 +21,8 @@ $exp_subtitle = get_field('exp_subtitle') ?: __('Anos de foco em refinar a ponte
     <div class="container experience-inner">
 
         <div class="experience-intro reveal-element">
-            <h2><?php echo esc_html($exp_title); ?></h2>
-            <p><?php echo esc_html($exp_subtitle); ?></p>
+            <h2 data-acf-field="exp_title"><?php echo esc_html($exp_title); ?></h2>
+            <p data-acf-field="exp_subtitle"><?php echo esc_html($exp_subtitle); ?></p>
         </div>
 
         <div class="experience-list">
@@ -47,15 +47,15 @@ $exp_subtitle = get_field('exp_subtitle') ?: __('Anos de foco em refinar a ponte
                     
                     <div class="experience-card <?php echo esc_attr($active_class); ?> reveal-element" style="transition-delay: <?php echo esc_attr($delay); ?>s;">
                         <div class="experience-card-header">
-                            <h3><?php echo esc_html($item_title); ?></h3>
+                            <h3 data-acf-field="exp_item_<?php echo $i; ?>_title"><?php echo esc_html($item_title); ?></h3>
                             
                             <?php if ($item_badge) : ?>
-                                <span class="experience-badge <?php echo esc_attr($item_color); ?>">
+                                <span class="experience-badge <?php echo esc_attr($item_color); ?>" data-acf-field="exp_item_<?php echo $i; ?>_badge">
                                     <?php echo esc_html($item_badge); ?>
                                 </span>
                             <?php endif; ?>
                         </div>
-                        <p><?php echo esc_html($item_desc); ?></p>
+                        <p data-acf-field="exp_item_<?php echo $i; ?>_desc"><?php echo esc_html($item_desc); ?></p>
                     </div>
 
                     <?php

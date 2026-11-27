@@ -96,7 +96,7 @@ if (! defined('ABSPATH')) {
                 }
                 ?>
                 <div class="header-cta">
-                    <a href="<?php echo esc_url($header_cta_url); ?>" target="<?php echo esc_attr($header_cta_target); ?>" class="btn btn-primary">
+                    <a href="<?php echo esc_url($header_cta_url); ?>" target="<?php echo esc_attr($header_cta_target); ?>" class="btn btn-primary" data-acf-field="header_cta_text">
                         <?php echo esc_html($header_cta_text); ?>
                     </a>
                 </div>

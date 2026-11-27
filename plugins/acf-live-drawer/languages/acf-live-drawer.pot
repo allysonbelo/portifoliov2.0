@@ -1,0 +1,424 @@
+# Copyright (C) 2026 Allyson Belo Cavalcante
+# This file is distributed under the GPL-2.0+.
+msgid ""
+msgstr ""
+"Project-Id-Version: ACF Live Drawer 1.0.0\n"
+"Report-Msgid-Bugs-To: https://allysonbelo.com\n"
+"POT-Creation-Date: 2026-10-18 12:34+0000\n"
+"PO-Revision-Date: 2026-10-18 12:34+0000\n"
+"Last-Translator: Allyson Belo Cavalcante\n"
+"Language-Team: Portuguese\n"
+"Language: en\n"
+"MIME-Version: 1.0\n"
+"Content-Type: text/plain; charset=UTF-8\n"
+"Content-Transfer-Encoding: 8bit\n"
+"X-Domain: acf-live-drawer\n"
+
+msgid "2x Clique"
+msgstr ""
+
+msgid "A Origem do ACF Live Drawer"
+msgstr ""
+
+msgid "A gaveta lateral desliza à direita em Split-Screen, empurrando a página de forma fluida sem cobrir seu conteúdo."
+msgstr ""
+
+msgid "ACF Live Drawer"
+msgstr ""
+
+msgid "ACF Live Drawer — Guia & Boas Práticas"
+msgstr ""
+
+msgid "ACF Live Drawer:"
+msgstr ""
+
+msgid "Abas (Tabs)"
+msgstr ""
+
+msgid "Abra qualquer página do site logado como Admin ou Editor"
+msgstr ""
+
+msgid "Abrir em nova aba"
+msgstr ""
+
+msgid "Abrir painel completo em nova aba"
+msgstr ""
+
+msgid "Acesso Rápido"
+msgstr ""
+
+msgid "Acesso não autorizado."
+msgstr ""
+
+msgid "Acordeões (Accordions)"
+msgstr ""
+
+msgid "Alternar Modo Edição (Alt + E)"
+msgstr ""
+
+msgid "Alternar Modo Edição (Atalho: Alt + E)"
+msgstr ""
+
+msgid "Alternar Modo Edição no site"
+msgstr ""
+
+msgid "Allyson Belo Cavalcante"
+msgstr ""
+
+msgid "Ao clicar em qualquer campo no formulário ou começar a digitar, o site rola suavemente até o elemento correspondente e envolve o campo com uma moldura de inspeção DevTools."
+msgstr ""
+
+msgid "Arquiteto WordPress & Criador do Plugin"
+msgstr ""
+
+msgid "Arquiteto WordPress, Engenheiro Front-End & Especialista em SEO Técnico"
+msgstr ""
+
+msgid "Arraste para ajustar a largura (Duplo clique para redefinir para 40%)"
+msgstr ""
+
+msgid "Atalho Rápido"
+msgstr ""
+
+msgid "Atalhos de Teclado"
+msgstr ""
+
+msgid "Ativo"
+msgstr ""
+
+msgid "Campo Específico:"
+msgstr ""
+
+msgid "Campos da Página"
+msgstr ""
+
+msgid "Todos os Campos"
+msgstr ""
+
+msgid "Editar ACF"
+msgstr ""
+
+msgid "ACF Live Drawer - Editar Página"
+msgstr ""
+
+msgid "Editar Campos ACF (Alt + E)"
+msgstr ""
+
+msgid "Campos do tipo WYSIWYG/Visual carregam com a barra de ferramentas completa do WordPress e atualizam a formatação HTML em tempo real no site."
+msgstr ""
+
+msgid "Canais Oficiais & Redes"
+msgstr ""
+
+msgid "Carregando campos ACF..."
+msgstr ""
+
+msgid "Chame acf_live_drawer_button() sem parâmetros ou use o menu da barra de administração para exibir todos os campos configurados para a página."
+msgstr ""
+
+msgid "Clique no botão \"Salvar\" no topo da gaveta. O plugin envia os dados via Ajax nativo do ACF e notifica a conclusão instantaneamente."
+msgstr ""
+
+msgid "Clique no botão de editar da seção ou no menu superior"
+msgstr ""
+
+msgid "Como Usar no Frontend"
+msgstr ""
+
+msgid "Compatível com Rich Text (TinyMCE) e Imagens"
+msgstr ""
+
+msgid "Conecte-se para parcerias, consultoria técnica, arquitetura de temas ou sugestões."
+msgstr ""
+
+msgid "Criador & Desenvolvedor"
+msgstr ""
+
+msgid "Dica para Desenvolvedores"
+msgstr ""
+
+msgid "Disponível para Projetos"
+msgstr ""
+
+msgid "Durante anos construindo temas sob medida e ecossistemas WordPress de alto padrão para empresas e profissionais exigentes, a alternância contínua entre o painel de edição do wp-admin e a visualização do frontend sempre se mostrou um gargalo de produtividade."
+msgstr ""
+
+msgid "E-mail Direto"
+msgstr ""
+
+msgid "Editar %s"
+msgstr ""
+
+msgid "Editar %s no painel lateral"
+msgstr ""
+
+msgid "Editar Campos"
+msgstr ""
+
+msgid "Editar Seção"
+msgstr ""
+
+msgid "Editar todos os campos da página no painel lateral"
+msgstr ""
+
+msgid "Editar: %s (%s)"
+msgstr ""
+
+msgid "Edição Visual & Split-Screen para WordPress & ACF"
+msgstr ""
+
+msgid "Edição ao Vivo com Âncora e Destaque Inteligente"
+msgstr ""
+
+msgid "Especialidades do Desenvolvedor"
+msgstr ""
+
+msgid "Este plugin requer o Advanced Custom Fields ativo para funcionar."
+msgstr ""
+
+msgid "Estruturas leves focadas em aprovação nos Core Web Vitals (LCP, FID/INP, CLS) sem hacks paliativos."
+msgstr ""
+
+msgid "Evite renderizar the_content() na tela enquanto atribui data-acf-field=\"outro_campo\". Isso cria duplicidade: o usuário edita no Gutenberg achando que vai mudar a página, ou edita no ACF e vê dados divergentes."
+msgstr ""
+
+msgid "Exemplo no tema (PHP):"
+msgstr ""
+
+msgid "Fechar (Esc)"
+msgstr ""
+
+msgid "Fechar gaveta"
+msgstr ""
+
+msgid "Fechar gaveta lateral (Drawer)"
+msgstr ""
+
+msgid "Flexibilidade Total de Estrutura (Grupos, Abas ou Campos)"
+msgstr ""
+
+msgid "Grupo Único da Página:"
+msgstr ""
+
+msgid "Grupos de Campos"
+msgstr ""
+
+msgid "Guia & Boas Práticas"
+msgstr ""
+
+msgid "Guia oficial, padrões de arquitetura recomendados, regras de integração e diagnósticos do sistema."
+msgstr ""
+
+msgid "Imagens & Galerias"
+msgstr ""
+
+msgid "Imprime o botão de edição inline flutuante na seção."
+msgstr ""
+
+msgid "Inativo / Não detectado"
+msgstr ""
+
+msgid "Insere o atributo data-acf-field=\"field_name\" na tag HTML."
+msgstr ""
+
+msgid "Internacionalização Pronta (i18n)"
+msgstr ""
+
+msgid "Ir para o Site com Modo Edição ↗"
+msgstr ""
+
+msgid "Links & Arquivos (PDF)"
+msgstr ""
+
+msgid "Minha filosofia de desenvolvimento baseia-se em extrair o potencial máximo das tecnologias web nativas — PHP moderno, JavaScript Vanilla (ES6+) e CSS puro com funções clamp() fluidas — eliminando camadas de bibliotecas desnecessárias que degradam a experiência do usuário e os índices de velocidade do Google."
+msgstr ""
+
+msgid "Mobile-First & Fluid UX"
+msgstr ""
+
+msgid "Modo Edição ativado"
+msgstr ""
+
+msgid "Modo Edição desativado"
+msgstr ""
+
+msgid "Modo Edição: OFF"
+msgstr ""
+
+msgid "Modo Edição: ON"
+msgstr ""
+
+msgid "Múltiplos Grupos Modulares:"
+msgstr ""
+
+msgid "Na barra de topo do WordPress, você verá o indicador \"Modo Edição: ON\". Use o atalho Alt + E para exibir ou ocultar os botões de edição a qualquer momento."
+msgstr ""
+
+msgid "Nenhum campo ACF configurado para esta página."
+msgstr ""
+
+msgid "No divisor para redefinir para 40%"
+msgstr ""
+
+msgid "Nonces criptográficos, validação de capabilities, escaping contextual e conformidade com diretrizes WP VIP."
+msgstr ""
+
+msgid "NÃO desative a barra de administração do WordPress no frontend"
+msgstr ""
+
+msgid "NÃO misture the_content() com campo ACF concorrente"
+msgstr ""
+
+msgid "NÃO use IDs duplicados para campos distintos"
+msgstr ""
+
+msgid "Não instalado"
+msgstr ""
+
+msgid "O ACF Live Drawer nasceu para resolver esse problema de raiz: proporcionar uma experiência de Split-Screen ágil e elegante, onde qualquer campo ACF é editado em painel lateral com pré-visualização ao vivo, âncora suave e salvamento instantâneo via Ajax nativo — sem sujar o DOM da página com scripts pesados e sem comprometer 1 milissegundo sequer do carregamento."
+msgstr ""
+
+msgid "O ACF Live Drawer é um software open-source sob licença GPL-2.0+. Desenvolvido com dedicação pelo código limpo e pelo alto padrão de engenharia web."
+msgstr ""
+
+msgid "O Que NÃO Fazer / O Que Evitar"
+msgstr ""
+
+msgid "O Que PODE & Boas Práticas Recomendadas"
+msgstr ""
+
+msgid "O plugin fornece funções utilitárias que podem ser usadas em qualquer tema com segurança:"
+msgstr ""
+
+msgid "O plugin não injeta bibliotecas pesadas (React, Vue, jQuery UI extra) no frontend do seu site. Todo o motor visual é executado em Vanilla CSS e JS nativo ultraleve, preservando 100% dos seus índices no Core Web Vitals."
+msgstr ""
+
+msgid "O plugin se adapta automaticamente à arquitetura do seu tema ou site:"
+msgstr ""
+
+msgid "O plugin utiliza a Admin Bar para fornecer o alternador de Modo Edição e a lista rápida de seções da página. Usuários deslogados ou visitantes comuns nunca verão botões ou estilos do plugin."
+msgstr ""
+
+msgid "Padrões & Princípios de Engenharia"
+msgstr ""
+
+msgid "Passe a chave do grupo da seção (ex: acf_live_drawer_button(\"group_hero\")) para abrir apenas aquela seção isolada."
+msgstr ""
+
+msgid "Passe o nome de um campo (ex: acf_live_drawer_button(\"hero_title\")). O plugin detecta o grupo pai, abre e rola até aquele campo dando foco automático."
+msgstr ""
+
+msgid "Performance Extrema (95+)"
+msgstr ""
+
+msgid "Recarregar"
+msgstr ""
+
+msgid "Recarregar página após salvar"
+msgstr ""
+
+msgid "Regra de Ouro: Tenha uma Fonte Única da Verdade"
+msgstr ""
+
+msgid "Responsividade matemática e fluida via clamp() e variáveis CSS nativas, reduzindo media queries redundantes."
+msgstr ""
+
+msgid "Rich Text (WYSIWYG)"
+msgstr ""
+
+msgid "Salvando..."
+msgstr ""
+
+msgid "Salvar"
+msgstr ""
+
+msgid "Salvar alterações"
+msgstr ""
+
+msgid "Salve sem recarregar a página"
+msgstr ""
+
+msgid "Salvo!"
+msgstr ""
+
+msgid "Se dois elementos na mesma página representarem campos diferentes, evite repetir a mesma classe ou ID para que a âncora e o live preview possam localizar o alvo correto com precisão milimétrica."
+msgstr ""
+
+msgid "Se todos os campos da página estiverem num único grupo (com ou sem Abas/Tabs/Accordions), o plugin renderiza tudo com suporte completo à navegação."
+msgstr ""
+
+msgid "Se uma seção é modular e editada via ACF (ex: Hero, Métricas, Sobre), todos os textos dessa seção devem pertencer ao respectivo campo ACF, evitando conflitos com o editor nativo the_content()."
+msgstr ""
+
+msgid "Segurança & Padrões WordPress"
+msgstr ""
+
+msgid "Select & Rádio"
+msgstr ""
+
+msgid "Sem Parâmetro:"
+msgstr ""
+
+msgid "Sobre este Software"
+msgstr ""
+
+msgid "Sobre o Desenvolvedor"
+msgstr ""
+
+msgid "Sou Allyson Belo, desenvolvedor e arquiteto de software especializado no ecossistema WordPress, com foco estrito em engenharia de front-end de alta performance, SEO Técnico avançado e otimização de Core Web Vitals."
+msgstr ""
+
+msgid "Status do ACF"
+msgstr ""
+
+msgid "Tema Ativo"
+msgstr ""
+
+msgid "Texto / Textarea"
+msgstr ""
+
+msgid "Tipos de Campos Suportados"
+msgstr ""
+
+msgid "Todos os Campos ACF"
+msgstr ""
+
+msgid "Use os Helpers Globais do Plugin no seu Tema"
+msgstr ""
+
+msgid "Verdadeiro / Falso"
+msgstr ""
+
+msgid "Visite o frontend do seu site para testar a gaveta ao vivo."
+msgstr ""
+
+msgid "Você não tem permissão para acessar esta página."
+msgstr ""
+
+msgid "Website Oficial"
+msgstr ""
+
+msgid "grupos registrados"
+msgstr ""
+
+msgid "no frontend"
+msgstr ""
+
+msgid "ID de página inválido."
+msgstr ""
+
+msgid "Acesso não autorizado ou página não encontrada."
+msgstr ""
+
+msgid "Não é possível editar uma página que está na lixeira."
+msgstr ""
+
+msgid "Você tem alterações não salvas no formulário. Deseja realmente fechar?"
+msgstr ""
+
+msgid "Erro ao salvar. Tente novamente."
+msgstr ""
+
+msgid "Erro ao carregar campos."
+msgstr ""
+

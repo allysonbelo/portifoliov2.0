@@ -1,0 +1,740 @@
+/* ==========================================================================
+   ACF Live Drawer - Frontend & Split-Screen Styles
+   Identidade Visual Independente - SaaS Developer Tools Grade
+   Vanilla CSS, Mobile-first, High-Performance, Zero Heavy Libraries
+   ========================================================================== */
+
+:root {
+    /* Paleta Própria e Independente - Estilo SaaS DevTools (Linear / Tailwind / Raycast) */
+    --acf-drawer-brand: #6366F1;
+    --acf-drawer-brand-hover: #4F46E5;
+    --acf-drawer-brand-active: #4338CA;
+    --acf-drawer-brand-light: #818CF8;
+    --acf-drawer-brand-glow: rgba(99, 102, 241, 0.35);
+    --acf-drawer-brand-subtle: rgba(99, 102, 241, 0.08);
+
+    --acf-drawer-success: #10B981;
+    --acf-drawer-success-glow: rgba(16, 185, 129, 0.4);
+
+    --acf-drawer-surface-dark: #0F172A;
+    --acf-drawer-surface-panel: #090D16;
+    --acf-drawer-surface-subtle: rgba(255, 255, 255, 0.05);
+
+    --acf-drawer-border: rgba(255, 255, 255, 0.09);
+    --acf-drawer-border-active: rgba(99, 102, 241, 0.5);
+
+    --acf-drawer-text-primary: #F8FAFC;
+    --acf-drawer-text-muted: #94A3B8;
+    --acf-drawer-text-dim: #64748B;
+}
+
+/* 1. Admin Bar Indicator */
+#wpadminbar #wp-admin-bar-acf_live_drawer_toggle > .ab-item,
+#wpadminbar #wp-admin-bar-abc_editor_mode_toggle > .ab-item {
+    display: flex !important;
+    align-items: center !important;
+    height: 32px !important;
+    line-height: 32px !important;
+    padding: 0 10px !important;
+    box-sizing: border-box !important;
+    cursor: pointer !important;
+}
+
+#wpadminbar #wp-admin-bar-acf_live_drawer_toggle .ab-icon,
+#wpadminbar #wp-admin-bar-abc_editor_mode_toggle .ab-icon {
+    display: inline-flex !important;
+    align-items: center !important;
+    justify-content: center !important;
+    width: 20px !important;
+    height: 32px !important;
+    line-height: 32px !important;
+    margin-right: 6px !important;
+    padding: 0 !important;
+    float: none !important;
+    color: #A5B4FC !important;
+    transition: color 0.2s ease !important;
+}
+
+#wpadminbar #wp-admin-bar-acf_live_drawer_toggle:hover .ab-icon,
+#wpadminbar #wp-admin-bar-abc_editor_mode_toggle:hover .ab-icon {
+    color: #6366F1 !important;
+}
+
+#wpadminbar #wp-admin-bar-acf_live_drawer_toggle .ab-label,
+#wpadminbar #wp-admin-bar-abc_editor_mode_toggle .ab-label {
+    display: inline-flex !important;
+    align-items: center !important;
+    gap: 6px !important;
+    height: 32px !important;
+    line-height: 32px !important;
+    font-size: 13px !important;
+    font-weight: 500 !important;
+    color: #F8FAFC !important;
+}
+
+.acf-drawer-bar-dot,
+.abc-admin-bar-mode-dot {
+    display: inline-block !important;
+    width: 7px !important;
+    height: 7px !important;
+    border-radius: 50% !important;
+    background-color: var(--acf-drawer-brand, #6366F1) !important;
+    box-shadow: 0 0 6px rgba(99, 102, 241, 0.8) !important;
+    transition: background-color 0.25s ease, box-shadow 0.25s ease !important;
+    flex-shrink: 0 !important;
+}
+
+.acf-drawer-bar-dot.is-disabled,
+.abc-admin-bar-mode-dot.is-disabled {
+    background-color: #64748B !important;
+    box-shadow: none !important;
+}
+
+@media screen and (max-width: 782px) {
+    #wpadminbar #wp-admin-bar-acf_live_drawer_toggle > .ab-item,
+    #wpadminbar #wp-admin-bar-acf_live_drawer_toggle .ab-icon,
+    #wpadminbar #wp-admin-bar-acf_live_drawer_toggle .ab-label,
+    #wpadminbar #wp-admin-bar-abc_editor_mode_toggle > .ab-item,
+    #wpadminbar #wp-admin-bar-abc_editor_mode_toggle .ab-icon,
+    #wpadminbar #wp-admin-bar-abc_editor_mode_toggle .ab-label {
+        height: 46px !important;
+        line-height: 46px !important;
+    }
+}
+
+/* 2. Modo Edição: Controle Suave dos Ícones pelo Plugin (Sempre Visíveis para Editores) */
+body.abc-editor-mode-disabled .abc_tech-acf-edit-icon,
+body.abc-editor-mode-disabled .acf-edit-icon,
+body.abc-editor-mode-disabled [data-acf-drawer-open] {
+    opacity: 0.3 !important;
+}
+body.abc-editor-mode-disabled .abc_tech-acf-edit-icon:hover,
+body.abc-editor-mode-disabled .acf-edit-icon:hover,
+body.abc-editor-mode-disabled [data-acf-drawer-open]:hover {
+    opacity: 1 !important;
+}
+
+
+
+
+/* 3. Toast de Notificação do Modo Edição */
+.abc-editor-toast {
+    position: fixed;
+    bottom: 24px;
+    left: 50%;
+    transform: translateX(-50%) translateY(20px);
+    opacity: 0;
+    pointer-events: none;
+    background: rgba(15, 23, 42, 0.96);
+    border: 1px solid rgba(99, 102, 241, 0.35);
+    box-shadow: 0 12px 32px rgba(0, 0, 0, 0.5), 0 0 20px rgba(99, 102, 241, 0.2);
+    backdrop-filter: blur(12px);
+    -webkit-backdrop-filter: blur(12px);
+    border-radius: 30px;
+    padding: 10px 22px;
+    display: inline-flex;
+    align-items: center;
+    gap: 10px;
+    font-family: -apple-system, BlinkMacSystemFont, "Segoe UI", Roboto, sans-serif;
+    font-size: 13px;
+    font-weight: 500;
+    color: #F8FAFC;
+    z-index: 999999;
+    transition: opacity 0.3s cubic-bezier(0.16, 1, 0.3, 1), transform 0.3s cubic-bezier(0.16, 1, 0.3, 1);
+}
+
+.abc-editor-toast.is-visible {
+    opacity: 1;
+    transform: translateX(-50%) translateY(0);
+    pointer-events: auto;
+}
+
+.abc-editor-toast-dot {
+    width: 8px;
+    height: 8px;
+    border-radius: 50%;
+    background: var(--acf-drawer-brand, #6366F1);
+    box-shadow: 0 0 6px rgba(99, 102, 241, 0.8);
+}
+
+.abc-editor-toast-dot.is-disabled {
+    background: #64748B;
+    box-shadow: none;
+}
+
+/* 4. Drawer Lateral (Slide-Over) */
+.abc-acf-drawer {
+    position: fixed;
+    top: 0;
+    right: 0;
+    bottom: 0;
+    left: 0;
+    z-index: 99990;
+    visibility: hidden;
+    pointer-events: none;
+    transition: visibility 0.35s ease;
+}
+
+body.admin-bar .abc-acf-drawer {
+    top: 32px;
+    height: calc(100vh - 32px);
+}
+
+@media screen and (max-width: 782px) {
+    body.admin-bar .abc-acf-drawer {
+        top: 46px;
+        height: calc(100vh - 46px);
+    }
+}
+
+.abc-acf-drawer.is-active {
+    visibility: visible;
+    pointer-events: auto;
+}
+
+:root {
+    --abc-drawer-width: 40%;
+}
+
+body {
+    transition: width 0.35s cubic-bezier(0.16, 1, 0.3, 1),
+                max-width 0.35s cubic-bezier(0.16, 1, 0.3, 1),
+                margin-right 0.35s cubic-bezier(0.16, 1, 0.3, 1) !important;
+}
+
+#wpadminbar {
+    transition: width 0.35s cubic-bezier(0.16, 1, 0.3, 1);
+}
+
+@media screen and (min-width: 901px) {
+    html.is-drawer-split-active {
+        overflow-x: hidden !important;
+    }
+
+    body.is-drawer-split {
+        width: calc(100% - var(--abc-drawer-width, 40%)) !important;
+        max-width: calc(100% - var(--abc-drawer-width, 40%)) !important;
+        margin-right: var(--abc-drawer-width, 40%) !important;
+        position: relative !important;
+        box-sizing: border-box !important;
+        overflow-x: hidden !important;
+    }
+
+    body.is-drawer-split #wpadminbar {
+        width: calc(100% - var(--abc-drawer-width, 40%)) !important;
+    }
+
+    body.is-drawer-split .abc-drawer-backdrop {
+        display: none !important;
+        pointer-events: none !important;
+        background: transparent !important;
+        backdrop-filter: none !important;
+        -webkit-backdrop-filter: none !important;
+    }
+
+    body.is-drawer-split .abc-acf-drawer {
+        left: auto !important;
+        right: 0 !important;
+        width: var(--abc-drawer-width, 40%) !important;
+        pointer-events: none !important;
+    }
+
+    body.is-drawer-split .abc-drawer-panel {
+        width: 100% !important;
+        min-width: 0 !important;
+        max-width: 100% !important;
+        pointer-events: auto !important;
+        border-left: 2px solid rgba(99, 102, 241, 0.4);
+        box-shadow: -10px 0 35px rgba(0, 0, 0, 0.65), 0 0 25px rgba(99, 102, 241, 0.1);
+    }
+
+    /* Reposiciona elementos fixos comuns (ex: botões de voltar ao topo) para não ficarem ocultos sob o drawer */
+    body.is-drawer-split [class*="back-to-top"],
+    body.is-drawer-split [id*="back-to-top"],
+    body.is-drawer-split #backToTop,
+    body.is-drawer-split .back-to-top {
+        right: calc(var(--abc-drawer-width, 40%) + 24px) !important;
+    }
+}
+
+/* Barra de Redimensionamento Manual (Splitter Gutter) */
+.abc-drawer-resizer {
+    position: absolute;
+    top: 0;
+    left: -7px;
+    width: 14px;
+    height: 100%;
+    cursor: col-resize;
+    z-index: 99;
+    touch-action: none;
+    user-select: none;
+    -webkit-user-select: none;
+    background: transparent;
+    display: flex;
+    align-items: center;
+    justify-content: center;
+}
+
+.abc-drawer-resizer::after {
+    content: '';
+    width: 4px;
+    height: 48px;
+    border-radius: 4px;
+    background: rgba(99, 102, 241, 0.45);
+    box-shadow: 0 0 10px rgba(99, 102, 241, 0.3);
+    transition: background-color 0.2s ease, height 0.2s ease, box-shadow 0.2s ease;
+}
+
+.abc-drawer-resizer:hover::after,
+body.is-resizing-drawer .abc-drawer-resizer::after {
+    background: var(--acf-drawer-brand, #6366F1);
+    height: 72px;
+    box-shadow: 0 0 16px rgba(99, 102, 241, 0.7);
+}
+
+.abc-drawer-resizer:hover {
+    background: rgba(99, 102, 241, 0.08);
+}
+
+body.is-resizing-drawer,
+body.is-resizing-drawer *,
+body.is-resizing-drawer .abc-acf-drawer,
+body.is-resizing-drawer .abc-drawer-panel {
+    transition: none !important;
+    user-select: none !important;
+    -webkit-user-select: none !important;
+    cursor: col-resize !important;
+}
+
+body.is-resizing-drawer iframe {
+    pointer-events: none !important;
+}
+
+@media screen and (max-width: 900px) {
+    .abc-drawer-resizer {
+        display: none !important;
+    }
+}
+
+/* 5. Destaque Elegante do Elemento Ativo no Front-End (Inspector Frame) */
+.is-active-field-focus {
+    position: relative !important;
+    outline: 2px solid var(--acf-drawer-brand, #6366F1) !important;
+    outline-offset: 4px !important;
+    border-radius: 6px !important;
+    scroll-margin-top: 140px;
+    scroll-margin-bottom: 140px;
+    z-index: 9999 !important;
+    box-shadow: 0 0 0 4px rgba(99, 102, 241, 0.18), 0 4px 16px rgba(0, 0, 0, 0.25) !important;
+    animation: acf-pulse-field-frame 2.4s infinite ease-in-out !important;
+    transition: outline-color 0.2s ease, box-shadow 0.2s ease !important;
+}
+
+span.is-active-field-focus,
+a.is-active-field-focus,
+strong.is-active-field-focus,
+em.is-active-field-focus {
+    display: inline-block !important;
+}
+
+.is-active-field-focus::before {
+    content: '' !important;
+    position: absolute !important;
+    top: -4px !important;
+    left: -4px !important;
+    right: -4px !important;
+    bottom: -4px !important;
+    border: none !important;
+    border-radius: 6px !important;
+    background: rgba(99, 102, 241, 0.08) !important;
+    pointer-events: none !important;
+    z-index: 1 !important;
+}
+
+@keyframes acf-pulse-field-frame {
+    0%, 100% {
+        outline-color: #6366F1;
+        box-shadow: 0 0 0 4px rgba(99, 102, 241, 0.18), 0 4px 16px rgba(0, 0, 0, 0.25);
+    }
+    50% {
+        outline-color: #818CF8;
+        box-shadow: 0 0 0 6px rgba(99, 102, 241, 0.3), 0 6px 22px rgba(99, 102, 241, 0.35);
+    }
+}
+
+
+/* 6. Backdrop para mobile */
+.abc-drawer-backdrop {
+    position: absolute;
+    top: 0;
+    left: 0;
+    right: 0;
+    bottom: 0;
+    background: rgba(15, 23, 42, 0.7);
+    backdrop-filter: blur(6px);
+    -webkit-backdrop-filter: blur(6px);
+    opacity: 0;
+    transition: opacity 0.35s cubic-bezier(0.16, 1, 0.3, 1);
+}
+
+.abc-acf-drawer.is-active .abc-drawer-backdrop {
+    opacity: 1;
+}
+
+/* 7. Painel Lateral */
+.abc-drawer-panel {
+    position: absolute;
+    top: 0;
+    right: 0;
+    bottom: 0;
+    width: var(--abc-drawer-width, 42%);
+    min-width: 480px;
+    max-width: 100vw;
+    background: var(--acf-drawer-surface-panel, #090D16);
+    border-left: 1px solid rgba(255, 255, 255, 0.08);
+    box-shadow: -15px 0 40px rgba(0, 0, 0, 0.75);
+    display: flex;
+    flex-direction: column;
+    transform: translateX(100%);
+    transition: transform 0.35s cubic-bezier(0.16, 1, 0.3, 1);
+    z-index: 2;
+}
+
+.abc-acf-drawer.is-active .abc-drawer-panel {
+    transform: translateX(0);
+}
+
+/* 8. Topo do Drawer */
+.abc-drawer-header {
+    height: 56px;
+    padding: 0 18px;
+    background: var(--acf-drawer-surface-dark, #0F172A);
+    border-bottom: 1px solid rgba(255, 255, 255, 0.08);
+    display: flex;
+    align-items: center;
+    justify-content: space-between;
+    gap: 12px;
+    flex-shrink: 0;
+}
+
+.abc-drawer-title-group {
+    display: flex;
+    align-items: center;
+    gap: 10px;
+    min-width: 0;
+}
+
+.abc-drawer-icon {
+    display: inline-flex;
+    align-items: center;
+    justify-content: center;
+    width: 28px;
+    height: 28px;
+    border-radius: 6px;
+    background: rgba(99, 102, 241, 0.15);
+    border: 1px solid rgba(99, 102, 241, 0.3);
+    color: #818CF8;
+    flex-shrink: 0;
+}
+
+.abc-drawer-title {
+    margin: 0;
+    font-family: -apple-system, BlinkMacSystemFont, "Segoe UI", Roboto, sans-serif;
+    font-size: 13px;
+    font-weight: 600;
+    color: #F8FAFC;
+    white-space: nowrap;
+    overflow: hidden;
+    text-overflow: ellipsis;
+    letter-spacing: 0.2px;
+}
+
+.abc-drawer-actions {
+    display: flex;
+    align-items: center;
+    gap: 8px;
+    flex-shrink: 0;
+}
+
+.abc-drawer-btn {
+    display: inline-flex;
+    align-items: center;
+    gap: 6px;
+    height: 32px;
+    padding: 0 12px;
+    border-radius: 6px;
+    background: rgba(255, 255, 255, 0.06);
+    border: 1px solid rgba(255, 255, 255, 0.12);
+    color: #94A3B8;
+    font-family: -apple-system, BlinkMacSystemFont, "Segoe UI", Roboto, sans-serif;
+    font-size: 12px;
+    font-weight: 500;
+    text-decoration: none;
+    cursor: pointer;
+    transition: background-color 0.2s, border-color 0.2s, color 0.2s;
+}
+
+.abc-drawer-btn:hover {
+    background: rgba(255, 255, 255, 0.12);
+    border-color: rgba(255, 255, 255, 0.2);
+    color: #F8FAFC;
+}
+
+.abc-drawer-save-btn {
+    background: var(--acf-drawer-brand, #6366F1) !important;
+    border-color: var(--acf-drawer-brand, #6366F1) !important;
+    color: #FFFFFF !important;
+    font-weight: 600 !important;
+    box-shadow: 0 2px 10px rgba(99, 102, 241, 0.35) !important;
+}
+
+.abc-drawer-save-btn:hover {
+    background: var(--acf-drawer-brand-hover, #4F46E5) !important;
+    border-color: var(--acf-drawer-brand-hover, #4F46E5) !important;
+    color: #FFFFFF !important;
+    box-shadow: 0 4px 16px rgba(99, 102, 241, 0.5) !important;
+}
+
+.abc-drawer-save-btn.is-saving {
+    opacity: 0.7 !important;
+    pointer-events: none !important;
+}
+
+.abc-drawer-save-btn.is-success {
+    background: var(--acf-drawer-success, #10B981) !important;
+    border-color: var(--acf-drawer-success, #10B981) !important;
+    color: #FFFFFF !important;
+    box-shadow: 0 0 20px rgba(16, 185, 129, 0.6) !important;
+}
+
+.abc-drawer-save-btn.is-error {
+    background: #EF4444 !important;
+    border-color: #EF4444 !important;
+    color: #FFFFFF !important;
+    box-shadow: 0 0 20px rgba(239, 68, 68, 0.6) !important;
+}
+
+.abc-drawer-close {
+    display: inline-flex;
+    align-items: center;
+    justify-content: center;
+    width: 32px;
+    height: 32px;
+    border-radius: 6px;
+    background: transparent;
+    border: 1px solid transparent;
+    color: #94A3B8;
+    cursor: pointer;
+    transition: color 0.2s, background-color 0.2s;
+}
+
+.abc-drawer-close:hover {
+    color: #F8FAFC;
+    background: rgba(255, 255, 255, 0.08);
+}
+
+/* 9. Corpo do Drawer */
+.abc-drawer-body {
+    flex: 1;
+    position: relative;
+    background: #090D16;
+    overflow: hidden;
+}
+
+.abc-drawer-loader {
+    position: absolute;
+    top: 0;
+    left: 0;
+    right: 0;
+    bottom: 0;
+    background: #090D16;
+    display: flex;
+    flex-direction: column;
+    align-items: center;
+    justify-content: center;
+    gap: 14px;
+    z-index: 5;
+    font-family: -apple-system, BlinkMacSystemFont, "Segoe UI", Roboto, sans-serif;
+    font-size: 13px;
+    color: #94A3B8;
+    transition: opacity 0.25s ease;
+}
+
+.abc-drawer-loader.is-hidden {
+    opacity: 0;
+    pointer-events: none;
+}
+
+.abc-drawer-spinner {
+    width: 28px;
+    height: 28px;
+    border: 3px solid rgba(99, 102, 241, 0.2);
+    border-top-color: var(--acf-drawer-brand, #6366F1);
+    border-radius: 50%;
+    animation: acf-spinner 0.8s linear infinite;
+}
+
+@keyframes acf-spinner {
+    to { transform: rotate(360deg); }
+}
+
+#abc-drawer-iframe {
+    width: 100%;
+    height: 100%;
+    border: none;
+    display: block;
+    background: #F8FAFC;
+}
+
+/* 10. Ícone de Edição Inline Expansível Universal (Expanding Inspector Pill) */
+/* Controlado 100% pelo plugin - Padronizado para projetos antigos e novos */
+.editable-section {
+    position: relative !important;
+}
+
+.abc_tech-acf-edit-icon,
+.acf-edit-icon,
+[data-acf-drawer-open] {
+    position: absolute !important;
+    top: 50% !important;
+    right: 20px !important;
+    left: auto !important;
+    bottom: auto !important;
+    transform: translateY(-50%) !important;
+    height: 32px !important;
+    min-height: 32px !important;
+    max-height: 32px !important;
+    width: 32px !important;
+    padding: 0 !important;
+    border-radius: 999px !important;
+    display: inline-flex !important;
+    align-items: center !important;
+    justify-content: center !important;
+    background: #0F172A !important;
+    background-color: #0F172A !important;
+    border: 1px solid rgba(99, 102, 241, 0.45) !important;
+    color: #FFFFFF !important;
+    text-decoration: none !important;
+    box-shadow: 0 4px 14px rgba(15, 23, 42, 0.5), 0 0 0 1px rgba(99, 102, 241, 0.2) !important;
+    z-index: 9999 !important;
+    opacity: 0.65 !important;
+    overflow: hidden !important;
+    white-space: nowrap !important;
+    box-sizing: border-box !important;
+    cursor: pointer !important;
+    line-height: normal !important;
+    transition: opacity 0.25s ease,
+                width 0.35s cubic-bezier(0.16, 1, 0.3, 1),
+                padding 0.35s cubic-bezier(0.16, 1, 0.3, 1),
+                background-color 0.25s ease,
+                border-color 0.25s ease,
+                box-shadow 0.25s ease,
+                transform 0.25s cubic-bezier(0.16, 1, 0.3, 1) !important;
+    will-change: width, transform, opacity, box-shadow;
+}
+
+/* Ícone SVG sempre centralizado */
+.abc_tech-acf-edit-icon .edit-icon-svg,
+.acf-edit-icon .edit-icon-svg,
+.abc_tech-acf-edit-icon > svg,
+.acf-edit-icon > svg,
+[data-acf-drawer-open] > svg {
+    display: inline-flex !important;
+    align-items: center !important;
+    justify-content: center !important;
+    width: 14px !important;
+    height: 14px !important;
+    max-width: 14px !important;
+    max-height: 14px !important;
+    flex-shrink: 0 !important;
+    color: #818CF8 !important;
+    stroke: #818CF8 !important;
+    fill: none !important;
+    margin: 0 !important;
+    padding: 0 !important;
+    transition: transform 0.25s cubic-bezier(0.16, 1, 0.3, 1), color 0.2s ease, stroke 0.2s ease !important;
+}
+
+/* Rótulo de texto recolhido por padrão */
+.abc_tech-acf-edit-icon .edit-icon-label,
+.acf-edit-icon .edit-icon-label,
+[data-acf-drawer-open] .edit-icon-label {
+    display: inline-block !important;
+    max-width: 0 !important;
+    margin-left: 0 !important;
+    overflow: hidden !important;
+    white-space: nowrap !important;
+    opacity: 0 !important;
+    transform: translateX(-6px) !important;
+    font-family: -apple-system, BlinkMacSystemFont, "Segoe UI", Roboto, sans-serif !important;
+    font-size: 11px !important;
+    font-weight: 600 !important;
+    letter-spacing: 0.3px !important;
+    color: #FFFFFF !important;
+    pointer-events: none !important;
+    line-height: 1 !important;
+    transition: max-width 0.35s cubic-bezier(0.16, 1, 0.3, 1),
+                margin-left 0.3s cubic-bezier(0.16, 1, 0.3, 1),
+                opacity 0.2s ease,
+                transform 0.25s cubic-bezier(0.16, 1, 0.3, 1) !important;
+}
+
+/* Ao passar o mouse na seção pai, o botão ganha destaque */
+.editable-section:hover .abc_tech-acf-edit-icon,
+.editable-section:hover .acf-edit-icon,
+.editable-section:hover [data-acf-drawer-open] {
+    opacity: 0.9 !important;
+}
+
+/* Ao passar o mouse NO PRÓPRIO BOTÃO: Expande para mostrar o texto completo */
+.abc_tech-acf-edit-icon:hover,
+.acf-edit-icon:hover,
+[data-acf-drawer-open]:hover {
+    opacity: 1 !important;
+    width: auto !important;
+    padding: 0 13px 0 10px !important;
+    background: var(--acf-drawer-brand, #6366F1) !important;
+    background-color: var(--acf-drawer-brand, #6366F1) !important;
+    border-color: #818CF8 !important;
+    box-shadow: 0 6px 20px rgba(99, 102, 241, 0.45) !important;
+    transform: translateY(calc(-50% - 1px)) scale(1.03) !important;
+    color: #FFFFFF !important;
+}
+
+.abc_tech-acf-edit-icon:hover .edit-icon-svg,
+.acf-edit-icon:hover .edit-icon-svg,
+.abc_tech-acf-edit-icon:hover > svg,
+.acf-edit-icon:hover > svg,
+[data-acf-drawer-open]:hover > svg {
+    color: #FFFFFF !important;
+    stroke: #FFFFFF !important;
+    transform: scale(1.08) rotate(-8deg) !important;
+}
+
+.abc_tech-acf-edit-icon:hover .edit-icon-label,
+.acf-edit-icon:hover .edit-icon-label,
+[data-acf-drawer-open]:hover .edit-icon-label {
+    max-width: 220px !important;
+    margin-left: 7px !important;
+    opacity: 1 !important;
+    transform: translateX(0) !important;
+    transition: max-width 0.4s cubic-bezier(0.16, 1, 0.3, 1),
+                margin-left 0.35s cubic-bezier(0.16, 1, 0.3, 1),
+                opacity 0.28s ease 0.08s,
+                transform 0.35s cubic-bezier(0.16, 1, 0.3, 1) 0.04s !important;
+}
+
+@media (max-width: 900px) {
+    body.is-drawer-split {
+        margin-right: 0 !important;
+    }
+    .abc-drawer-panel {
+        width: 100vw !important;
+    }
+    .abc-drawer-btn span {
+        display: none;
+    }
+    .abc-drawer-btn {
+        padding: 0 8px;
+    }
+}

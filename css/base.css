@@ -1,8 +1,8 @@
 :root {
-    /* Cores - Technical Precision */
-    --bg-base: #0A0F1A;
+    /* Cores - Terminal / Cyberpunk High-Precision (Padrão Unificado com Login) */
+    --bg-base: #060B14;
     --bg-surface: #041230;
-    --bg-glass: rgba(4, 18, 48, 0.4);
+    --bg-glass: rgba(4, 18, 48, 0.82);
 
     --text-main: #dee2f2;
     --text-muted: #8A94A8;
@@ -10,7 +10,8 @@
     --color-primary: #E3872D;
     --color-secondary: #00D1FF;
     --color-seo-green: #00FFB2;
-    --border-glass: rgba(255, 255, 255, 0.08);
+    --border-glass: rgba(0, 209, 255, 0.18);
+    --border-cyan: rgba(0, 209, 255, 0.32);
 
     /* Tipografia */
     --font-heading: 'Montserrat', sans-serif;
@@ -18,8 +19,8 @@
     --font-mono: 'JetBrains Mono', monospace;
 
     /* Espaçamento e Grid (Fluidos com Clamp) */
-    --radius-soft: 0.25rem;
-    --radius-card: 0.5rem;
+    --radius-soft: 0.375rem;
+    --radius-card: 0.75rem;
     /* Margem lateral: min 16px, ideal 4vw, max 32px */
     --margin-mobile: clamp(1rem, 4vw, 2rem);
     /* Padding das seções: min 64px (4rem), ideal 8vw, max 120px (7.5rem) */
@@ -27,16 +28,103 @@
 }
 
 /* =========================================
-   ESTRUTURA BASE
+   ESTRUTURA BASE & EFEITO DE FUNDO (PADRÃO TELA DE LOGIN)
    ========================================= */
 body {
     background-color: var(--bg-base);
+    background-image:
+        radial-gradient(rgba(0, 209, 255, 0.085) 1px, transparent 1px),
+        radial-gradient(circle at 50% 15%, rgba(0, 209, 255, 0.14) 0%, rgba(227, 135, 45, 0.04) 50%, transparent 75%);
+    background-size: 32px 32px, 100% 100vh;
+    background-position: 0 0, center top;
+    background-attachment: scroll, fixed;
     color: var(--text-main);
     font-family: var(--font-body);
     font-size: 16px;
     line-height: 1.6;
     -webkit-font-smoothing: antialiased;
+    position: relative;
+    overflow-x: hidden;
 }
+
+/* Vinheta Radial Sutil (Idêntica à Tela de Login) */
+body::after {
+    content: '';
+    position: fixed;
+    inset: 0;
+    background: radial-gradient(circle at center, transparent 42%, rgba(2, 6, 15, 0.76) 100%);
+    pointer-events: none;
+    z-index: 0;
+}
+
+.site-main,
+.site-footer {
+    position: relative;
+    z-index: 1;
+}
+
+/* Transparência nas seções para revelar a malha de pontos e o glow radial em todo o site */
+.stack-section,
+.experience-section,
+.cta-section,
+.site-footer {
+    background-color: rgba(4, 18, 48, 0.28) !important;
+}
+
+.experience-section {
+    background-color: transparent !important;
+}
+
+/* Padronização Global dos Cards no Estilo Terminal Glassmorphism do Login */
+.code-window,
+.bento-card,
+.experience-card,
+.wp-service-card,
+.process-step-card,
+.comparison-col,
+.wp-faq-item,
+.service-metrics-box,
+.project-card,
+.edu-card,
+.metric-card,
+.data-links-card,
+.project-single .browser-frame,
+.project-single .editorial-content,
+.project-single .stack-card {
+    background: var(--bg-glass) !important;
+    border: 1px solid rgba(0, 209, 255, 0.24) !important;
+    box-shadow:
+        0 20px 52px rgba(0, 0, 0, 0.72),
+        0 0 36px rgba(0, 209, 255, 0.08) !important;
+    backdrop-filter: blur(16px);
+    -webkit-backdrop-filter: blur(16px);
+}
+
+.bento-card:hover,
+.experience-card:hover,
+.wp-service-card:hover,
+.process-step-card:hover,
+.project-card:hover,
+.edu-card:hover,
+.metric-card:hover,
+.project-single .stack-card:hover {
+    border-color: rgba(0, 209, 255, 0.48) !important;
+    box-shadow:
+        0 24px 64px rgba(0, 0, 0, 0.82),
+        0 0 45px rgba(0, 209, 255, 0.15) !important;
+}
+
+/* Topbars de Janelas / Terminais Unificadas com o Login */
+.window-header,
+.window-header-mini,
+.process-card-topbar {
+    background: rgba(0, 209, 255, 0.06) !important;
+    border-bottom: 1px solid rgba(0, 209, 255, 0.22) !important;
+}
+
+.mac-dots .dot-red { background-color: #FF5F56 !important; }
+.mac-dots .dot-yellow { background-color: #FFBD2E !important; }
+.mac-dots .dot-green { background-color: #00FFB2 !important; }
 
 /* Container de conteúdo */
 .container {
@@ -129,50 +217,16 @@ blockquote {
 }
 
 /* =========================================
-   ÍCONE DE EDIÇÃO ACF FRONTEND (Apenas Admins)
+   EDIÇÃO CONTEXTUAL ACF NO FRONTEND (ADMIN)
    ========================================= */
-
-/* O Contentor Pai precisa segurar o ícone */
 .editable-section {
     position: relative;
+    transition: outline 0.25s ease, box-shadow 0.25s ease;
 }
 
-/* Estilo do Ícone Flutuante */
-.abc_tech-acf-edit-icon {
-    position: absolute;
-    top: 50%;
-    transform: translate(0px, -50%); 
-    left: 16px;
-    width: 32px;
-    height: 32px;
-    background-color: var(--color-primary); /* Azul Cyan Técnico */
-    color: var(--bg-base); /* Ícone escuro para contraste */
-    border-radius: 50%;
-    display: flex;
-    align-items: center;
-    justify-content: center;
-    z-index: 99; 
-    transition: opacity 0.3s ease, transform 0.2s ease, background-color 0.3s ease;
-    text-decoration: none;
-    box-shadow: 0 4px 6px rgba(0,0,0,0.1);
-}
-
-/* Efeito Hover: Fica nítido e dá um pequeno zoom */
-.abc_tech-acf-edit-icon:hover {
-    opacity: 1;
-    transform: translate(0px, -50%) scale(1.1); 
-    background-color: var(--color-secondary); /* Fica Laranja no Hover */
-    color: #FFFFFF;
-}
-
-/* Ajuste no Mobile: Evita que o ícone fique fora da tela */
-@media (max-width: 768px) {
-    .abc_tech-acf-edit-icon {
-        right: 8px;
-        top: 24px;
-        transform: none;
-    }
-    .abc_tech-acf-edit-icon:hover {
-        transform: scale(1.1);
-    }
+.editable-section:has(.abc_tech-acf-edit-icon:hover),
+.editable-section.is-editing-hover {
+    outline: 2px dashed rgba(99, 102, 241, 0.45) !important;
+    outline-offset: -2px !important;
+    box-shadow: inset 0 0 35px rgba(99, 102, 241, 0.08) !important;
 }

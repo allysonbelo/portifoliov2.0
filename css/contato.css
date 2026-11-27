@@ -286,3 +286,271 @@
 .data-value:hover {
     color: var(--color-secondary);
 }
+
+/* =========================================
+   HONEYPOT ANTI-SPAM (INVISÍVEL / ACESSÍVEL)
+   ========================================= */
+.abc-hp-wrapper {
+    position: absolute !important;
+    left: -9999px !important;
+    top: -9999px !important;
+    width: 1px !important;
+    height: 1px !important;
+    overflow: hidden !important;
+    opacity: 0 !important;
+    pointer-events: none !important;
+    z-index: -999 !important;
+}
+
+/* =========================================
+   MODAL DE SUCESSO - PROTOCOLO CONCLUÍDO
+   ========================================= */
+body.cf7-modal-open {
+    overflow: hidden;
+}
+
+.cf7-modal-overlay {
+    position: fixed;
+    inset: 0;
+    z-index: 999999;
+    display: flex;
+    align-items: center;
+    justify-content: center;
+    padding: clamp(1rem, 3vw, 2rem);
+    opacity: 0;
+    visibility: hidden;
+    pointer-events: none;
+    transition: opacity 0.35s cubic-bezier(0.16, 1, 0.3, 1), visibility 0.35s ease;
+}
+
+.cf7-modal-overlay.is-active {
+    opacity: 1;
+    visibility: visible;
+    pointer-events: auto;
+}
+
+.cf7-modal-backdrop {
+    position: absolute;
+    inset: 0;
+    background: rgba(4, 10, 24, 0.88);
+    backdrop-filter: blur(14px);
+    -webkit-backdrop-filter: blur(14px);
+}
+
+.cf7-modal-container {
+    position: relative;
+    width: 100%;
+    max-width: clamp(340px, 92vw, 560px);
+    z-index: 2;
+    transform: scale(0.92) translateY(24px);
+    transition: transform 0.4s cubic-bezier(0.16, 1, 0.3, 1);
+}
+
+.cf7-modal-overlay.is-active .cf7-modal-container {
+    transform: scale(1) translateY(0);
+}
+
+.cf7-modal-card {
+    background: linear-gradient(180deg, #051433 0%, #030c1f 100%);
+    border: 1px solid rgba(0, 209, 255, 0.35);
+    border-radius: var(--radius-card, 0.5rem);
+    box-shadow: 0 24px 64px rgba(0, 0, 0, 0.85), 0 0 50px rgba(0, 209, 255, 0.18);
+    overflow: hidden;
+}
+
+/* --- Topbar do Terminal --- */
+.cf7-modal-topbar {
+    display: flex;
+    align-items: center;
+    justify-content: space-between;
+    padding: 14px 20px;
+    background: rgba(0, 209, 255, 0.05);
+    border-bottom: 1px solid rgba(0, 209, 255, 0.15);
+}
+
+.cf7-modal-topbar .terminal-dots {
+    display: flex;
+    align-items: center;
+    gap: 8px;
+}
+
+.cf7-modal-badge {
+    display: flex;
+    align-items: center;
+    gap: 8px;
+    font-family: var(--font-mono);
+    font-size: 11px;
+    color: var(--color-seo-green);
+    letter-spacing: 0.05em;
+}
+
+.cf7-modal-badge .pulse-indicator {
+    width: 7px;
+    height: 7px;
+    background: var(--color-seo-green);
+    border-radius: 50%;
+    box-shadow: 0 0 8px var(--color-seo-green);
+    animation: cf7Pulse 2s infinite;
+}
+
+@keyframes cf7Pulse {
+    0%, 100% { opacity: 1; transform: scale(1); }
+    50% { opacity: 0.4; transform: scale(0.85); }
+}
+
+.cf7-modal-close {
+    background: transparent;
+    border: none;
+    color: var(--text-muted);
+    cursor: pointer;
+    display: flex;
+    align-items: center;
+    justify-content: center;
+    padding: 6px;
+    border-radius: var(--radius-soft, 0.25rem);
+    transition: color 0.2s ease, background-color 0.2s ease;
+}
+
+.cf7-modal-close:hover {
+    color: #FFFFFF;
+    background-color: rgba(255, 255, 255, 0.08);
+}
+
+/* --- Conteúdo do Modal --- */
+.cf7-modal-content {
+    padding: clamp(24px, 5vw, 36px) clamp(20px, 4.5vw, 32px);
+    text-align: center;
+}
+
+.cf7-modal-icon-wrap {
+    position: relative;
+    width: 76px;
+    height: 76px;
+    margin: 0 auto 20px;
+    display: flex;
+    align-items: center;
+    justify-content: center;
+}
+
+.cf7-modal-icon-glow {
+    position: absolute;
+    inset: -6px;
+    border-radius: 50%;
+    background: radial-gradient(circle, rgba(0, 255, 178, 0.35) 0%, transparent 70%);
+    animation: cf7Glow 3s ease-in-out infinite alternate;
+}
+
+@keyframes cf7Glow {
+    0% { transform: scale(0.9); opacity: 0.5; }
+    100% { transform: scale(1.15); opacity: 1; }
+}
+
+.cf7-modal-icon {
+    position: relative;
+    width: 100%;
+    height: 100%;
+    border-radius: 50%;
+    background: rgba(0, 255, 178, 0.08);
+    border: 2px solid var(--color-seo-green);
+    color: var(--color-seo-green);
+    display: flex;
+    align-items: center;
+    justify-content: center;
+    box-shadow: 0 0 24px rgba(0, 255, 178, 0.3);
+}
+
+.cf7-modal-content .secure-protocol {
+    justify-content: center;
+    margin-bottom: 12px;
+    font-size: 11px;
+}
+
+.cf7-modal-title {
+    font-family: var(--font-heading);
+    font-size: clamp(1.35rem, 3vw, 1.75rem);
+    font-weight: 700;
+    color: #FFFFFF;
+    line-height: 1.25;
+    margin-bottom: 12px;
+}
+
+.cf7-modal-desc {
+    font-family: var(--font-body);
+    font-size: clamp(0.92rem, 1.8vw, 1.02rem);
+    color: var(--text-main);
+    line-height: 1.65;
+    margin-bottom: 24px;
+}
+
+/* --- Telemetria de Transmissão (Grid Cyberpunk) --- */
+.cf7-modal-telemetry {
+    display: grid;
+    grid-template-columns: repeat(auto-fit, minmax(130px, 1fr));
+    gap: 12px;
+    margin-bottom: 28px;
+    padding: 16px;
+    background: rgba(0, 0, 0, 0.35);
+    border: 1px solid rgba(255, 255, 255, 0.06);
+    border-radius: var(--radius-soft, 0.25rem);
+    text-align: left;
+}
+
+.cf7-modal-telemetry .telemetry-item {
+    display: flex;
+    flex-direction: column;
+    gap: 4px;
+}
+
+.cf7-modal-telemetry .telemetry-label {
+    font-family: var(--font-mono);
+    font-size: 10px;
+    color: var(--text-muted);
+    letter-spacing: 0.05em;
+    text-transform: uppercase;
+}
+
+.cf7-modal-telemetry .telemetry-value {
+    font-family: var(--font-mono);
+    font-size: 12px;
+    font-weight: 600;
+}
+
+.cf7-modal-telemetry .highlight-green {
+    color: var(--color-seo-green);
+}
+
+.cf7-modal-telemetry .highlight-cyan {
+    color: var(--color-secondary);
+}
+
+.cf7-modal-telemetry .highlight-amber {
+    color: var(--color-primary);
+}
+
+/* --- Botão de Confirmação --- */
+.cf7-modal-btn-confirm {
+    width: 100%;
+    padding: clamp(12px, 2.5vw, 16px) 24px;
+    font-size: 0.95rem;
+    font-weight: 600;
+    justify-content: center;
+    cursor: pointer;
+    box-shadow: 0 4px 20px rgba(227, 135, 45, 0.25);
+    transition: transform 0.2s ease, box-shadow 0.2s ease;
+}
+
+.cf7-modal-btn-confirm:hover {
+    transform: translateY(-2px);
+    box-shadow: 0 6px 28px rgba(227, 135, 45, 0.4);
+}
+
+@media (prefers-reduced-motion: reduce) {
+    .cf7-modal-overlay,
+    .cf7-modal-container,
+    .cf7-modal-badge .pulse-indicator,
+    .cf7-modal-icon-glow {
+        animation: none !important;
+        transition: none !important;
+    }
+}
+

@@ -13,9 +13,19 @@ Domain Path: /languages
    POLYLANG: DROPDOWN DE BANDEIRAS SVG (CÓDIGO OTIMIZADO)
    ========================================================================= */
 
-/* 1. Ocultar textos e decorações padrão do tema */
-.pll-parent-menu-item a span {
+/* 1. Ocultar textos (preservando o wrapper .pll-switcher-flag do Polylang 3.9+) e decorações padrão do tema */
+.pll-parent-menu-item a span:not(.pll-switcher-flag) {
     display: none !important;
+}
+
+.pll-parent-menu-item a span.pll-switcher-flag,
+.lang-item a span.pll-switcher-flag {
+    display: inline-flex !important;
+    align-items: center !important;
+    justify-content: center !important;
+    width: 24px !important;
+    height: 18px !important;
+    overflow: visible !important;
 }
 
 .pll-parent-menu-item a::after,

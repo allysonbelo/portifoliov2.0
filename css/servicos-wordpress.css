@@ -1,0 +1,526 @@
+/* =========================================================================
+   SERVIÇOS WORDPRESS, PROCESSO, CASES & FAQ (Home + Landing Page Dedicada)
+   Mobile-first, fluido com clamp(), zero dependências externas
+   ========================================================================= */
+
+.wp-services-section,
+.wp-faq-section,
+.wp-process-section,
+.wp-cases-highlight-section,
+.service-landing-hero,
+.service-comparison-section {
+    padding: var(--section-padding) 0;
+    position: relative;
+}
+
+.wp-services-section {
+    border-top: 1px solid var(--border-glass);
+}
+
+.wp-services-header {
+    max-width: 800px;
+    margin: 0 auto clamp(2.5rem, 5vw, 4rem) auto;
+    text-align: center;
+}
+
+.wp-services-eyebrow {
+    display: inline-flex;
+    align-items: center;
+    gap: 0.5rem;
+    font-family: var(--font-mono);
+    font-size: 0.8125rem;
+    text-transform: uppercase;
+    letter-spacing: 0.08em;
+    color: var(--color-secondary);
+    background: rgba(0, 209, 255, 0.08);
+    border: 1px solid rgba(0, 209, 255, 0.22);
+    padding: 0.35rem 0.85rem;
+    border-radius: 999px;
+    margin-bottom: 1rem;
+}
+
+.wp-services-eyebrow .dot {
+    width: 7px;
+    height: 7px;
+    border-radius: 50%;
+    background-color: var(--color-seo-green);
+    box-shadow: 0 0 8px var(--color-seo-green);
+}
+
+.wp-services-header h2 {
+    margin-bottom: 1rem;
+}
+
+.wp-services-header p {
+    margin-bottom: 0;
+}
+
+/* Grid de Serviços (6 Cards: 1 col mobile -> 2 col tablet -> 3 col desktop) */
+.wp-services-grid {
+    display: grid;
+    grid-template-columns: 1fr;
+    gap: clamp(1.25rem, 2.2vw, 1.75rem);
+}
+
+@media (min-width: 768px) {
+    .wp-services-grid {
+        grid-template-columns: repeat(2, 1fr);
+    }
+}
+
+@media (min-width: 1120px) {
+    .wp-services-grid {
+        grid-template-columns: repeat(3, 1fr);
+    }
+}
+
+.wp-service-card {
+    background: linear-gradient(180deg, rgba(4, 18, 48, 0.78) 0%, rgba(10, 15, 26, 0.92) 100%);
+    border: 1px solid var(--border-glass);
+    border-radius: var(--radius-card);
+    padding: clamp(1.5rem, 2.5vw, 2rem);
+    display: flex;
+    flex-direction: column;
+    justify-content: space-between;
+    transition: transform 0.25s ease, border-color 0.25s ease, box-shadow 0.25s ease;
+}
+
+.wp-service-card:hover {
+    transform: translateY(-4px);
+    border-color: rgba(0, 209, 255, 0.35);
+    box-shadow: 0 14px 36px rgba(0, 0, 0, 0.45);
+}
+
+.wp-service-card-top {
+    display: flex;
+    align-items: center;
+    justify-content: space-between;
+    gap: 0.75rem;
+    margin-bottom: 1.25rem;
+}
+
+.wp-service-icon {
+    width: 44px;
+    height: 44px;
+    border-radius: 8px;
+    background: rgba(227, 135, 45, 0.12);
+    border: 1px solid rgba(227, 135, 45, 0.3);
+    display: inline-flex;
+    align-items: center;
+    justify-content: center;
+    color: var(--color-primary);
+    flex-shrink: 0;
+}
+
+.wp-service-tag {
+    font-family: var(--font-mono);
+    font-size: 0.73rem;
+    color: var(--color-seo-green);
+    background: rgba(0, 255, 178, 0.08);
+    border: 1px solid rgba(0, 255, 178, 0.22);
+    padding: 0.25rem 0.6rem;
+    border-radius: 4px;
+    white-space: nowrap;
+}
+
+.wp-service-card h3 {
+    margin-bottom: 0.75rem;
+    color: #FFFFFF;
+    font-size: clamp(1.15rem, 1.8vw, 1.3rem);
+}
+
+.wp-service-card p {
+    font-size: clamp(0.92rem, 1.1vw, 1rem);
+    margin-bottom: 1.25rem;
+}
+
+.wp-service-bullets {
+    list-style: none;
+    padding: 0;
+    margin: 0 0 1.25rem 0;
+    display: flex;
+    flex-direction: column;
+    gap: 0.5rem;
+}
+
+.wp-service-bullets li {
+    margin: 0;
+    font-size: 0.88rem;
+    color: var(--text-main);
+    display: flex;
+    align-items: flex-start;
+    gap: 0.5rem;
+}
+
+.wp-service-bullets li::before {
+    content: "▹";
+    color: var(--color-secondary);
+    font-family: var(--font-mono);
+    font-weight: 700;
+    line-height: 1.4;
+}
+
+.wp-service-case-link {
+    display: inline-flex;
+    align-items: center;
+    gap: 0.4rem;
+    font-family: var(--font-mono);
+    font-size: 0.82rem;
+    color: var(--color-secondary);
+    text-decoration: none;
+    margin-top: auto;
+    padding-top: 0.85rem;
+    border-top: 1px solid var(--border-glass);
+    transition: color 0.2s ease, gap 0.2s ease;
+}
+
+.wp-service-case-link:hover {
+    color: var(--color-primary);
+    gap: 0.65rem;
+}
+
+/* Barra de CTA interna para a Landing Page de Serviço */
+.wp-services-footer-bar {
+    margin-top: clamp(2rem, 4vw, 3rem);
+    padding: clamp(1.25rem, 2.5vw, 1.75rem);
+    background: rgba(4, 18, 48, 0.6);
+    border: 1px solid rgba(0, 209, 255, 0.2);
+    border-radius: var(--radius-card);
+    display: flex;
+    flex-direction: column;
+    align-items: flex-start;
+    justify-content: space-between;
+    gap: 1.25rem;
+}
+
+@media (min-width: 768px) {
+    .wp-services-footer-bar {
+        flex-direction: row;
+        align-items: center;
+    }
+}
+
+.wp-services-footer-bar p {
+    margin: 0;
+    color: var(--text-main);
+    font-size: clamp(0.95rem, 1.3vw, 1.05rem);
+}
+
+/* =========================================================================
+   FAQ ACORDEÃO SEMÂNTICO (<details> / <summary>)
+   ========================================================================= */
+.wp-faq-section {
+    border-top: 1px solid var(--border-glass);
+    background: rgba(4, 18, 48, 0.25);
+}
+
+.wp-faq-list {
+    max-width: 860px;
+    margin: 0 auto;
+    display: flex;
+    flex-direction: column;
+    gap: 1rem;
+}
+
+.wp-faq-item {
+    background: rgba(4, 18, 48, 0.75);
+    border: 1px solid var(--border-glass);
+    border-radius: var(--radius-card);
+    overflow: hidden;
+    transition: border-color 0.25s ease;
+}
+
+.wp-faq-item[open] {
+    border-color: rgba(227, 135, 45, 0.45);
+}
+
+.wp-faq-question {
+    list-style: none;
+    cursor: pointer;
+    padding: clamp(1.1rem, 2vw, 1.4rem) clamp(1.25rem, 2.5vw, 1.75rem);
+    font-family: var(--font-heading);
+    font-weight: 600;
+    font-size: clamp(1rem, 1.5vw, 1.125rem);
+    color: #FFFFFF;
+    display: flex;
+    align-items: center;
+    justify-content: space-between;
+    gap: 1rem;
+    user-select: none;
+}
+
+.wp-faq-question::-webkit-details-marker {
+    display: none;
+}
+
+.wp-faq-toggle {
+    font-family: var(--font-mono);
+    font-size: 1.25rem;
+    color: var(--color-primary);
+    transition: transform 0.25s ease;
+    flex-shrink: 0;
+}
+
+.wp-faq-item[open] .wp-faq-toggle {
+    transform: rotate(45deg);
+}
+
+.wp-faq-answer {
+    padding: 0 clamp(1.25rem, 2.5vw, 1.75rem) clamp(1.25rem, 2.5vw, 1.5rem);
+    color: var(--text-muted);
+    font-size: clamp(0.95rem, 1.3vw, 1.05rem);
+    line-height: 1.7;
+    border-top: 1px solid rgba(255, 255, 255, 0.05);
+    padding-top: 1rem;
+}
+
+.wp-faq-answer p:last-child {
+    margin-bottom: 0;
+}
+
+/* =========================================================================
+   LANDING PAGE DEDICADA (/desenvolvedor-wordpress/)
+   ========================================================================= */
+.service-landing-hero {
+    padding-top: clamp(3.5rem, 7vw, 6rem);
+    padding-bottom: clamp(3.5rem, 7vw, 6rem);
+    border-bottom: 1px solid var(--border-glass);
+    background: radial-gradient(circle at 80% 20%, rgba(0, 209, 255, 0.08) 0%, transparent 45%),
+                radial-gradient(circle at 20% 80%, rgba(227, 135, 45, 0.08) 0%, transparent 45%);
+}
+
+.service-hero-grid {
+    display: grid;
+    grid-template-columns: 1fr;
+    gap: clamp(2rem, 4vw, 3.5rem);
+    align-items: center;
+}
+
+@media (min-width: 992px) {
+    .service-hero-grid {
+        grid-template-columns: 1.15fr 0.85fr;
+    }
+}
+
+.service-hero-lead {
+    font-size: clamp(1.05rem, 1.6vw, 1.2rem);
+    color: var(--text-main);
+    margin-bottom: 1.5rem;
+}
+
+.service-hero-actions {
+    display: flex;
+    flex-wrap: wrap;
+    gap: 1rem;
+    margin-top: 1.75rem;
+}
+
+.service-metrics-box {
+    background: rgba(4, 18, 48, 0.85);
+    border: 1px solid var(--border-cyan, rgba(0, 209, 255, 0.32));
+    border-radius: var(--radius-card);
+    padding: clamp(1.25rem, 2.5vw, 1.75rem);
+    display: grid;
+    grid-template-columns: repeat(2, 1fr);
+    gap: 1rem;
+}
+
+.service-metric-item {
+    padding: 1.1rem 0.75rem;
+    background: rgba(10, 15, 26, 0.75);
+    border: 1px solid rgba(0, 209, 255, 0.16);
+    border-radius: var(--radius-soft);
+    text-align: center;
+    display: flex;
+    flex-direction: column;
+    align-items: center;
+    justify-content: center;
+    gap: 0.3rem;
+}
+
+.service-metric-number {
+    display: block;
+    font-family: var(--font-mono);
+    font-size: clamp(1.15rem, 1.75vw, 1.55rem);
+    font-weight: 700;
+    color: var(--color-seo-green);
+    line-height: 1.2;
+    white-space: nowrap;
+}
+
+.service-metric-label {
+    font-size: 0.78rem;
+    color: var(--text-muted);
+    font-family: var(--font-mono);
+    text-transform: uppercase;
+}
+
+/* Tabela / Grid Comparativo: Tema Sob Medida vs Page Builders */
+.comparison-grid {
+    display: grid;
+    grid-template-columns: 1fr;
+    gap: 1.5rem;
+}
+
+@media (min-width: 768px) {
+    .comparison-grid {
+        grid-template-columns: repeat(2, 1fr);
+    }
+}
+
+.comparison-col {
+    background: rgba(4, 18, 48, 0.65);
+    border: 1px solid var(--border-glass);
+    border-radius: var(--radius-card);
+    padding: clamp(1.5rem, 3vw, 2.25rem);
+}
+
+.comparison-col.is-custom {
+    border-color: rgba(0, 255, 178, 0.35);
+    background: linear-gradient(180deg, rgba(0, 255, 178, 0.05) 0%, rgba(4, 18, 48, 0.85) 100%);
+}
+
+.comparison-col h3 {
+    margin-bottom: 1.25rem;
+    display: flex;
+    align-items: center;
+    gap: 0.5rem;
+}
+
+.comparison-list {
+    list-style: none;
+    padding: 0;
+    margin: 0;
+    display: flex;
+    flex-direction: column;
+    gap: 0.85rem;
+}
+
+.comparison-list li {
+    margin: 0;
+    display: flex;
+    align-items: flex-start;
+    gap: 0.6rem;
+    color: var(--text-main);
+    font-size: 0.95rem;
+}
+
+/* =========================================================================
+   PROCESSO DE ENGENHARIA EM 4 ETAPAS (PIPELINE BENTO 2x2 REDESENHADO)
+   ========================================================================= */
+.process-grid {
+    display: grid;
+    grid-template-columns: 1fr;
+    gap: clamp(1.25rem, 2.5vw, 1.75rem);
+}
+
+@media (min-width: 860px) {
+    .process-grid {
+        grid-template-columns: repeat(2, 1fr);
+    }
+}
+
+.process-step-card {
+    background: linear-gradient(165deg, rgba(4, 18, 48, 0.85) 0%, rgba(10, 15, 26, 0.95) 100%);
+    border: 1px solid var(--border-glass);
+    border-radius: var(--radius-card);
+    overflow: hidden;
+    display: flex;
+    flex-direction: column;
+    justify-content: space-between;
+    transition: transform 0.25s ease, border-color 0.25s ease, box-shadow 0.25s ease;
+    position: relative;
+}
+
+.process-step-card:hover {
+    transform: translateY(-4px);
+    border-color: rgba(227, 135, 45, 0.45);
+    box-shadow: 0 16px 36px rgba(0, 0, 0, 0.45);
+}
+
+.process-card-topbar {
+    display: flex;
+    align-items: center;
+    justify-content: space-between;
+    gap: 0.75rem;
+    padding: 0.85rem 1.5rem;
+    background: rgba(255, 255, 255, 0.025);
+    border-bottom: 1px solid var(--border-glass);
+}
+
+.process-step-badge {
+    font-family: var(--font-mono);
+    font-size: 0.78rem;
+    font-weight: 700;
+    color: #0A0F1A;
+    background: var(--color-primary);
+    padding: 0.2rem 0.65rem;
+    border-radius: 4px;
+    letter-spacing: 0.06em;
+    white-space: nowrap;
+}
+
+.process-step-tag {
+    font-family: var(--font-mono);
+    font-size: 0.75rem;
+    color: var(--color-secondary);
+    letter-spacing: 0.05em;
+    text-align: right;
+}
+
+.process-card-body {
+    padding: clamp(1.35rem, 2.5vw, 1.85rem) 1.5rem;
+}
+
+.process-title-row {
+    display: flex;
+    align-items: center;
+    gap: 0.9rem;
+    margin-bottom: 0.9rem;
+}
+
+.process-step-icon {
+    width: 42px;
+    height: 42px;
+    border-radius: 8px;
+    background: rgba(0, 209, 255, 0.1);
+    border: 1px solid rgba(0, 209, 255, 0.25);
+    color: var(--color-secondary);
+    display: inline-flex;
+    align-items: center;
+    justify-content: center;
+    flex-shrink: 0;
+}
+
+.process-title-row h3 {
+    margin: 0;
+    font-size: clamp(1.15rem, 1.8vw, 1.35rem);
+    color: #FFFFFF;
+}
+
+.process-card-body p {
+    margin: 0;
+    font-size: clamp(0.95rem, 1.2vw, 1.02rem);
+    line-height: 1.65;
+}
+
+.process-card-footer {
+    padding: 0.85rem 1.5rem;
+    border-top: 1px solid rgba(255, 255, 255, 0.05);
+    background: rgba(0, 255, 178, 0.03);
+    display: flex;
+    align-items: center;
+    gap: 0.55rem;
+    font-family: var(--font-mono);
+    font-size: 0.78rem;
+    color: var(--color-seo-green);
+}
+
+.process-deliverable-dot {
+    width: 6px;
+    height: 6px;
+    border-radius: 50%;
+    background: var(--color-seo-green);
+    box-shadow: 0 0 6px var(--color-seo-green);
+    flex-shrink: 0;
+}

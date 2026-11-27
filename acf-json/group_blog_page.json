@@ -1,0 +1,89 @@
+{
+    "key": "group_blog_page",
+    "title": "Página de Blog (Hero & CTA)",
+    "fields": [
+        {
+            "key": "field_blog_badge",
+            "label": "Badge Superior",
+            "name": "blog_badge",
+            "type": "text"
+        },
+        {
+            "key": "field_blog_title_1",
+            "label": "Título Parte 1 (Branco)",
+            "name": "blog_title_1",
+            "type": "text"
+        },
+        {
+            "key": "field_blog_title_2",
+            "label": "Título Parte 2 (Azul Cyan)",
+            "name": "blog_title_2",
+            "type": "text"
+        },
+        {
+            "key": "field_blog_desc",
+            "label": "Descrição do Blog",
+            "name": "blog_desc",
+            "type": "textarea",
+            "rows": 3
+        },
+        {
+            "key": "field_blog_topics",
+            "label": "Pílulas de Tópicos (1 por linha)",
+            "name": "blog_topics",
+            "type": "textarea",
+            "rows": 4
+        },
+        {
+            "key": "field_blog_cta_title",
+            "label": "CTA Rodapé — Título",
+            "name": "blog_cta_title",
+            "type": "text"
+        },
+        {
+            "key": "field_blog_cta_desc",
+            "label": "CTA Rodapé — Descrição",
+            "name": "blog_cta_desc",
+            "type": "textarea",
+            "rows": 2
+        },
+        {
+            "key": "field_blog_cta_btn1",
+            "label": "CTA Rodapé — Botão Secundário (Texto)",
+            "name": "blog_cta_btn1",
+            "type": "text"
+        },
+        {
+            "key": "field_blog_cta_url1",
+            "label": "CTA Rodapé — Botão Secundário (URL)",
+            "name": "blog_cta_url1",
+            "type": "url"
+        },
+        {
+            "key": "field_blog_cta_btn2",
+            "label": "CTA Rodapé — Botão Primário (Texto)",
+            "name": "blog_cta_btn2",
+            "type": "text"
+        },
+        {
+            "key": "field_blog_cta_url2",
+            "label": "CTA Rodapé — Botão Primário (URL)",
+            "name": "blog_cta_url2",
+            "type": "url"
+        }
+    ],
+    "location": [
+        [
+            {
+                "param": "page_template",
+                "operator": "==",
+                "value": "template-blog.php"
+            }
+        ]
+    ],
+    "menu_order": 1,
+    "position": "normal",
+    "style": "default",
+    "label_placement": "top",
+    "active": true
+}

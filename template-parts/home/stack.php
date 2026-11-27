@@ -41,21 +41,21 @@ $c4_items = get_field('stack_card4_items') ?: __("Git / GitHub\nAmbiente Local (
 
         <div class="section-header reveal-element">
             <!-- Late Escaping na saída -->
-            <h2><?php echo esc_html($stack_title); ?></h2>
-            <p><?php echo esc_html($stack_subtitle); ?></p>
+            <h2 data-acf-field="stack_title"><?php echo esc_html($stack_title); ?></h2>
+            <p data-acf-field="stack_subtitle"><?php echo esc_html($stack_subtitle); ?></p>
         </div>
 
         <div class="bento-grid">
 
             <div class="bento-card card-arquitetura reveal-element">
                 <div class="card-header">
-                    <h3><?php echo esc_html($c1_title); ?></h3>
+                    <h3 data-acf-field="stack_card1_title"><?php echo esc_html($c1_title); ?></h3>
                     <svg width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="var(--color-secondary)" stroke-width="2">
                         <path d="M12 2L2 7l10 5 10-5-10-5z"></path>
                         <path d="M2 17l10 5 10-5M2 12l10 5 10-5"></path>
                     </svg>
                 </div>
-                <p><?php echo esc_html($c1_desc); ?></p>
+                <p data-acf-field="stack_card1_desc"><?php echo esc_html($c1_desc); ?></p>
 
                 <!-- Chips de Tecnologia (Loop Manual para ACF Free) -->
                 <div class="tech-chips">
@@ -95,24 +95,24 @@ $c4_items = get_field('stack_card4_items') ?: __("Git / GitHub\nAmbiente Local (
             </div>
 
             <div class="bento-card card-seo text-center reveal-element">
-                <h3><?php echo esc_html($c2_title); ?></h3>
+                <h3 data-acf-field="stack_card2_title"><?php echo esc_html($c2_title); ?></h3>
                 <div class="seo-badge-container">
                     <div class="seo-badge">
-                        <span class="seo-score"><?php echo esc_html($c2_score); ?></span>
+                        <span class="seo-score" data-acf-field="stack_card2_score"><?php echo esc_html($c2_score); ?></span>
                     </div>
                 </div>
-                <p class="label-technical text-white"><?php echo esc_html($c2_label); ?></p>
-                <p class="small-text"><?php echo esc_html($c2_desc); ?></p>
+                <p class="label-technical text-white" data-acf-field="stack_card2_label"><?php echo esc_html($c2_label); ?></p>
+                <p class="small-text" data-acf-field="stack_card2_desc"><?php echo esc_html($c2_desc); ?></p>
             </div>
 
             <div class="bento-card card-performance reveal-element">
                 <div class="card-header">
-                    <h3><?php echo esc_html($c3_title); ?></h3>
+                    <h3 data-acf-field="stack_card3_title"><?php echo esc_html($c3_title); ?></h3>
                     <svg width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="var(--color-primary)" stroke-width="2">
                         <path d="M13 2L3 14h9l-1 8 10-12h-9l1-8z"></path>
                     </svg>
                 </div>
-                <ul class="feature-list" role="list">
+                <ul class="feature-list" role="list" data-acf-field="stack_card3_features">
                     <?php
                     // Truque do Textarea: Separa as linhas num array e cria um <li> para cada uma
                     $features_array = preg_split("/\r\n|\n|\r/", $c3_features);
@@ -135,14 +135,14 @@ $c4_items = get_field('stack_card4_items') ?: __("Git / GitHub\nAmbiente Local (
 
             <div class="bento-card card-infra reveal-element">
                 <div class="card-header">
-                    <h3><?php echo esc_html($c4_title); ?></h3>
+                    <h3 data-acf-field="stack_card4_title"><?php echo esc_html($c4_title); ?></h3>
                     <svg width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="var(--text-muted)" stroke-width="2">
                         <rect x="2" y="3" width="20" height="14" rx="2" ry="2"></rect>
                         <line x1="8" y1="21" x2="16" y2="21"></line>
                         <line x1="12" y1="17" x2="12" y2="21"></line>
                     </svg>
                 </div>
-                <div class="infra-grid">
+                <div class="infra-grid" data-acf-field="stack_card4_items">
                     <?php
                     // O mesmo truque aplicado às tags do grid
                     $items_array = preg_split("/\r\n|\n|\r/", $c4_items);

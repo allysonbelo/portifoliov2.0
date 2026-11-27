@@ -33,7 +33,53 @@ $linkedin_url   = get_field('contact_linkedin_url') ?: 'https://www.linkedin.com
 $github_label   = get_field('contact_github_label') ?: __('REPOSITÓRIOS DE CÓDIGO', 'abc-tech');
 $github_text    = get_field('contact_github_text') ?: 'github.com/allysonbelo';
 $github_url     = get_field('contact_github_url') ?: 'https://github.com/allysonbelo';
+
+// 7. Textos do Modal de Sucesso Técnico (Multilíngue)
+$cur_lang = function_exists('pll_current_language') ? pll_current_language() : 'pt';
+
+if ($cur_lang === 'en') {
+    $default_modal_badge       = 'TRANSMISSION SUCCESSFULLY DELIVERED';
+    $default_modal_title       = 'Inquiry Received Successfully!';
+    $default_modal_desc        = 'Your specifications have been encrypted and received at my workstation terminal. I will review your requirements and follow up with a technical proposal within 24 business hours.';
+    $default_modal_stat1_label = 'CONNECTION STATUS';
+    $default_modal_stat1_val   = 'RECEIVED AT TERMINAL';
+    $default_modal_stat2_label = 'RESPONSE SLA';
+    $default_modal_stat2_val   = '≤ 24 BUSINESS HOURS';
+    $default_modal_stat3_label = 'SECURITY PROTOCOL';
+    $default_modal_btn         = 'Dismiss Protocol →';
+} elseif ($cur_lang === 'es') {
+    $default_modal_badge       = 'TRANSMISIÓN COMPLETADA CON ÉXITO';
+    $default_modal_title       = '¡Solicitud Enviada con Éxito!';
+    $default_modal_desc        = 'Tus datos han sido cifrados y entregados directamente a mi terminal de trabajo. Analizaré tus especificaciones y te responderé con una propuesta técnica en un plazo máximo de 24 horas hábiles.';
+    $default_modal_stat1_label = 'ESTADO DE CONEXIÓN';
+    $default_modal_stat1_val   = 'RECIBIDO EN TERMINAL';
+    $default_modal_stat2_label = 'SLA DE RESPUESTA';
+    $default_modal_stat2_val   = '≤ 24 HORAS HÁBILES';
+    $default_modal_stat3_label = 'PROTOCOLO DE SEGURIDAD';
+    $default_modal_btn         = 'Finalizar Protocolo →';
+} else {
+    $default_modal_badge       = 'TRANSMISSÃO CONCLUÍDA COM SUCESSO';
+    $default_modal_title       = 'Solicitação Enviada com Sucesso!';
+    $default_modal_desc        = 'Seus dados foram criptografados e entregues diretamente ao meu terminal de trabalho. Analisarei suas especificações e retornarei com uma proposta técnica em até 24 horas úteis.';
+    $default_modal_stat1_label = 'STATUS DA CONEXÃO';
+    $default_modal_stat1_val   = 'RECEBIDO NO TERMINAL';
+    $default_modal_stat2_label = 'SLA DE RESPOSTA';
+    $default_modal_stat2_val   = '≤ 24 HORAS ÚTEIS';
+    $default_modal_stat3_label = 'PROTOCOLO DE SEGURANÇA';
+    $default_modal_btn         = 'Concluir Protocolo →';
+}
+
+$modal_badge       = abc_tech_tr($default_modal_badge);
+$modal_title       = abc_tech_tr($default_modal_title);
+$modal_desc        = abc_tech_tr($default_modal_desc);
+$modal_stat1_label = abc_tech_tr($default_modal_stat1_label);
+$modal_stat1_val   = abc_tech_tr($default_modal_stat1_val);
+$modal_stat2_label = abc_tech_tr($default_modal_stat2_label);
+$modal_stat2_val   = abc_tech_tr($default_modal_stat2_val);
+$modal_stat3_label = abc_tech_tr($default_modal_stat3_label);
+$modal_btn         = abc_tech_tr($default_modal_btn);
 ?>
+
 
 <div class="page-contact">
 
@@ -50,22 +96,16 @@ $github_url     = get_field('contact_github_url') ?: 'https://github.com/allyson
 
             <div class="contact-form-col reveal-element">
                 <div class="contact-header">
-                    <span class="label-technical secure-protocol">
+                    <span class="label-technical secure-protocol" data-acf-field="contact_badge">
                         <?php echo esc_html($contact_badge); ?>
                     </span>
-                    <h1 class="contact-title"><?php echo esc_html($contact_title); ?></h1>
-                    <?php if (get_the_content()) : ?>
-                        <div class="contact-description">
-                            <?php the_content(); ?>
-                        </div>
-                    <?php else : ?>
-                        <p class="contact-description">
-                            <?php echo esc_html($contact_desc); ?>
-                        </p>
-                    <?php endif; ?>
+                    <h1 class="contact-title" data-acf-field="contact_title"><?php echo esc_html($contact_title); ?></h1>
+                    <p class="contact-description" data-acf-field="contact_description">
+                        <?php echo esc_html($contact_desc); ?>
+                    </p>
                 </div>
 
-                <div class="cf7-terminal-wrapper">
+                <div class="cf7-terminal-wrapper" data-acf-field="contact_cf7_shortcode">
                     <?php
                     // Renderiza o Shortcode. Como processa HTML interno, não usamos esc_html aqui.
                     echo do_shortcode($contact_cf7);
@@ -81,7 +121,7 @@ $github_url     = get_field('contact_github_url') ?: 'https://github.com/allyson
                         <span class="dot dot-green"></span>
                     </div>
 
-                    <h2 class="card-title"><?php echo esc_html($card_title); ?></h2>
+                    <h2 class="card-title" data-acf-field="contact_card_title"><?php echo esc_html($card_title); ?></h2>
 
                     <div class="data-list">
                         <div class="data-item">
@@ -92,8 +132,8 @@ $github_url     = get_field('contact_github_url') ?: 'https://github.com/allyson
                                 </svg>
                             </div>
                             <div class="data-text">
-                                <span class="data-label"><?php echo esc_html($email_label); ?></span>
-                                <a href="mailto:<?php echo esc_attr(antispambot($email_address)); ?>" class="data-value">
+                                <span class="data-label" data-acf-field="contact_email_label"><?php echo esc_html($email_label); ?></span>
+                                <a href="mailto:<?php echo esc_attr(antispambot($email_address)); ?>" class="data-value" data-acf-field="contact_email_address">
                                     <?php echo esc_html(antispambot($email_address)); ?>
                                 </a>
                             </div>
@@ -106,8 +146,8 @@ $github_url     = get_field('contact_github_url') ?: 'https://github.com/allyson
                                 </svg>
                             </div>
                             <div class="data-text">
-                                <span class="data-label"><?php echo esc_html($phone_label); ?></span>
-                                <a href="<?php echo esc_url($phone_url); ?>" target="_blank" rel="noopener noreferrer" class="data-value">
+                                <span class="data-label" data-acf-field="contact_phone_label"><?php echo esc_html($phone_label); ?></span>
+                                <a href="<?php echo esc_url($phone_url); ?>" target="_blank" rel="noopener noreferrer" class="data-value" data-acf-field="contact_phone_text">
                                     <?php echo esc_html($phone_text); ?>
                                 </a>
                             </div>
@@ -121,8 +161,8 @@ $github_url     = get_field('contact_github_url') ?: 'https://github.com/allyson
                                 </svg>
                             </div>
                             <div class="data-text">
-                                <span class="data-label"><?php echo esc_html($linkedin_label); ?></span>
-                                <a href="<?php echo esc_url($linkedin_url); ?>" target="_blank" rel="noopener noreferrer" class="data-value"><?php echo esc_html($linkedin_text); ?></a>
+                                <span class="data-label" data-acf-field="contact_linkedin_label"><?php echo esc_html($linkedin_label); ?></span>
+                                <a href="<?php echo esc_url($linkedin_url); ?>" target="_blank" rel="noopener noreferrer" class="data-value" data-acf-field="contact_linkedin_text"><?php echo esc_html($linkedin_text); ?></a>
                             </div>
                         </div>
 
@@ -134,8 +174,8 @@ $github_url     = get_field('contact_github_url') ?: 'https://github.com/allyson
                                 </svg>
                             </div>
                             <div class="data-text">
-                                <span class="data-label"><?php echo esc_html($github_label); ?></span>
-                                <a href="<?php echo esc_url($github_url); ?>" target="_blank" rel="noopener noreferrer" class="data-value"><?php echo esc_html($github_text); ?></a>
+                                <span class="data-label" data-acf-field="contact_github_label"><?php echo esc_html($github_label); ?></span>
+                                <a href="<?php echo esc_url($github_url); ?>" target="_blank" rel="noopener noreferrer" class="data-value" data-acf-field="contact_github_text"><?php echo esc_html($github_text); ?></a>
                             </div>
                         </div>
                     </div>
@@ -144,6 +184,75 @@ $github_url     = get_field('contact_github_url') ?: 'https://github.com/allyson
 
         </div>
     </section>
+</div>
+
+<!-- MODAL DE CONFIRMAÇÃO DE PROTOCOLO (CYBERPUNK / TERMINAL) -->
+<div id="cf7-success-modal" class="cf7-modal-overlay" aria-hidden="true" role="dialog" aria-modal="true" aria-labelledby="cf7-modal-title">
+    <div class="cf7-modal-backdrop"></div>
+    <div class="cf7-modal-container">
+        <div class="cf7-modal-card">
+            <div class="cf7-modal-topbar">
+                <div class="terminal-dots">
+                    <span class="dot dot-red"></span>
+                    <span class="dot dot-yellow"></span>
+                    <span class="dot dot-green"></span>
+                </div>
+                <div class="cf7-modal-badge">
+                    <span class="pulse-indicator"></span>
+                    <code>STATUS: 200 OK // PROTOCOL_SUCCESS</code>
+                </div>
+                <button type="button" class="cf7-modal-close" aria-label="<?php esc_attr_e('Fechar modal', 'abc-tech'); ?>">
+                    <svg width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round">
+                        <line x1="18" y1="6" x2="6" y2="18"></line>
+                        <line x1="6" y1="6" x2="18" y2="18"></line>
+                    </svg>
+                </button>
+            </div>
+
+            <div class="cf7-modal-content">
+                <div class="cf7-modal-icon-wrap">
+                    <div class="cf7-modal-icon-glow"></div>
+                    <div class="cf7-modal-icon">
+                        <svg width="36" height="36" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.5" stroke-linecap="round" stroke-linejoin="round">
+                            <path d="M22 11.08V12a10 10 0 1 1-5.93-9.14"></path>
+                            <polyline points="22 4 12 14.01 9 11.01"></polyline>
+                        </svg>
+                    </div>
+                </div>
+
+                <span class="label-technical secure-protocol">
+                    <?php echo esc_html($modal_badge); ?>
+                </span>
+                <h2 id="cf7-modal-title" class="cf7-modal-title">
+                    <?php echo esc_html($modal_title); ?>
+                </h2>
+                <p class="cf7-modal-desc">
+                    <?php echo esc_html($modal_desc); ?>
+                </p>
+
+                <div class="cf7-modal-telemetry">
+                    <div class="telemetry-item">
+                        <span class="telemetry-label"><?php echo esc_html($modal_stat1_label); ?></span>
+                        <span class="telemetry-value highlight-green"><?php echo esc_html($modal_stat1_val); ?></span>
+                    </div>
+                    <div class="telemetry-item">
+                        <span class="telemetry-label"><?php echo esc_html($modal_stat2_label); ?></span>
+                        <span class="telemetry-value highlight-amber"><?php echo esc_html($modal_stat2_val); ?></span>
+                    </div>
+                    <div class="telemetry-item">
+                        <span class="telemetry-label"><?php echo esc_html($modal_stat3_label); ?></span>
+                        <span class="telemetry-value highlight-cyan">TLS 1.3 / AES-256</span>
+                    </div>
+                </div>
+
+                <div class="cf7-modal-actions">
+                    <button type="button" class="btn btn-primary cf7-modal-btn-confirm">
+                        <?php echo esc_html($modal_btn); ?>
+                    </button>
+                </div>
+            </div>
+        </div>
+    </div>
 </div>
 
 <?php get_footer(); ?>
