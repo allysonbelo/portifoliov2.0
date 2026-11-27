@@ -2,19 +2,25 @@
    PÁGINA DE CONTATO
    ========================================= */
 .page-contact {
-    padding-top: clamp(5rem, 9.4vw, 7.5rem);
-    padding-bottom: clamp(6rem, 10vw, 10rem);
+    padding-top: clamp(3rem, 8vw, 7.5rem);
+    padding-bottom: clamp(4rem, 9vw, 10rem);
 }
 
 .contact-grid {
     display: grid;
-    grid-template-columns: 1fr;
-    gap: 64px;
+    grid-template-columns: minmax(0, 1fr);
+    gap: clamp(2.5rem, 6vw, 4rem);
+}
+
+.contact-form-col,
+.contact-info-col {
+    min-width: 0;
+    width: 100%;
 }
 
 @media (min-width: 1024px) {
     .contact-grid {
-        grid-template-columns: 1.7fr 0.9fr; /* O lado esquerdo ganha um pouco mais de espaço */
+        grid-template-columns: minmax(0, 1.7fr) minmax(0, 0.9fr); /* O lado esquerdo ganha um pouco mais de espaço */
         align-items: start;
     }
 }
@@ -24,7 +30,7 @@
     display: flex;
     align-items: center;
     gap: 12px;
-    margin-bottom: 24px;
+    margin-bottom: clamp(1rem, 2.5vw, 1.5rem);
     color: var(--color-secondary);
     text-transform: uppercase;
 }
@@ -36,15 +42,18 @@
     width: 32px;
     height: 1px;
     background-color: var(--color-secondary);
+    flex-shrink: 0;
 }
 
 .contact-title {
+    font-size: clamp(1.85rem, 4.5vw, 3.75rem);
     margin-bottom: 16px;
     line-height: 1.1;
+    overflow-wrap: break-word;
 }
 
 .contact-description {
-    margin-bottom: 64px;
+    margin-bottom: clamp(2rem, 5vw, 4rem);
 }
 
 /* =========================================
@@ -73,11 +82,30 @@
 }
 
 /* Restaura o espaçamento geral entre os campos */
+.cf7-terminal-wrapper {
+    width: 100%;
+}
+
 .cf7-terminal-wrapper .terminal-form {
     display: flex;
     flex-direction: column;
-    gap: 40px; /* Distância exata entre um campo (Nome) e outro (Email) */
+    gap: clamp(1.75rem, 4vw, 2.5rem); /* Distância exata entre um campo (Nome) e outro (Email) */
+    width: 100%;
     max-width: 540px;
+}
+
+.cf7-terminal-wrapper .terminal-form input[type="submit"],
+.cf7-terminal-wrapper .terminal-form button[type="submit"] {
+    width: 100%;
+    max-width: 100%;
+}
+
+@media (min-width: 640px) {
+    .cf7-terminal-wrapper .terminal-form input[type="submit"],
+    .cf7-terminal-wrapper .terminal-form button[type="submit"] {
+        width: auto;
+        align-self: flex-start;
+    }
 }
 
 /* O CF7 cria um span em volta do input. Precisamos que ocupe 100% */
@@ -193,7 +221,8 @@
     background-color: var(--bg-surface);
     border: 1px solid var(--border-glass);
     border-radius: var(--radius-card);
-    padding: 48px;
+    padding: clamp(1.5rem, 4vw, 3rem);
+    width: 100%;
     position: relative;
     box-shadow: 0 24px 48px rgba(0, 0, 0, 0.4);
 }
@@ -212,8 +241,8 @@
 /* Bolinhas no canto superior direito */
 .card-dots {
     position: absolute;
-    top: 24px;
-    right: 24px;
+    top: clamp(1rem, 2.5vw, 1.5rem);
+    right: clamp(1rem, 2.5vw, 1.5rem);
     display: flex;
     gap: 6px;
 }
@@ -225,26 +254,26 @@
 
 .card-title {
     font-family: var(--font-heading);
-    font-size: 1.5rem;
-    margin-bottom: 48px;
+    font-size: clamp(1.3rem, 2.5vw, 1.5rem);
+    margin-bottom: clamp(1.5rem, 4vw, 3rem);
     color: var(--text-main);
 }
 
 .data-list {
     display: flex;
     flex-direction: column;
-    gap: 32px;
+    gap: clamp(1.25rem, 3vw, 2rem);
 }
 
 .data-item {
     display: flex;
     align-items: center;
-    gap: 24px;
+    gap: clamp(0.85rem, 2.5vw, 1.5rem);
 }
 
 .data-icon {
-    width: 48px;
-    height: 48px;
+    width: clamp(40px, 8vw, 48px);
+    height: clamp(40px, 8vw, 48px);
     background-color: rgba(255, 255, 255, 0.03);
     border: 1px solid var(--border-glass);
     border-radius: var(--radius-soft);
@@ -265,6 +294,8 @@
     display: flex;
     flex-direction: column;
     gap: 4px;
+    min-width: 0;
+    flex: 1;
 }
 
 .data-label {
@@ -277,9 +308,11 @@
 
 .data-value {
     font-family: var(--font-body);
-    font-size: 0.95rem;
+    font-size: clamp(0.88rem, 2vw, 0.95rem);
     color: var(--text-main);
     text-decoration: none;
+    overflow-wrap: anywhere;
+    word-break: break-word;
     transition: color 0.3s ease;
 }
 
