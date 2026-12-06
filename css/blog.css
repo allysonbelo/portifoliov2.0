@@ -424,6 +424,95 @@
 }
 
 /* =========================================================================
+   TABELAS DENTRO DOS ARTIGOS (SOBRESCREVENDO ESTILO PADRÃO DO GUTENBERG)
+   ========================================================================= */
+.blog-single-content .wp-block-table {
+    margin: 2rem 0 2.25rem 0;
+    overflow-x: auto;
+    border: 1px solid rgba(0, 209, 255, 0.25);
+    border-radius: var(--radius-card);
+    background: rgba(6, 11, 20, 0.72);
+    box-shadow: 0 12px 32px rgba(0, 0, 0, 0.45);
+}
+
+.blog-single-content .wp-block-table.is-style-stripes {
+    border-bottom: 1px solid rgba(0, 209, 255, 0.25) !important;
+}
+
+.blog-single-content .wp-block-table table,
+.blog-single-content table {
+    width: 100%;
+    border-collapse: collapse;
+    margin: 0;
+    font-size: clamp(0.88rem, 1.15vw, 0.96rem);
+    line-height: 1.55;
+    text-align: left;
+    min-width: 560px;
+}
+
+.blog-single-content .wp-block-table thead,
+.blog-single-content table thead {
+    background: rgba(0, 209, 255, 0.1) !important;
+    border-bottom: 1px solid rgba(0, 209, 255, 0.3);
+}
+
+.blog-single-content .wp-block-table th,
+.blog-single-content table th {
+    font-family: var(--font-mono);
+    font-size: clamp(0.75rem, 1vw, 0.82rem);
+    text-transform: uppercase;
+    letter-spacing: 0.05em;
+    color: var(--color-secondary) !important;
+    font-weight: 700;
+    padding: clamp(0.85rem, 1.5vw, 1.1rem) clamp(0.9rem, 1.5vw, 1.25rem);
+    border: none !important;
+    border-bottom: 1px solid rgba(0, 209, 255, 0.26) !important;
+}
+
+.blog-single-content .wp-block-table td,
+.blog-single-content table td {
+    padding: clamp(0.8rem, 1.5vw, 1.05rem) clamp(0.9rem, 1.5vw, 1.25rem);
+    color: var(--text-main) !important;
+    border: none !important;
+    border-bottom: 1px solid rgba(0, 209, 255, 0.12) !important;
+    vertical-align: top;
+}
+
+.blog-single-content .wp-block-table.is-style-stripes tbody tr:nth-child(odd),
+.blog-single-content .wp-block-table tbody tr:nth-child(odd),
+.blog-single-content table tbody tr:nth-child(odd) {
+    background-color: rgba(4, 18, 48, 0.68) !important;
+}
+
+.blog-single-content .wp-block-table.is-style-stripes tbody tr:nth-child(even),
+.blog-single-content .wp-block-table tbody tr:nth-child(even),
+.blog-single-content table tbody tr:nth-child(even) {
+    background-color: rgba(0, 209, 255, 0.04) !important;
+}
+
+.blog-single-content .wp-block-table tbody tr:hover,
+.blog-single-content table tbody tr:hover {
+    background-color: rgba(0, 209, 255, 0.09) !important;
+}
+
+.blog-single-content .wp-block-table tbody tr:last-child td,
+.blog-single-content table tbody tr:last-child td {
+    border-bottom: none !important;
+}
+
+.blog-single-content .wp-block-table td:first-child,
+.blog-single-content table td:first-child {
+    font-weight: 600;
+    color: #FFFFFF !important;
+}
+
+.blog-single-content .wp-block-table td:last-child,
+.blog-single-content table td:last-child {
+    color: var(--color-seo-green) !important;
+    font-weight: 500;
+}
+
+/* =========================================================================
    BLOCO TOC (TABLE OF CONTENTS) DO RANK MATH NO BLOG
    ========================================================================= */
 .blog-single-content .wp-block-rank-math-toc-block {
