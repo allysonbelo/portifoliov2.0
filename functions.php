@@ -215,25 +215,60 @@ function abc_tech_render_schema_org()
 
     if (is_front_page() || is_home() || is_page_template('template-servicos-wordpress.php') || is_page_template('template-sobre.php')) {
         $person_node = array(
-            '@type'       => 'Person',
-            '@id'         => home_url('/#allyson-belo'),
-            'name'        => 'Allyson Belo Cavalcante',
+            '@type'         => 'Person',
+            '@id'           => home_url('/#allyson-belo'),
+            'name'          => 'Allyson Belo Cavalcante',
             'alternateName' => 'Allyson Belo',
-            'jobTitle'    => ($lang === 'en') ? 'WordPress Developer & Technical SEO Specialist' : (($lang === 'es') ? 'Desarrollador WordPress & Especialista en SEO Técnico' : 'Desenvolvedor WordPress & Especialista em SEO Técnico'),
-            'url'         => home_url('/'),
-            'sameAs'      => array(
+            'jobTitle'      => ($lang === 'en') ? 'Remote WordPress Developer & Technical SEO Specialist' : (($lang === 'es') ? 'Desarrollador WordPress Remoto y Especialista en SEO Técnico' : 'Desenvolvedor WordPress & Especialista em SEO Técnico'),
+            'description'   => ($lang === 'en')
+                ? 'WordPress Developer with 5+ years of experience engineering 100% custom themes and plugins (PHP 8+, JavaScript ES6+, ACF Pro, WooCommerce), raising Google PageSpeed from 40 to 90–100 and Semrush Site Health to 90%.'
+                : (($lang === 'es')
+                    ? 'Desarrollador WordPress con más de 5 años de experiencia creando temas y plugins 100% a medida (PHP 8+, JavaScript ES6+, ACF Pro, WooCommerce), elevando Google PageSpeed de 40 a 90–100 y Semrush Health al 90%.'
+                    : 'Desenvolvedor WordPress com mais de 5 anos de experiência na criação de temas e plugins 100% sob medida (PHP 8+, JavaScript ES6+, ACF Pro, WooCommerce), elevando notas do Google PageSpeed de 40 para 90–100 e Semrush Health Score para 90%.'),
+            'url'           => home_url('/'),
+            'email'         => 'mailto:contato@allysonbelo.com',
+            'telephone'     => '+55-83-99822-9897',
+            'address'       => array(
+                '@type'          => 'PostalAddress',
+                'addressLocality'=> 'João Pessoa',
+                'addressRegion'  => 'PB',
+                'addressCountry' => 'BR',
+            ),
+            'knowsLanguage' => array('pt-BR', 'en', 'es'),
+            'alumniOf'      => array(
+                array(
+                    '@type' => 'CollegeOrUniversity',
+                    'name'  => 'Universidade Anhanguera',
+                ),
+                array(
+                    '@type' => 'CollegeOrUniversity',
+                    'name'  => 'Universidade Estácio de Sá',
+                ),
+            ),
+            'sameAs'        => array(
                 'https://github.com/allysonbelo',
                 'https://www.linkedin.com/in/allysoncavalcante/',
             ),
-            'knowsAbout'  => array(
+            'knowsAbout'    => array(
                 'WordPress Development',
                 'Custom WordPress Themes',
-                'Figma to WordPress',
-                'Technical SEO',
+                'Custom WordPress Plugins',
+                'PHP 8+',
+                'JavaScript (ES6+)',
+                'HTML5 & CSS3 / SASS',
+                'Advanced Custom Fields (ACF Pro)',
+                'Gutenberg Full Site Editing (FSE)',
+                'Elementor Pro',
+                'WooCommerce',
+                'Shopify 2.0',
+                'REST API & MySQL',
                 'Core Web Vitals Optimization',
-                'PHP 8',
-                'Vanilla JavaScript',
-                'Advanced Custom Fields (ACF)'
+                'Technical SEO & Schema Markup',
+                'Semrush & Google PageSpeed Insights',
+                'Polylang & WPML',
+                'Cloudflare & Zero-Downtime Server Migration',
+                'Figma to WordPress',
+                'Git & GitHub'
             )
         );
 
