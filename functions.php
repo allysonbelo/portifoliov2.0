@@ -479,6 +479,20 @@ function abc_tech_scripts()
         wp_enqueue_style('abc-tech-blog', get_template_directory_uri() . '/css/blog.css', array('abc-tech-base'), $blog_css_ver);
     }
 
+    if (is_singular('post')) {
+        $copy_js_path = get_template_directory() . '/js/code-copy.js';
+        $copy_js_ver  = file_exists($copy_js_path) ? filemtime($copy_js_path) : $version;
+        wp_enqueue_script('abc-tech-code-copy', get_template_directory_uri() . '/js/code-copy.js', array(), $copy_js_ver, true);
+
+        $cur_lang = function_exists('pll_current_language') ? pll_current_language('slug') : 'pt';
+        $copy_i18n = array(
+            'pt' => array('copy' => 'Copiar', 'copied' => 'Copiado!',  'aria' => 'Copiar código para a área de transferência'),
+            'en' => array('copy' => 'Copy',   'copied' => 'Copied!',   'aria' => 'Copy code to clipboard'),
+            'es' => array('copy' => 'Copiar', 'copied' => '¡Copiado!', 'aria' => 'Copiar código al portapapeles'),
+        );
+        wp_localize_script('abc-tech-code-copy', 'abcCodeCopy', isset($copy_i18n[$cur_lang]) ? $copy_i18n[$cur_lang] : $copy_i18n['pt']);
+    }
+
     if (is_singular('project')) {
         // CORRIGIDO: Nome do arquivo agora bate com o que está na pasta css/ (single-projeto.css)
         $css_path = get_template_directory() . '/css/single-projeto.css';
