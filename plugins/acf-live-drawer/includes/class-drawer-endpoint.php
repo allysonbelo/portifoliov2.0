@@ -847,13 +847,57 @@ class ACF_Live_Drawer_Endpoint
                     };
                 }
 
-                // Envia Live Update rico para a janela pai (Texto, HTML, Imagem, Link, Cor, True/False)
+                var lastFieldSnapshots = {};
+
+                function getFieldSnapshot($field) {
+                    var fType = $field.data('type') || '';
+                    if (fType === 'image') {
+                        var hasVal = $field.find('.acf-image-uploader').hasClass('has-value');
+                        var imgSrc = hasVal ? ($field.find('img[data-name="image"]').attr('src') || '') : '';
+                        return 'img:' + (hasVal ? '1' : '0') + ':' + imgSrc;
+                    }
+                    if (fType === 'link') {
+                        var t = $field.find('.input-title').val() || $field.find('.link-title').text() || '';
+                        var u = $field.find('.input-url').val() || $field.find('.link-url').attr('href') || '';
+                        return 'lnk:' + t + '|' + u;
+                    }
+                    if (fType === 'true_false') {
+                        return 'tf:' + ($field.find('input[type="checkbox"]').is(':checked') ? '1' : '0');
+                    }
+                    var $inp = $field.find('input:not([type="hidden"]), textarea, select').first();
+                    var v = $inp.length ? ($inp.val() || '') : '';
+                    if (typeof tinyMCE !== 'undefined' && $inp.length && $inp[0].id && tinyMCE.get($inp[0].id)) {
+                        v = tinyMCE.get($inp[0].id).getContent();
+                    }
+                    return 'val:' + v;
+                }
+
+                // Captura o estado inicial de todos os campos para nunca disparar "alteração não salva" ao apenas clicar/focar
+                $('.acf-field').each(function() {
+                    var $f = $(this);
+                    if ($f.hasClass('acf-field-tab') || $f.hasClass('acf-field-accordion')) return;
+                    var ctx = extractFieldContext($f);
+                    if (ctx.mapKey) {
+                        lastFieldSnapshots[ctx.mapKey] = getFieldSnapshot($f);
+                    }
+                });
+
+                // Envia Live Update rico para a janela pai apenas quando o valor REALMENTE mudou
                 function sendLivePayload($field, payload) {
                     if (!$field || !$field.length) return;
                     if (!window.parent || window.parent === window) return;
 
                     var ctx = extractFieldContext($field);
                     if (!ctx.fieldName) return;
+
+                    var snap = getFieldSnapshot($field);
+                    if (payload && payload.value !== undefined && ctx.fieldType === 'wysiwyg') {
+                        snap = 'val:' + payload.value;
+                    }
+                    if (lastFieldSnapshots[ctx.mapKey] === snap) {
+                        return;
+                    }
+                    lastFieldSnapshots[ctx.mapKey] = snap;
 
                     window.parent.postMessage($.extend({
                         type: 'abc_live_field_update',
@@ -932,14 +976,14 @@ class ACF_Live_Drawer_Endpoint
                     notifyLiveUpdate(this);
                 });
 
-                // Observador para mudanças visuais em campos de Imagem, Galeria, Link e Color Picker do ACF
+                // Observador para mudanças reais em campos de Imagem e Link do ACF
                 if (typeof MutationObserver !== 'undefined') {
-                    $('.acf-field-image, .acf-field-link').each(function() {
-                        var fieldNode = this;
+                    $('.acf-field-image .acf-image-uploader, .acf-field-link .acf-link').each(function() {
+                        var targetNode = this;
                         var obs = new MutationObserver(function() {
-                            notifyLiveUpdate(fieldNode);
+                            notifyLiveUpdate(targetNode);
                         });
-                        obs.observe(fieldNode, { attributes: true, subtree: true, attributeFilter: ['src', 'class', 'href'] });
+                        obs.observe(targetNode, { attributes: true, subtree: true, attributeFilter: ['src', 'href', 'value'] });
                     });
                 }
 
@@ -1036,7 +1080,14 @@ class ACF_Live_Drawer_Endpoint
 
                 if (typeof tinyMCE !== 'undefined') {
                     tinyMCE.on('AddEditor', function(e) {
-                        e.editor.on('input keyup change NodeChange', function() {
+                        var $edField = $(e.editor.getElement()).closest('.acf-field');
+                        if ($edField.length) {
+                            var edCtx = extractFieldContext($edField);
+                            if (edCtx.mapKey) {
+                                lastFieldSnapshots[edCtx.mapKey] = 'val:' + e.editor.getContent();
+                            }
+                        }
+                        e.editor.on('input keyup change', function() {
                             var content = this.getContent();
                             var $field = $(this.getElement()).closest('.acf-field');
                             if ($field.length) {

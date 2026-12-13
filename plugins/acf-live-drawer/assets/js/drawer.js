@@ -1057,6 +1057,7 @@ function initAcfLiveDrawer() {
 
     if (drawerRefresh) {
         drawerRefresh.addEventListener('click', function () {
+            hasUnsavedChanges = false;
             const drawerUrl = drawerIframe ? drawerIframe.getAttribute('src') : '';
             if (drawerUrl) {
                 try {
