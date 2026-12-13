@@ -4,7 +4,7 @@ Tags: acf, advanced custom fields, live edit, split screen, frontend editing
 Requires at least: 5.8
 Tested up to: 6.7
 Requires PHP: 7.4
-Stable tag: 1.0.0
+Stable tag: 1.3.0
 License: GPLv2 or later
 License URI: https://www.gnu.org/licenses/gpl-2.0.html
 
@@ -44,6 +44,13 @@ O **ACF Live Drawer** permite editar visualmente qualquer campo ACF no frontend 
 4. Visit any page on your site while logged in as an Administrator or Editor and use the `Alt + E` shortcut or top admin bar.
 
 == Changelog ==
+
+= 1.3.0 =
+* Fixed WP Media Modal (`wp.media`) initialization and script load order for Image, File, and Gallery fields inside the drawer.
+* Added official `acf_form_data()` rendering, Link modal (`wpLink`), Color Picker, and Date/Time Picker support without overflow clipping.
+* Added universal Zero-Config DOM mapping for any WordPress site (including hash-named ACF groups like `group_65a...`, ACF Pro Flexible Content, Repeaters, Clones, Galleries, Custom Post Types, Taxonomy Archives, and ACF Pro Options Pages).
+* Fixed Image ID return format resolution and WordPress thumbnail (`-NNNxNNN` / `srcset`) live preview updating.
+* Added `Alt + Click` direct field inspection on the frontend to open the drawer and focus the exact clicked field.
 
 = 1.0.0 =
 * Initial standalone release with full bilingual support (English & Portuguese).

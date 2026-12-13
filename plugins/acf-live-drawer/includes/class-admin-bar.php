@@ -1,9 +1,9 @@
 <?php
 /**
  * Módulo: Admin Bar & Alternador de Modo Edição
- * 
- * Insere menu inteligente na barra de administração do WordPress com lista dos grupos
- * de campos disponíveis na página atual e alternador visual.
+ *
+ * Insere menu inteligente na barra de administração do WordPress listando todos os grupos
+ * de campos disponíveis no contexto atual (Post, Page, CPT, Taxonomia, Autor) + Options Pages do ACF Pro.
  */
 
 if (!defined('ABSPATH')) {
@@ -33,14 +33,6 @@ class ACF_Live_Drawer_Admin_Bar
             return;
         }
 
-        $post_id = get_queried_object_id();
-        if (!$post_id) {
-            $post_id = get_the_ID();
-        }
-        if (!$post_id && is_front_page()) {
-            $post_id = (int) get_option('page_on_front');
-        }
-
         // 1. Nó Principal: Alternador / Abertura Rápida
         $wp_admin_bar->add_node(array(
             'id'    => 'acf_live_drawer_toggle',
@@ -52,38 +44,46 @@ class ACF_Live_Drawer_Admin_Bar
             ),
         ));
 
-        // 2. Submenus para cada grupo de campos ACF da página atual
-        if ($post_id && function_exists('acf_get_field_groups')) {
-            $groups = acf_get_field_groups(array('post_id' => $post_id));
-            if (!empty($groups)) {
-                // Se houver mais de 1 grupo, disponibiliza opção para ver todos os campos unificados
-                if (count($groups) > 1) {
-                    $all_url = admin_url('admin-post.php?action=acf_live_drawer_endpoint&post_id=' . $post_id);
-                    $wp_admin_bar->add_node(array(
-                        'id'     => 'acf_group_all',
-                        'parent' => 'acf_live_drawer_toggle',
-                        'title'  => '📋 ' . esc_html__('Todos os Campos', 'acf-live-drawer'),
-                        'href'   => esc_url($all_url),
-                        'meta'   => array(
-                            'class' => 'acf-drawer-open-group',
-                            'title' => esc_attr__('Editar todos os campos da página no painel lateral', 'acf-live-drawer'),
-                        ),
-                    ));
-                }
+        // 2. Submenus dinâmicos para a página atual + Options Pages (ACF Pro)
+        $page_data = ACF_Live_Drawer_Field_Mapper::get_page_field_data();
+        $post_id   = $page_data['postId'];
+        $groups    = $page_data['groups'];
 
-                foreach ($groups as $group) {
-                    $url = admin_url('admin-post.php?action=acf_live_drawer_endpoint&post_id=' . $post_id . '&group=' . $group['key']);
-                    $wp_admin_bar->add_node(array(
-                        'id'     => 'acf_group_' . $group['key'],
-                        'parent' => 'acf_live_drawer_toggle',
-                        'title'  => '✏️ ' . esc_html($group['title']),
-                        'href'   => esc_url($url),
-                        'meta'   => array(
-                            'class' => 'acf-drawer-open-group',
-                            'title' => sprintf(esc_attr__('Editar %s no painel lateral', 'acf-live-drawer'), $group['title']),
-                        ),
-                    ));
-                }
+        if (!empty($groups)) {
+            $page_groups = array_filter($groups, function ($g) {
+                return empty($g['isOptions']);
+            });
+
+            if ($post_id && count($page_groups) > 1) {
+                $all_url = add_query_arg(array(
+                    'action'  => 'acf_live_drawer_endpoint',
+                    'post_id' => $post_id,
+                ), admin_url('admin-post.php'));
+
+                $wp_admin_bar->add_node(array(
+                    'id'     => 'acf_group_all',
+                    'parent' => 'acf_live_drawer_toggle',
+                    'title'  => '📋 ' . esc_html__('Todos os Campos da Página', 'acf-live-drawer'),
+                    'href'   => esc_url($all_url),
+                    'meta'   => array(
+                        'class' => 'acf-drawer-open-group',
+                        'title' => esc_attr__('Editar todos os campos desta visualização no painel lateral', 'acf-live-drawer'),
+                    ),
+                ));
+            }
+
+            foreach ($groups as $group) {
+                $icon = !empty($group['isOptions']) ? '⚙️ ' : '✏️ ';
+                $wp_admin_bar->add_node(array(
+                    'id'     => 'acf_group_' . sanitize_html_class($group['key']),
+                    'parent' => 'acf_live_drawer_toggle',
+                    'title'  => $icon . esc_html($group['title']),
+                    'href'   => esc_url($group['url']),
+                    'meta'   => array(
+                        'class' => 'acf-drawer-open-group',
+                        'title' => sprintf(esc_attr__('Editar %s no painel lateral', 'acf-live-drawer'), $group['title']),
+                    ),
+                ));
             }
         }
     }

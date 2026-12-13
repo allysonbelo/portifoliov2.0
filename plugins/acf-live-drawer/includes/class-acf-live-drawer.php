@@ -1,9 +1,9 @@
 <?php
 /**
  * Classe Principal: ACF_Live_Drawer
- * 
+ *
  * Orquestra o funcionamento do plugin, enfileira recursos no frontend e renderiza
- * o drawer lateral, resizer e botão flutuante para qualquer tema WordPress.
+ * o drawer lateral, resizer e botão flutuante para qualquer site WordPress com ACF ou ACF Pro.
  */
 
 if (!defined('ABSPATH')) {
@@ -56,34 +56,28 @@ class ACF_Live_Drawer
             true
         );
 
-        $post_id = get_queried_object_id();
-        if (!$post_id) {
-            $post_id = get_the_ID();
-        }
-        if (!$post_id && is_front_page()) {
-            $post_id = (int) get_option('page_on_front');
-        }
-        $page_data = ACF_Live_Drawer_Field_Mapper::get_page_field_data($post_id);
+        $page_data = ACF_Live_Drawer_Field_Mapper::get_page_field_data();
 
         wp_localize_script('acf-live-drawer-js', 'acfLiveDrawerData', array(
             'adminPostUrl' => admin_url('admin-post.php'),
-            'postId'       => $post_id ? $post_id : 0,
+            'postId'       => $page_data['postId'],
             'groups'       => $page_data['groups'],
             'fields'       => $page_data['fields'],
             'i18n'         => array(
-                'saving'      => __('Salvando...', 'acf-live-drawer'),
-                'saved'       => __('Salvo!', 'acf-live-drawer'),
-                'save'        => __('Salvar', 'acf-live-drawer'),
-                'loading'     => __('Carregando campos ACF...', 'acf-live-drawer'),
-                'editSection' => __('Editar Seção', 'acf-live-drawer'),
-                'editFields'  => __('Editar Campos', 'acf-live-drawer'),
-                'modeOn'      => __('Modo Edição ativado', 'acf-live-drawer'),
-                'modeOff'     => __('Modo Edição desativado', 'acf-live-drawer'),
-                'modeOnBar'   => __('Modo Edição: ON', 'acf-live-drawer'),
-                'modeOffBar'  => __('Modo Edição: OFF', 'acf-live-drawer'),
+                'saving'         => __('Salvando...', 'acf-live-drawer'),
+                'saved'          => __('Salvo!', 'acf-live-drawer'),
+                'save'           => __('Salvar', 'acf-live-drawer'),
+                'loading'        => __('Carregando campos ACF...', 'acf-live-drawer'),
+                'editSection'    => __('Editar Seção', 'acf-live-drawer'),
+                'editFields'     => __('Editar Campos', 'acf-live-drawer'),
+                'editFieldHint'  => __('Alt + Clique para editar este campo', 'acf-live-drawer'),
+                'modeOn'         => __('Modo Edição ativado', 'acf-live-drawer'),
+                'modeOff'        => __('Modo Edição desativado', 'acf-live-drawer'),
+                'modeOnBar'      => __('Modo Edição: ON', 'acf-live-drawer'),
+                'modeOffBar'     => __('Modo Edição: OFF', 'acf-live-drawer'),
                 'unsavedChanges' => __('Você tem alterações não salvas no formulário. Deseja realmente fechar?', 'acf-live-drawer'),
-                'saveError'   => __('Erro ao salvar. Tente novamente.', 'acf-live-drawer'),
-                'loadError'   => __('Erro ao carregar campos.', 'acf-live-drawer'),
+                'saveError'      => __('Erro ao salvar. Tente novamente.', 'acf-live-drawer'),
+                'loadError'      => __('Erro ao carregar campos.', 'acf-live-drawer'),
             ),
         ));
     }
@@ -93,16 +87,6 @@ class ACF_Live_Drawer
         if (!current_user_can('edit_posts') || is_admin()) {
             return;
         }
-
-        $post_id = get_queried_object_id();
-        if (!$post_id) {
-            $post_id = get_the_ID();
-        }
-        if (!$post_id && is_front_page()) {
-            $post_id = (int) get_option('page_on_front');
-        }
-        $page_data = ACF_Live_Drawer_Field_Mapper::get_page_field_data($post_id);
-        $groups    = $page_data['groups'];
         ?>
         <!-- Toast do Modo Edição (Alt + E) -->
         <div id="abc-editor-toast" class="abc-editor-toast" role="status" aria-live="polite">
@@ -176,15 +160,27 @@ class ACF_Live_Drawer
             return;
         }
 
+        if ($page_id === 'option') {
+            $page_id = 'options';
+        }
+
         if (!$page_id) {
-            $page_id = get_the_ID();
+            $ctx     = ACF_Live_Drawer_Field_Mapper::detect_frontend_context();
+            $page_id = $ctx['acf_id'] ?: get_the_ID();
         }
 
         if (!$page_id) {
             return;
         }
 
-        $edit_url = admin_url('admin-post.php?action=acf_live_drawer_endpoint&post_id=' . $page_id . ($acf_target ? '&group=' . $acf_target : ''));
+        $query_args = array(
+            'action'  => 'acf_live_drawer_endpoint',
+            'post_id' => $page_id,
+        );
+        if ($acf_target) {
+            $query_args['group'] = $acf_target;
+        }
+        $edit_url = add_query_arg($query_args, admin_url('admin-post.php'));
 
         $label_text = !empty($custom_label) ? $custom_label : '';
         if (!$label_text && $acf_target) {
@@ -210,7 +206,7 @@ class ACF_Live_Drawer
             }
         }
 
-        echo '<a href="' . esc_url($edit_url) . '" class="abc_tech-acf-edit-icon" target="_blank" title="' . esc_attr($label_text) . '" aria-label="' . esc_attr($label_text) . '">
+        echo '<a href="' . esc_url($edit_url) . '" class="abc_tech-acf-edit-icon acf-edit-icon" data-acf-drawer-open="' . esc_attr($acf_target) . '" data-acf-post-id="' . esc_attr($page_id) . '" target="_blank" title="' . esc_attr($label_text) . '" aria-label="' . esc_attr($label_text) . '">
                 <span class="edit-icon-svg" aria-hidden="true">
                     <svg width="14" height="14" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round">
                         <path d="M11 4H4a2 2 0 0 0-2 2v14a2 2 0 0 0 2 2h14a2 2 0 0 0 2-2v-7"></path>

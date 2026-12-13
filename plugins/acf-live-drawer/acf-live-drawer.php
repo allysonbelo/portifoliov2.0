@@ -2,8 +2,8 @@
 /**
  * Plugin Name:       ACF Live Drawer
  * Plugin URI:        https://allysonbelo.com/acf-live-drawer
- * Description:       Edição visual e ao vivo de campos ACF no front-end em tela dividida (Split-Screen), com âncora suave, moldura em tempo real e salvamento instantâneo.
- * Version:           1.2.1
+ * Description:       Edição visual e ao vivo de campos ACF Free e ACF Pro no front-end em tela dividida (Split-Screen), com mapeamento automático Zero-Config, Biblioteca de Mídia nativa e salvamento instantâneo.
+ * Version:           1.3.0
  * Author:            Allyson Belo Cavalcante
  * Author URI:        https://allysonbelo.com
  * License:           GPL-2.0+
@@ -18,7 +18,7 @@ if (!defined('ABSPATH')) {
     exit;
 }
 
-define('ACF_LIVE_DRAWER_VERSION', '1.2.1');
+define('ACF_LIVE_DRAWER_VERSION', '1.3.0');
 define('ACF_LIVE_DRAWER_FILE', __FILE__);
 define('ACF_LIVE_DRAWER_PATH', plugin_dir_path(__FILE__));
 define('ACF_LIVE_DRAWER_URL', plugin_dir_url(__FILE__));

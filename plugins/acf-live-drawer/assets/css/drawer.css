@@ -730,6 +730,7 @@ em.is-active-field-focus {
     }
     .abc-drawer-panel {
         width: 100vw !important;
+        min-width: 0 !important;
     }
     .abc-drawer-btn span {
         display: none;
@@ -737,4 +738,17 @@ em.is-active-field-focus {
     .abc-drawer-btn {
         padding: 0 8px;
     }
+}
+
+/* 11. Modo Inspeção Rápida (Segurando Alt no Modo Edição: destaca todos os campos ACF mapeados para Alt+Clique) */
+body.is-acf-alt-inspect:not(.abc-editor-mode-disabled) [data-acf-field] {
+    outline: 1px dashed rgba(99, 102, 241, 0.65) !important;
+    outline-offset: 3px !important;
+    cursor: pointer !important;
+    transition: outline-color 0.15s ease, background-color 0.15s ease !important;
+}
+
+body.is-acf-alt-inspect:not(.abc-editor-mode-disabled) [data-acf-field]:hover {
+    outline: 2px solid var(--acf-drawer-brand, #6366F1) !important;
+    background-color: rgba(99, 102, 241, 0.08) !important;
 }

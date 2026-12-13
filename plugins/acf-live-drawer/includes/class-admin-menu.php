@@ -322,6 +322,10 @@ class ACF_Live_Drawer_Admin_Menu
                             <span><?php esc_html_e('Fechar gaveta lateral (Drawer)', 'acf-live-drawer'); ?></span>
                         </div>
                         <div class="acf-ld-shortcut-row">
+                            <kbd><?php esc_html_e('Alt + Clique', 'acf-live-drawer'); ?></kbd>
+                            <span><?php esc_html_e('Em qualquer campo na página para editar direto', 'acf-live-drawer'); ?></span>
+                        </div>
+                        <div class="acf-ld-shortcut-row">
                             <kbd><?php esc_html_e('2x Clique', 'acf-live-drawer'); ?></kbd>
                             <span><?php esc_html_e('No divisor para redefinir para 40%', 'acf-live-drawer'); ?></span>
                         </div>
@@ -340,6 +344,10 @@ class ACF_Live_Drawer_Admin_Menu
                             <span class="acf-ld-tag"><?php esc_html_e('Abas (Tabs)', 'acf-live-drawer'); ?></span>
                             <span class="acf-ld-tag"><?php esc_html_e('Acordeões (Accordions)', 'acf-live-drawer'); ?></span>
                             <span class="acf-ld-tag"><?php esc_html_e('Grupos de Campos', 'acf-live-drawer'); ?></span>
+                            <span class="acf-ld-tag"><?php esc_html_e('Repeaters (ACF Pro)', 'acf-live-drawer'); ?></span>
+                            <span class="acf-ld-tag"><?php esc_html_e('Flexible Content (ACF Pro)', 'acf-live-drawer'); ?></span>
+                            <span class="acf-ld-tag"><?php esc_html_e('Options Pages (ACF Pro)', 'acf-live-drawer'); ?></span>
+                            <span class="acf-ld-tag"><?php esc_html_e('Color & Date Picker', 'acf-live-drawer'); ?></span>
                         </div>
                     </div>
 
