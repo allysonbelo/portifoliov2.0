@@ -1072,6 +1072,33 @@ class ACF_Live_Drawer_Endpoint
                     }
                 });
 
+                // Ponte de teclas modificadoras (Alt / Ctrl / Meta) do iframe para a janela pai,
+                // permitindo inspecionar e clicar em outro campo mesmo após o foco entrar no formulário da gaveta.
+                function sendInspectModifier(active) {
+                    if (window.parent && window.parent !== window) {
+                        window.parent.postMessage({
+                            type: 'abc_inspect_modifier',
+                            active: Boolean(active)
+                        }, window.location.origin);
+                    }
+                }
+                window.addEventListener('keydown', function(e) {
+                    if (e.key === 'Alt' || e.key === 'Control' || e.key === 'Meta') {
+                        sendInspectModifier(true);
+                    }
+                });
+                window.addEventListener('keyup', function(e) {
+                    if (e.key === 'Alt' || e.key === 'Control' || e.key === 'Meta') {
+                        if (e.key === 'Alt') {
+                            e.preventDefault();
+                        }
+                        sendInspectModifier(false);
+                    }
+                });
+                window.addEventListener('blur', function() {
+                    sendInspectModifier(false);
+                });
+
                 var initialTabSelected = false;
                 function selectFirstTabOnOpen() {
                     if (initialTabSelected) return;

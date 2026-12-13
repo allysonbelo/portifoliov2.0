@@ -1457,6 +1457,14 @@ function initAcfLiveDrawer() {
                 } catch (e) {}
             }
         }
+
+        if (event.data.type === 'abc_inspect_modifier') {
+            if (event.data.active && isEditorMode) {
+                body.classList.add('is-acf-alt-inspect');
+            } else {
+                body.classList.remove('is-acf-alt-inspect');
+            }
+        }
     });
 
     // Escape fecha o drawer
@@ -1472,8 +1480,8 @@ function initAcfLiveDrawer() {
     // =========================================================================
 
     document.addEventListener('click', function (e) {
-        // A. Alt + Clique diretamente em qualquer elemento [data-acf-field] na página abre e foca aquele campo!
-        if (isEditorMode && e.altKey && e.button === 0) {
+        // A. Alt + Clique (ou Ctrl/Cmd + Clique) diretamente em qualquer elemento [data-acf-field] na página abre e foca aquele campo!
+        if (isEditorMode && (e.altKey || e.ctrlKey || e.metaKey) && e.button === 0) {
             const mappedEl = e.target.closest('[data-acf-field]');
             if (mappedEl && !mappedEl.closest('#abc-acf-drawer, #wpadminbar')) {
                 const mapKey = mappedEl.getAttribute('data-acf-field');
@@ -1541,14 +1549,20 @@ function initAcfLiveDrawer() {
         }
     }, true);
 
-    // Feedback visual sutil ao segurar a tecla Alt no Modo Edição (mostra todos os campos clicáveis na página!)
+    // Feedback visual sutil ao segurar Alt ou Ctrl/Cmd no Modo Edição (funciona mesmo com foco no iframe e sem roubar foco do menu do Chrome)
+    function isInspectModifierKey(e) {
+        return e.key === 'Alt' || e.key === 'Control' || e.key === 'Meta';
+    }
     window.addEventListener('keydown', function (e) {
-        if (e.key === 'Alt' && isEditorMode) {
+        if (isInspectModifierKey(e) && isEditorMode) {
             body.classList.add('is-acf-alt-inspect');
         }
     });
     window.addEventListener('keyup', function (e) {
-        if (e.key === 'Alt') {
+        if (isInspectModifierKey(e)) {
+            if (e.key === 'Alt' && isEditorMode) {
+                e.preventDefault();
+            }
             body.classList.remove('is-acf-alt-inspect');
         }
     });
