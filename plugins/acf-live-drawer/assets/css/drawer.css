@@ -169,7 +169,7 @@ body.abc-editor-mode-disabled [data-acf-drawer-open]:hover {
     right: 0;
     bottom: 0;
     left: 0;
-    z-index: 99990;
+    z-index: 999990;
     visibility: hidden;
     pointer-events: none;
     transition: visibility 0.35s ease;
@@ -248,7 +248,12 @@ body {
         box-shadow: -10px 0 35px rgba(0, 0, 0, 0.65), 0 0 25px rgba(99, 102, 241, 0.1);
     }
 
-    /* Reposiciona elementos fixos comuns (ex: botões de voltar ao topo) para não ficarem ocultos sob o drawer */
+    /* Reposiciona elementos fixos comuns e headers fixos de temas terceiros para não ficarem ocultos sob o drawer */
+    body.is-drawer-split header,
+    body.is-drawer-split .site-header,
+    body.is-drawer-split #masthead {
+        max-width: calc(100% - var(--abc-drawer-width, 40%)) !important;
+    }
     body.is-drawer-split [class*="back-to-top"],
     body.is-drawer-split [id*="back-to-top"],
     body.is-drawer-split #backToTop,
