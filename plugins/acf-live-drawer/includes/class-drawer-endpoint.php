@@ -1144,19 +1144,51 @@ class ACF_Live_Drawer_Endpoint
                         $ownerBox.removeClass('is-group-hidden');
                     }
 
-                    var tabKey = $targetEl.data('after-tab') || $targetEl.attr('data-after-tab');
-                    if (tabKey) {
-                        $('.acf-tab-group a[data-key="' + tabKey + '"]').trigger('click');
-                    } else {
-                        var $prevTab = $targetEl.prevAll('.acf-field-tab').first();
-                        if ($prevTab.length && $prevTab.data('key')) {
-                            $('.acf-tab-group a[data-key="' + $prevTab.data('key') + '"]').trigger('click');
-                        }
+                    // Garante que todas as Abas (Tabs) e Accordions ancestrais/precedentes sejam abertos (ACF 5 & ACF 6+)
+                    var tabsToActivate = [];
+                    var tabAttrKey = $targetEl.data('after-tab') || $targetEl.attr('data-after-tab');
+                    if (tabAttrKey) {
+                        tabsToActivate.push(tabAttrKey);
                     }
 
-                    var $parentAcc = $targetEl.prevAll('.acf-field-accordion').first();
-                    if ($parentAcc.length && !$parentAcc.hasClass('-open')) {
-                        $parentAcc.find('.acf-accordion-title').trigger('click');
+                    var $walk = $targetEl;
+                    while ($walk.length && !$walk.hasClass('postbox')) {
+                        var $prevTab = $walk.prevAll('.acf-field-tab').first();
+                        if ($prevTab.length) {
+                            var pKey = $prevTab.attr('data-key') || $prevTab.data('key');
+                            if (pKey && tabsToActivate.indexOf(pKey) === -1) {
+                                tabsToActivate.unshift(pKey);
+                            }
+                        }
+                        $walk = $walk.parent().closest('.acf-field, .acf-fields, .postbox');
+                    }
+
+                    var $tabScope = $ownerBox.length ? $ownerBox : $(document);
+                    tabsToActivate.forEach(function(tKey) {
+                        var $tabBtn = $tabScope.find('.acf-tab-group a[data-key="' + tKey + '"]').first();
+                        if ($tabBtn.length && $tabBtn[0]) {
+                            $tabBtn[0].click();
+                        }
+                    });
+
+                    // Abre accordions ancestrais (ACF 6+ aninha os campos dentro de .acf-field-accordion)
+                    $($targetEl.parents('.acf-field-accordion').get().reverse()).each(function() {
+                        var $acc = $(this);
+                        if (!$acc.hasClass('-open')) {
+                            var $title = $acc.children('.acf-accordion-title').first();
+                            if ($title.length && $title[0]) {
+                                $title[0].click();
+                            }
+                        }
+                    });
+
+                    // Fallback para accordions irmãos anteriores (ACF antigo / sem wrapper)
+                    var $prevAcc = $targetEl.prevAll('.acf-field-accordion').first();
+                    if ($prevAcc.length && !$prevAcc.hasClass('-open')) {
+                        var $prevTitle = $prevAcc.children('.acf-accordion-title').first();
+                        if ($prevTitle.length && $prevTitle[0]) {
+                            $prevTitle[0].click();
+                        }
                     }
 
                     setTimeout(function() {
