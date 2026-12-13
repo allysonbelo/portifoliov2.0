@@ -207,33 +207,51 @@ function initAcfLiveDrawer() {
         if (!url || typeof url !== 'string') return null;
         const scope = root || document.body;
 
+        function pickPreferredLink(selector) {
+            try {
+                const candidates = scope.querySelectorAll(selector);
+                let fallbackMenuMatch = null;
+                for (let i = 0; i < candidates.length; i++) {
+                    const cand = candidates[i];
+                    if (isIgnoredElement(cand, allowHeaderFooter)) continue;
+                    // Evita sequestrar links gerenciados pelo menu nativo do WordPress quando houver outro link (ex: botão CTA)
+                    if (cand.closest('ul.menu, #primary-menu, .nav-menu, .sub-menu')) {
+                        if (!fallbackMenuMatch) fallbackMenuMatch = cand;
+                        continue;
+                    }
+                    return cand;
+                }
+                return fallbackMenuMatch;
+            } catch (e) {
+                return null;
+            }
+        }
+
         try {
             if (url.indexOf('mailto:') === 0 || url.indexOf('tel:') === 0) {
-                const direct = scope.querySelector('a[href="' + CSS.escape(url) + '"], a[href*="' + url.replace(/^mailto:|^tel:/, '') + '"]');
-                if (direct && !isIgnoredElement(direct, allowHeaderFooter)) return direct;
+                const direct = pickPreferredLink('a[href="' + CSS.escape(url) + '"], a[href*="' + url.replace(/^mailto:|^tel:/, '') + '"]');
+                if (direct) return direct;
             }
 
             const parsed = new URL(url, window.location.origin);
             const path = parsed.pathname;
             const hash = parsed.hash;
 
-            let el = scope.querySelector('a[href="' + url + '"], a[href="' + path + '"]');
-            if (el && !isIgnoredElement(el, allowHeaderFooter)) return el;
+            let el = pickPreferredLink('a[href="' + url + '"], a[href="' + path + '"]');
+            if (el) return el;
 
             if (hash && hash.length > 1) {
-                el = scope.querySelector('a[href="' + hash + '"]');
-                if (el && !isIgnoredElement(el, allowHeaderFooter)) return el;
+                el = pickPreferredLink('a[href="' + hash + '"]');
+                if (el) return el;
             }
 
             if (path && path.length > 2 && path !== '/') {
-                el = scope.querySelector('a[href*="' + path + '"]');
-                if (el && !isIgnoredElement(el, allowHeaderFooter)) return el;
+                el = pickPreferredLink('a[href*="' + path + '"]');
+                if (el) return el;
             }
         } catch (e) {
-            try {
-                const el = scope.querySelector('a[href*="' + url.replace(/"/g, '') + '"]');
-                if (el && !isIgnoredElement(el, allowHeaderFooter)) return el;
-            } catch (err) {}
+            const el = pickPreferredLink('a[href*="' + url.replace(/"/g, '') + '"]');
+            if (el) return el;
         }
 
         return null;
@@ -515,12 +533,17 @@ function initAcfLiveDrawer() {
                 } catch (e) {}
             }
 
-            // 2. Imagens e Arquivos
+            // 2. Prioridade por nome/classe/ID explícito dentro da seção conhecida (evita falsos positivos por URL/texto em menus)
+            if (!matchedEl && knownSection) {
+                matchedEl = findLeafByName(name, knownSection, hf.allowGlobalChrome) || findLeafByName(subName, knownSection, hf.allowGlobalChrome);
+            }
+
+            // 3. Imagens e Arquivos
             if (!matchedEl && (type === 'image' || type === 'file' || (url && /\.(webp|png|jpe?g|svg|gif|avif)(\?|$)/i.test(url)))) {
                 matchedEl = findLeafByImage(url || val, searchScope, hf.allowGlobalChrome);
             }
 
-            // 3. Links e Botões (combina texto + URL quando ambos existem)
+            // 4. Links e Botões (combina texto + URL quando ambos existem)
             if (!matchedEl && (type === 'link' || type === 'url')) {
                 if (url) {
                     matchedEl = findLeafByUrl(url, searchScope, hf.allowGlobalChrome);
@@ -530,24 +553,23 @@ function initAcfLiveDrawer() {
                 }
             }
 
-            // 4. Textos, Títulos, WYSIWYG e Subcampos
+            // 5. Textos, Títulos, WYSIWYG e Subcampos
             if (!matchedEl && val && val.trim().length >= 2 && type !== 'true_false') {
                 matchedEl = findLeafByText(val, searchScope, hf.allowGlobalChrome);
             }
 
-            // 5. Fallback por URL
+            // 6. Fallback por URL
             if (!matchedEl && url) {
                 matchedEl = findLeafByUrl(url, searchScope, hf.allowGlobalChrome);
             }
 
-            // 6. Fallback por nome/classe/ID dentro da seção conhecida
-            if (!matchedEl && knownSection) {
-                matchedEl = findLeafByName(name, knownSection, hf.allowGlobalChrome) || findLeafByName(subName, knownSection, hf.allowGlobalChrome);
-            }
-
-            if (matchedEl && !matchedEl.hasAttribute('data-acf-field')) {
-                matchedEl.setAttribute('data-acf-field', name);
-                if (groupKey) {
+            if (matchedEl) {
+                if (!matchedEl.hasAttribute('data-acf-field')) {
+                    matchedEl.setAttribute('data-acf-field', name);
+                } else if (matchedEl.getAttribute('data-acf-field') !== name && !matchedEl.hasAttribute('data-acf-resolved-field')) {
+                    matchedEl.setAttribute('data-acf-resolved-field', name);
+                }
+                if (groupKey && !matchedEl.hasAttribute('data-acf-field-group')) {
                     matchedEl.setAttribute('data-acf-field-group', groupKey);
                 }
 
@@ -1155,15 +1177,15 @@ function initAcfLiveDrawer() {
         const isOptions = Boolean(fieldData && fieldData.is_options);
         const hf = isHeaderFooterContext(groupKey, groupTitle, isOptions);
 
-        // 0. Prioridade máxima: elemento já mapeado com data-acf-field exato (mapKey ou fieldName)
+        // 0. Prioridade máxima: elemento já mapeado com data-acf-field ou data-acf-resolved-field exato (mapKey ou fieldName)
         let directEl = null;
         if (lookupKey) {
-            directEl = (currentTargetSection && currentTargetSection.querySelector('[data-acf-field="' + lookupKey + '"]')) ||
-                       document.querySelector('[data-acf-field="' + lookupKey + '"]');
+            directEl = (currentTargetSection && currentTargetSection.querySelector('[data-acf-field="' + lookupKey + '"], [data-acf-resolved-field="' + lookupKey + '"]')) ||
+                       document.querySelector('[data-acf-field="' + lookupKey + '"], [data-acf-resolved-field="' + lookupKey + '"]');
         }
         if (!directEl && fieldName && fieldName !== lookupKey) {
-            directEl = (currentTargetSection && currentTargetSection.querySelector('[data-acf-field="' + fieldName + '"]')) ||
-                       document.querySelector('[data-acf-field="' + fieldName + '"]');
+            directEl = (currentTargetSection && currentTargetSection.querySelector('[data-acf-field="' + fieldName + '"], [data-acf-resolved-field="' + fieldName + '"]')) ||
+                       document.querySelector('[data-acf-field="' + fieldName + '"], [data-acf-resolved-field="' + fieldName + '"]');
         }
         if (directEl && !isIgnoredElement(directEl, hf.allowGlobalChrome)) {
             return directEl;
@@ -1506,18 +1528,45 @@ function initAcfLiveDrawer() {
     // E INTERCEPTAÇÃO DE BOTÕES DE EDIÇÃO DE SEÇÃO
     // =========================================================================
 
+    function resolveFieldMeta(mappedEl, fieldsDict) {
+        if (!mappedEl || !fieldsDict) return null;
+        const resolvedKey = mappedEl.getAttribute('data-acf-resolved-field');
+        if (resolvedKey && fieldsDict[resolvedKey]) {
+            return { key: resolvedKey, meta: fieldsDict[resolvedKey] };
+        }
+        const mapKey = mappedEl.getAttribute('data-acf-field');
+        if (mapKey && fieldsDict[mapKey]) {
+            return { key: mapKey, meta: fieldsDict[mapKey] };
+        }
+        if (mapKey) {
+            const cleanBase = mapKey.replace(/(_text|_link|_url|_desc|_title|_val|_label|_img|_image|_badge)$/, '');
+            if (cleanBase && cleanBase.length >= 3) {
+                const keys = Object.keys(fieldsDict);
+                for (let i = 0; i < keys.length; i++) {
+                    if (keys[i] === cleanBase || keys[i].indexOf(cleanBase + '_') === 0) {
+                        return { key: keys[i], meta: fieldsDict[keys[i]] };
+                    }
+                }
+            }
+        }
+        return null;
+    }
+
     document.addEventListener('click', function (e) {
         // A. Alt + Clique (ou Ctrl/Cmd + Clique) diretamente em qualquer elemento [data-acf-field] na página abre e foca aquele campo!
         if (isEditorMode && (e.altKey || e.ctrlKey || e.metaKey) && e.button === 0) {
-            const mappedEl = e.target.closest('[data-acf-field]');
+            const mappedEl = e.target.closest('[data-acf-field], [data-acf-resolved-field]');
             if (mappedEl && !mappedEl.closest('#abc-acf-drawer, #wpadminbar')) {
-                const mapKey = mappedEl.getAttribute('data-acf-field');
-                const fieldsDict = (window.acfLiveDrawerData && window.acfLiveDrawerData.fields) ? window.acfLiveDrawerData.fields : {};
-                const fMeta = fieldsDict[mapKey];
-                if (fMeta && fMeta.group) {
-                    e.preventDefault();
-                    e.stopPropagation();
+                // Sempre bloqueia o comportamento nativo do browser (ex: Alt+Clique no Chrome baixa o link como arquivo HTML)
+                e.preventDefault();
+                e.stopPropagation();
 
+                const fieldsDict = (window.acfLiveDrawerData && window.acfLiveDrawerData.fields) ? window.acfLiveDrawerData.fields : {};
+                const resolved = resolveFieldMeta(mappedEl, fieldsDict);
+                const fMeta = resolved ? resolved.meta : null;
+                const mapKey = resolved ? resolved.key : (mappedEl.getAttribute('data-acf-resolved-field') || mappedEl.getAttribute('data-acf-field'));
+
+                if (fMeta && fMeta.group) {
                     const gMeta = getGroupMeta(fMeta.group);
                     const url = gMeta ? gMeta.url : (window.location.origin + '/wp-admin/admin-post.php?action=acf_live_drawer_endpoint&post_id=' + encodeURIComponent(fMeta.post_id || window.acfLiveDrawerData.postId) + '&group=' + encodeURIComponent(fMeta.group));
                     const label = getFriendlyTitle(fMeta.group, gMeta ? gMeta.title : '');
@@ -1533,6 +1582,7 @@ function initAcfLiveDrawer() {
                     openDrawer(url, label, sec);
                     return;
                 }
+                return;
             }
         }
 
