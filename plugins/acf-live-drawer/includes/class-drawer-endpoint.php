@@ -664,6 +664,9 @@ class ACF_Live_Drawer_Endpoint
                     border-color: #6366f1 !important;
                     box-shadow: 0 0 0 3px rgba(99, 102, 241, 0.22) !important;
                 }
+                .acf-drawer-native-wrap .postbox.is-group-hidden {
+                    display: none !important;
+                }
             </style>
         </head>
         <body class="wp-admin wp-core-ui js is-acf-live-drawer">
@@ -686,46 +689,58 @@ class ACF_Live_Drawer_Endpoint
                                 ?>
                                 <input type="hidden" name="post_ID" value="<?php echo esc_attr($numeric_id); ?>" />
                                 <?php
-                                if (!empty($fields)) {
+                                $active_group_key = $field_group && !empty($field_group['key']) ? $field_group['key'] : '';
+                                $all_groups       = !empty($ctx['location']) ? acf_get_field_groups($ctx['location']) : acf_get_field_groups();
+                                if (!is_array($all_groups)) {
+                                    $all_groups = array();
+                                }
+
+                                // Garante que um grupo alvo explícito esteja presente mesmo se a regra de localização for dinâmica
+                                if ($field_group && !empty($field_group['key'])) {
+                                    $found_in_all = false;
+                                    foreach ($all_groups as $ag) {
+                                        if (!empty($ag['key']) && $ag['key'] === $field_group['key']) {
+                                            $found_in_all = true;
+                                            break;
+                                        }
+                                    }
+                                    if (!$found_in_all) {
+                                        array_unshift($all_groups, $field_group);
+                                    }
+                                }
+
+                                $rendered_any = false;
+                                if (!empty($all_groups)) {
+                                    foreach ($all_groups as $g) {
+                                        $g_fields = acf_get_fields($g);
+                                        if (!empty($g_fields)) {
+                                            $rendered_any            = true;
+                                            $g_key                   = !empty($g['key']) ? $g['key'] : '';
+                                            $is_hidden               = ($active_group_key !== '' && $g_key !== $active_group_key);
+                                            $g_label_placement       = 'top';
+                                            $g_instruction_placement = !empty($g['instruction_placement']) ? $g['instruction_placement'] : 'label';
+                                            ?>
+                                            <div class="postbox<?php echo $is_hidden ? ' is-group-hidden' : ''; ?>" data-acf-group-key="<?php echo esc_attr($g_key); ?>">
+                                                <div class="postbox-header">
+                                                    <h2><?php echo esc_html($g['title']); ?></h2>
+                                                </div>
+                                                <div class="inside acf-fields -<?php echo esc_attr($g_label_placement); ?> -<?php echo esc_attr($g_instruction_placement); ?>">
+                                                    <?php acf_render_fields($g_fields, $acf_post_id, 'div', $g_label_placement); ?>
+                                                </div>
+                                            </div>
+                                            <?php
+                                        }
+                                    }
+                                }
+
+                                if (!$rendered_any) {
                                     ?>
                                     <div class="postbox">
-                                        <div class="postbox-header">
-                                            <h2><?php echo esc_html($group_title); ?></h2>
-                                        </div>
-                                        <div class="inside acf-fields -<?php echo esc_attr($label_placement); ?> -<?php echo esc_attr($instruction_placement); ?>">
-                                            <?php acf_render_fields($fields, $acf_post_id, 'div', $label_placement); ?>
+                                        <div class="inside">
+                                            <p><?php esc_html_e('Nenhum campo ACF configurado para este contexto.', 'acf-live-drawer'); ?></p>
                                         </div>
                                     </div>
                                     <?php
-                                } else {
-                                    $all_groups = !empty($ctx['location']) ? acf_get_field_groups($ctx['location']) : acf_get_field_groups();
-                                    if (!empty($all_groups)) {
-                                        foreach ($all_groups as $g) {
-                                            $g_fields = acf_get_fields($g);
-                                            if (!empty($g_fields)) {
-                                                $g_label_placement       = 'top';
-                                                $g_instruction_placement = !empty($g['instruction_placement']) ? $g['instruction_placement'] : 'label';
-                                                ?>
-                                                <div class="postbox">
-                                                    <div class="postbox-header">
-                                                        <h2><?php echo esc_html($g['title']); ?></h2>
-                                                    </div>
-                                                    <div class="inside acf-fields -<?php echo esc_attr($g_label_placement); ?> -<?php echo esc_attr($g_instruction_placement); ?>">
-                                                        <?php acf_render_fields($g_fields, $acf_post_id, 'div', $g_label_placement); ?>
-                                                    </div>
-                                                </div>
-                                                <?php
-                                            }
-                                        }
-                                    } else {
-                                        ?>
-                                        <div class="postbox">
-                                            <div class="inside">
-                                                <p><?php esc_html_e('Nenhum campo ACF configurado para este contexto.', 'acf-live-drawer'); ?></p>
-                                            </div>
-                                        </div>
-                                        <?php
-                                    }
                                 }
                                 ?>
                                 <input type="submit" id="acf-native-submit" value="<?php esc_attr_e('Salvar', 'acf-live-drawer'); ?>" />
@@ -1071,6 +1086,13 @@ class ACF_Live_Drawer_Endpoint
 
                     if (!$targetEl || !$targetEl.length) return;
 
+                    // Garante que o grupo (.postbox) do campo focado esteja visível
+                    var $ownerBox = $targetEl.closest('.postbox[data-acf-group-key]');
+                    if ($ownerBox.length && $ownerBox.hasClass('is-group-hidden')) {
+                        $('.postbox[data-acf-group-key]').addClass('is-group-hidden');
+                        $ownerBox.removeClass('is-group-hidden');
+                    }
+
                     var tabKey = $targetEl.data('after-tab') || $targetEl.attr('data-after-tab');
                     if (tabKey) {
                         $('.acf-tab-group a[data-key="' + tabKey + '"]').trigger('click');
@@ -1108,11 +1130,42 @@ class ACF_Live_Drawer_Endpoint
                     }, 180);
                 }
 
+                function switchActiveGroup(groupKey, focusData) {
+                    var $boxes = $('.postbox[data-acf-group-key]');
+                    if ($boxes.length) {
+                        if (groupKey) {
+                            var $matchBox = $boxes.filter('[data-acf-group-key="' + groupKey + '"]');
+                            if ($matchBox.length) {
+                                $boxes.addClass('is-group-hidden');
+                                $matchBox.removeClass('is-group-hidden');
+                            } else {
+                                $boxes.removeClass('is-group-hidden');
+                            }
+                        } else {
+                            $boxes.removeClass('is-group-hidden');
+                        }
+                    }
+
+                    if (focusData && (focusData.fieldName || focusData.fieldKey)) {
+                        focusFieldInDrawer(focusData.fieldName, focusData.fieldKey, focusData.repeater, focusData.row);
+                    } else {
+                        window.scrollTo({ top: 0, behavior: 'smooth' });
+                        var $visBox = groupKey ? $('.postbox[data-acf-group-key="' + groupKey + '"]') : $('.postbox:visible').first();
+                        if ($visBox.length) {
+                            $visBox.find('.acf-tab-group li:first-child a').each(function() {
+                                if (typeof this.click === 'function') this.click();
+                            });
+                        }
+                    }
+                }
+
                 window.addEventListener('message', function(event) {
                     if (event.origin !== window.location.origin) return;
                     if (!event.data || typeof event.data !== 'object') return;
                     if (event.data.type === 'abc_focus_field_in_drawer') {
                         focusFieldInDrawer(event.data.fieldName, event.data.fieldKey, event.data.repeater, event.data.row);
+                    } else if (event.data.type === 'abc_switch_group_in_drawer') {
+                        switchActiveGroup(event.data.groupKey || '', event.data.focus || null);
                     }
                 });
 

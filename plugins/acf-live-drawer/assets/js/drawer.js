@@ -32,6 +32,7 @@ function initAcfLiveDrawer() {
 
     let currentTargetSection = null;
     let currentActiveGroupKey = null;
+    let loadedIframeContextKey = null;
     let hasUnsavedChanges = false;
     let saveTimeout = null;
     let pendingFieldFocus = null;
@@ -879,6 +880,7 @@ function initAcfLiveDrawer() {
         let cleanUrl = (url || '').replace(/&amp;/g, '&').replace(/&#038;/g, '&');
         let drawerUrl = cleanUrl;
         let activeGroupKey = null;
+        let resolvedContextKey = '';
 
         try {
             const parsedUrl = new URL(cleanUrl, window.location.origin);
@@ -909,6 +911,7 @@ function initAcfLiveDrawer() {
             }
 
             if (postId) {
+                resolvedContextKey = postId + '|' + (optPage || '');
                 const adminPostBase = (window.acfLiveDrawerData && window.acfLiveDrawerData.adminPostUrl)
                     ? window.acfLiveDrawerData.adminPostUrl
                     : (window.location.origin + '/wp-admin/admin-post.php');
@@ -941,22 +944,37 @@ function initAcfLiveDrawer() {
             }, 180);
         }
 
-        // Se o mesmo grupo já estiver carregado no iframe, não recarrega do zero — apenas foca!
-        if (drawer.classList.contains('is-active') && drawerIframe.src === drawerUrl) {
-            if (pendingFieldFocus && drawerIframe.contentWindow) {
-                const targetToFocus = pendingFieldFocus;
-                pendingFieldFocus = null;
-                drawerIframe.contentWindow.postMessage({
-                    type: 'abc_focus_field_in_drawer',
+        // Troca instantânea de grupo/seção sem recarregar o iframe (0ms de rede) quando o mesmo contexto já está carregado!
+        const currentIframeSrc = drawerIframe.getAttribute('src') || '';
+        if (
+            resolvedContextKey &&
+            loadedIframeContextKey === resolvedContextKey &&
+            currentIframeSrc &&
+            currentIframeSrc !== 'about:blank' &&
+            drawerIframe.contentWindow
+        ) {
+            if (!drawer.classList.contains('is-active')) {
+                drawer.classList.add('is-active');
+                drawer.setAttribute('aria-hidden', 'false');
+            }
+            if (drawerLoader) drawerLoader.classList.add('is-hidden');
+
+            const targetToFocus = pendingFieldFocus;
+            pendingFieldFocus = null;
+            drawerIframe.contentWindow.postMessage({
+                type: 'abc_switch_group_in_drawer',
+                groupKey: activeGroupKey || '',
+                focus: targetToFocus ? {
                     fieldName: targetToFocus.fieldName,
                     fieldKey: targetToFocus.fieldKey,
                     repeater: targetToFocus.repeater || '',
                     row: targetToFocus.row !== undefined ? targetToFocus.row : ''
-                }, window.location.origin);
-            }
+                } : null
+            }, window.location.origin);
             return;
         }
 
+        loadedIframeContextKey = resolvedContextKey || null;
         if (drawerLoader) drawerLoader.classList.remove('is-hidden');
         drawerIframe.src = drawerUrl;
 
@@ -970,9 +988,11 @@ function initAcfLiveDrawer() {
 
         if (!drawer || !drawerIframe) return;
 
+        let discardedUnsaved = false;
         if (!force && hasUnsavedChanges) {
             const confirmLeave = window.confirm(i18n.unsavedChanges || 'Você tem alterações não salvas no formulário. Deseja realmente fechar o painel lateral?');
             if (!confirmLeave) return;
+            discardedUnsaved = true;
         }
         hasUnsavedChanges = false;
         currentTargetSection = null;
@@ -986,11 +1006,17 @@ function initAcfLiveDrawer() {
 
         drawer.classList.remove('is-active');
         drawer.setAttribute('aria-hidden', 'true');
-        setTimeout(function () {
-            if (!drawer.classList.contains('is-active')) {
-                drawerIframe.src = 'about:blank';
-            }
-        }, 360);
+
+        // Se o usuário descartou alterações não salvas, limpa o iframe para recarregar os dados originais na próxima abertura;
+        // caso contrário, mantém em memória para reabertura instantânea!
+        if (discardedUnsaved) {
+            loadedIframeContextKey = null;
+            setTimeout(function () {
+                if (!drawer.classList.contains('is-active')) {
+                    drawerIframe.src = 'about:blank';
+                }
+            }, 360);
+        }
     }
 
     window.addEventListener('beforeunload', function (e) {
