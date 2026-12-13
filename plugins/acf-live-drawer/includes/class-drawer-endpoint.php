@@ -632,6 +632,38 @@ class ACF_Live_Drawer_Endpoint
                 .acf-tooltip {
                     z-index: 999999 !important;
                 }
+
+                /* Highlight momentâneo ao selecionar um campo via Alt+Clique / Ctrl+Clique */
+                @keyframes acfLdFieldPulse {
+                    0% {
+                        background-color: rgba(99, 102, 241, 0.22);
+                        box-shadow: inset 4px 0 0 #6366f1, 0 0 0 2px rgba(99, 102, 241, 0.45);
+                    }
+                    35% {
+                        background-color: rgba(99, 102, 241, 0.14);
+                        box-shadow: inset 4px 0 0 #6366f1, 0 0 0 3px rgba(99, 102, 241, 0.35);
+                    }
+                    100% {
+                        background-color: transparent;
+                        box-shadow: inset 4px 0 0 transparent, 0 0 0 0 transparent;
+                    }
+                }
+                .acf-drawer-native-wrap .acf-field.acf-ld-field-highlight {
+                    border-radius: 8px !important;
+                    animation: acfLdFieldPulse 2.4s cubic-bezier(0.16, 1, 0.3, 1) forwards !important;
+                }
+                .acf-drawer-native-wrap .acf-field.acf-ld-field-highlight .acf-label label {
+                    color: #4f46e5 !important;
+                }
+                .acf-drawer-native-wrap .acf-field.acf-ld-field-highlight .acf-input input,
+                .acf-drawer-native-wrap .acf-field.acf-ld-field-highlight .acf-input textarea,
+                .acf-drawer-native-wrap .acf-field.acf-ld-field-highlight .acf-input select,
+                .acf-drawer-native-wrap .acf-field.acf-ld-field-highlight .acf-image-uploader,
+                .acf-drawer-native-wrap .acf-field.acf-ld-field-highlight .acf-link.-value .link-wrap,
+                .acf-drawer-native-wrap .acf-field.acf-ld-field-highlight .wp-editor-wrap {
+                    border-color: #6366f1 !important;
+                    box-shadow: 0 0 0 3px rgba(99, 102, 241, 0.22) !important;
+                }
             </style>
         </head>
         <body class="wp-admin wp-core-ui js is-acf-live-drawer">
@@ -1056,6 +1088,18 @@ class ACF_Live_Drawer_Endpoint
 
                     setTimeout(function() {
                         $targetEl[0].scrollIntoView({ behavior: 'smooth', block: 'center' });
+
+                        // Highlight momentâneo para identificar facilmente o campo em seções longas
+                        $('.acf-field.acf-ld-field-highlight').removeClass('acf-ld-field-highlight');
+                        void $targetEl[0].offsetWidth;
+                        $targetEl.addClass('acf-ld-field-highlight');
+                        if (window._acfLdHighlightTimer) {
+                            clearTimeout(window._acfLdHighlightTimer);
+                        }
+                        window._acfLdHighlightTimer = setTimeout(function() {
+                            $targetEl.removeClass('acf-ld-field-highlight');
+                        }, 2400);
+
                         var $input = $targetEl.find('input:not([type="hidden"]), textarea, select, [contenteditable="true"], .acf-switch, .button').first();
                         if ($input.length && !$input.hasClass('button')) {
                             $input.focus();
