@@ -248,11 +248,11 @@ body {
         box-shadow: -10px 0 35px rgba(0, 0, 0, 0.65), 0 0 25px rgba(99, 102, 241, 0.1);
     }
 
-    /* Reposiciona elementos fixos comuns e headers fixos de temas terceiros para não ficarem ocultos sob o drawer */
-    body.is-drawer-split header,
+    /* Reposiciona elementos fixos comuns e headers fixos de temas terceiros (em vw, sem afetar .abc-drawer-header) */
+    body.is-drawer-split > header:not(.abc-drawer-header),
     body.is-drawer-split .site-header,
     body.is-drawer-split #masthead {
-        max-width: calc(100% - var(--abc-drawer-width, 40%)) !important;
+        max-width: calc(100vw - var(--abc-drawer-width, 40%)) !important;
     }
     body.is-drawer-split [class*="back-to-top"],
     body.is-drawer-split [id*="back-to-top"],
