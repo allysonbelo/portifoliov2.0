@@ -124,11 +124,18 @@
         const navLinks = mainNavigation.querySelectorAll('a');
         navLinks.forEach(function (link) {
             link.addEventListener('click', function (e) {
-                // Não fechar se for o link principal do seletor de idiomas
-                if (link.closest('.pll-parent-menu-item') && !link.closest('.sub-menu')) {
-                    return; 
+                const parentLangItem = link.closest('.pll-parent-menu-item');
+                // No mobile, tocar na bandeira principal abre/fecha o submenu de idiomas em vez de recarregar a página
+                if (parentLangItem && !link.closest('.sub-menu')) {
+                    if (window.innerWidth < 1024) {
+                        e.preventDefault();
+                        e.stopPropagation();
+                        const isExpanded = parentLangItem.classList.toggle('is-lang-open');
+                        link.setAttribute('aria-expanded', String(isExpanded));
+                    }
+                    return;
                 }
-                
+
                 if (window.innerWidth < 1024) {
                     closeMenu();
                 }

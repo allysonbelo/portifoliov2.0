@@ -184,7 +184,7 @@ Domain Path: /languages
     }
 
     /* Animação suave (apenas revelar, sem transladar) */
-    .pll-parent-menu-item:hover .sub-menu,
+    .pll-parent-menu-item.is-lang-open .sub-menu,
     .pll-parent-menu-item:focus-within .sub-menu {
         display: flex !important;
     }
