@@ -461,7 +461,9 @@ function abc_tech_scripts()
     // Enfileiramento das seções
     wp_enqueue_style('abc-tech-hero', get_template_directory_uri() . '/css/hero.css', array('abc-tech-base'), $version);
     wp_enqueue_style('abc-tech-stack', get_template_directory_uri() . '/css/stack.css', array('abc-tech-base'), $version);
-    wp_enqueue_style('abc-tech-experience', get_template_directory_uri() . '/css/experience.css', array('abc-tech-base'), $version);
+    $exp_css_path = get_template_directory() . '/css/experience.css';
+    $exp_css_ver  = file_exists($exp_css_path) ? filemtime($exp_css_path) : $version;
+    wp_enqueue_style('abc-tech-experience', get_template_directory_uri() . '/css/experience.css', array('abc-tech-base'), $exp_css_ver);
     wp_enqueue_style('abc-tech-cta', get_template_directory_uri() . '/css/cta.css', array('abc-tech-base'), $version);
     $proj_css_path = get_template_directory() . '/css/projetos.css';
     $proj_css_ver  = file_exists($proj_css_path) ? filemtime($proj_css_path) : $version;
