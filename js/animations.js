@@ -3,37 +3,65 @@
  * Foco em alta performance sem depender do jQuery.
  */
 
-document.addEventListener('DOMContentLoaded', () => {
-    // Configura o observador
-    const observerOptions = {
-        root: null,
-        rootMargin: '0px 0px -10% 0px', // Aciona quando o elemento entra 10% da tela
-        threshold: 0.1
+/**
+ * Helper para execução segura mesmo com scripts em defer/delay
+ */
+function abcOnReady(fn) {
+    if (document.readyState === 'loading') {
+        document.addEventListener('DOMContentLoaded', fn);
+    } else {
+        fn();
+    }
+}
+
+/**
+ * Animações de Scroll (Intersection Observer)
+ * Foco em alta performance sem depender do jQuery.
+ */
+abcOnReady(() => {
+    const revealElements = document.querySelectorAll('.reveal-element');
+    if (!revealElements.length) return;
+
+    const revealImmediately = (el) => {
+        el.classList.add('is-visible');
     };
 
-    const observer = new IntersectionObserver((entries, observer) => {
+    if (!('IntersectionObserver' in window)) {
+        revealElements.forEach(revealImmediately);
+        return;
+    }
+
+    const observerOptions = {
+        root: null,
+        rootMargin: '0px 0px -20px 0px',
+        threshold: 0.01
+    };
+
+    const observer = new IntersectionObserver((entries, obs) => {
         entries.forEach(entry => {
             if (entry.isIntersecting) {
-                // Adiciona a classe que dispara a animação CSS
-                entry.target.classList.add('is-visible');
-                
-                // Remove o observador do elemento após a primeira animação (para não repetir)
-                observer.unobserve(entry.target);
+                revealImmediately(entry.target);
+                obs.unobserve(entry.target);
             }
         });
     }, observerOptions);
 
-    // Seleciona todos os elementos com a classe de revelação e os observa
-    const revealElements = document.querySelectorAll('.reveal-element');
+    const viewportHeight = window.innerHeight || document.documentElement.clientHeight;
     revealElements.forEach(element => {
-        observer.observe(element);
+        const rect = element.getBoundingClientRect();
+        // Revela imediatamente tudo que já está visível ou acima da dobra no carregamento
+        if (rect.top < viewportHeight * 0.98) {
+            revealImmediately(element);
+        } else {
+            observer.observe(element);
+        }
     });
 });
 
 /**
  * FAQ Accordion Animation (Calculada Dinamicamente)
  */
-document.addEventListener('DOMContentLoaded', () => {
+abcOnReady(() => {
     const faqQuestions = document.querySelectorAll('.rank-math-question');
 
     faqQuestions.forEach(question => {
@@ -67,7 +95,7 @@ document.addEventListener('DOMContentLoaded', () => {
 /**
  * Script do Botão Voltar ao Topo (Back to Top)
  */
-document.addEventListener('DOMContentLoaded', () => {
+abcOnReady(() => {
     const backToTopBtn = document.getElementById('back-to-top');
 
     if (!backToTopBtn) return;
@@ -95,7 +123,7 @@ document.addEventListener('DOMContentLoaded', () => {
 /**
  * WebMCP API Integration (Agent-Native Browser Capabilities)
  */
-document.addEventListener('DOMContentLoaded', () => {
+abcOnReady(() => {
     if (typeof navigator !== 'undefined' && navigator.modelContext && typeof navigator.modelContext.provideContext === 'function') {
         try {
             navigator.modelContext.provideContext({

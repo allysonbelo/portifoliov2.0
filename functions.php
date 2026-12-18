@@ -562,7 +562,9 @@ function abc_tech_scripts()
     $nav_js_path = get_template_directory() . '/js/navigation.js';
     $nav_js_ver  = file_exists($nav_js_path) ? filemtime($nav_js_path) : $version;
     wp_enqueue_script('abc-tech-navigation', get_template_directory_uri() . '/js/navigation.js', array(), $nav_js_ver, true);
-    wp_enqueue_script('abc-tech-animations', get_template_directory_uri() . '/js/animations.js', array(), $version, true);
+    $anim_js_path = get_template_directory() . '/js/animations.js';
+    $anim_js_ver  = file_exists($anim_js_path) ? filemtime($anim_js_path) : $version;
+    wp_enqueue_script('abc-tech-animations', get_template_directory_uri() . '/js/animations.js', array(), $anim_js_ver, true);
     wp_enqueue_script('abc-tech-typing', get_template_directory_uri() . '/js/typing-hero.js', array(), $version, true);
     $proj_js_path = get_template_directory() . '/js/projetos-view.js';
     $proj_js_ver  = file_exists($proj_js_path) ? filemtime($proj_js_path) : $version;
