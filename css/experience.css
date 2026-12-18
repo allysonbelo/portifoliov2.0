@@ -71,10 +71,10 @@
 
 .experience-card-header {
     display: flex;
-    justify-content: space-between;
+    flex-direction: column;
     align-items: flex-start;
     margin-bottom: 16px;
-    gap: 16px;
+    gap: 6px;
 }
 
 .experience-card-header h3 {
@@ -91,7 +91,6 @@
     text-transform: capitalize; /* Figma usa a primeira maiúscula */
     letter-spacing: 0.05em;
     white-space: nowrap;
-    padding-top: 4px; /* Alinhamento sutil com o h3 */
 }
 
 .text-blue {
@@ -110,8 +109,20 @@
 }
 
 /* =========================================
-   DESKTOP (A partir de 1024px)
+   TABLET & DESKTOP
    ========================================= */
+@media (min-width: 640px) {
+    .experience-card-header {
+        flex-direction: row;
+        justify-content: space-between;
+        gap: 16px;
+    }
+
+    .experience-badge {
+        padding-top: 4px; /* Alinhamento sutil com o h3 */
+    }
+}
+
 @media (min-width: 1024px) {
     .experience-inner {
         grid-template-columns: 1fr 1.5fr; /* Proporção exata do Figma */
